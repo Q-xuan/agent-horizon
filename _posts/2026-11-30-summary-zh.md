@@ -5,23 +5,23 @@ date: 2026-11-30
 lang: zh
 ---
 
-> 从 166 条内容中筛选出 6 条重要资讯。
+> 从 162 条内容中筛选出 6 条重要资讯。
 
 <nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [fastmcp v4.2.7a2 预发布](#item-harness-arch-1) ⭐️ 5.5/10
+1. [fastmcp v4.2.7a2 预发布](#item-harness-arch-1) ⭐️ 5.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [BaseRSI 提出递归 Harness 内化范式](#item-agent-engineer-1) ⭐️ 7.0/10
-2. [LongWM-Bench 长时序世界模型基准](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [RoboHarness-RL 框架与 LiteHarness 骨架公开](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [DEAL 测试平台提出单反馈 agent 训练](#item-agent-engineer-4) ⭐️ 6.0/10
+1. [HF 每日论文：BaseRSI 免微调递归自改进](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [LongWM-Bench 长期世界模型基准](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [HF 论文：RoboHarness-RL](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [HF 每日论文：DEAL 单反馈部署学习](#item-agent-engineer-4) ⭐️ 6.0/10
 
 **[AI 羊毛](#sec-ai-deals)**
-1. [Epic 本周免费福利汇总](#item-ai-deals-1) ⭐️ 8.0/10
+1. [本周 Epic 免费福利汇总（11.27~12.3）](#item-ai-deals-1) ⭐️ 8.0/10
 
 ---
 
@@ -31,19 +31,19 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [fastmcp v4.2.7a2 预发布](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.7a2) ⭐️ 5.5/10
+### [fastmcp v4.2.7a2 预发布](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.7a2) ⭐️ 5.3/10
 
-fastmcp v4.2.7a2 预发布新增 \`fastmcp-events\` 的 webhook 事件投递能力，允许 MCP 服务器向客户端提供的 HTTPS 端点 POST 签名事件。该功能通过 \`EventsExtension\(webhooks=WebhookDelivery\(...\)\)\` 启用，要求接收方先完成验证挑战，并对每个客户端的订阅和每个主机的挑战设置上限以防止滥用。同时修复 OAuthProxy 刷新令牌撤销竞态条件、\`TaskContextSnapshot\` repr 中的凭据暴露，以及 lifespan 持有 task group 时的关闭崩溃。
+这是 PrefectHQ 出品的 MCP 服务器框架 fastmcp 的 v4.2.7a2 预发布版本，核心新增 fastmcp-events 的 webhook 事件投递能力，同时修复多类安全与运行时问题。新能力允许客户端向服务器提供 HTTPS 地址与密钥，服务器通过带签名的 POST 按 webhook-id 重试投递事件，适配无法维持长连接的客户端场景，接口为 \`EventsExtension\(webhooks=WebhookDelivery\(...\)\)\`，且内置验证挑战与速率限制防止滥用。本次还修复了 OAuthProxy 刷新令牌撤销竞态、TaskContextSnapshot  repr 凭据泄露、lifespan 持有 task group 时的关闭崩溃等问题，共 8 位贡献者参与，其中 3 位为首次贡献者。
 
 github · github-actions\[bot\] · 11月29日 23:43
 
-**「设计要点」** Webhook 投递采用带外事件通知模式，服务器使用 \`webhook-id\` 保证至少一次投递，通过签名 payload 和验证挑战确保端点所有权。凭据隐藏和竞态修复分别针对序列化表示和令牌生命周期管理。
+**「设计要点」** webhook 投递采用签名 POST + 按 webhook-id 重试机制，适配无法维持长连接的客户端事件接收场景；OAuthProxy 竞态修复覆盖刷新令牌撤销的权限边界，TaskContextSnapshot 凭据隐藏降低内存状态泄露风险。
 
-**「改了什么」** 新增可选 webhook 事件投递，支持无法保持长连接的客户端接收事件。修复 OAuthProxy 刷新令牌撤销竞态、\`TaskContextSnapshot\` 凭据泄露、lifespan 关闭时 task group 持有导致的崩溃。还包含技能路径解析、CLI 类型标签等小修复。
+**「改了什么」** 新增 fastmcp-events 的 webhook 事件投递能力；修复 OAuthProxy 刷新令牌撤销竞态、TaskContextSnapshot  repr 凭据泄露、lifespan 持有 task group 时的运行时关闭崩溃，同时修正技能代理的路径解析、参数校验等问题。
 
-**「评论」** 无社区评论。
+**「评论」** 暂无社区评论。
 
-**标签**: `#mcp`, `#runtime`, `#permissions`
+**标签**: `#mcp`, `#tools`, `#permissions`, `#runtime`, `#memory`
 
 ---
 
@@ -53,62 +53,62 @@ github · github-actions\[bot\] · 11月29日 23:43
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [BaseRSI 提出递归 Harness 内化范式](https://huggingface.co/papers/2611.24578) ⭐️ 7.0/10
+### [HF 每日论文：BaseRSI 免微调递归自改进](https://huggingface.co/papers/2611.24578) ⭐️ 7.0/10
 
-2026 年 11 月 30 日 Hugging Face 每日论文收录 BaseRSI 相关研究，该论文获 15 次 upvote，提出递归 Harness 内化新范式，解决现有递归自改进（RSI）的三个核心痛点：Harness 带来的增益仅停留在基座模型外部、黑盒监督仅能读取模型输出、预定义编辑的位置与强度不精准。该范式下基座模型先优化自身 Harness，再通过免训练编辑将 Harness 新增的能力写入自身权重，基于自身响应迭代多轮。研究配套提出 ReGap 机制，用 Harness 引发的高维激活差异监督每个 Transformer 块。当前公开内容仅为论文摘要，未披露完整技术规格、性能基准与实现细节，标签为 harness。
+2026 年 11 月 30 日 Hugging Face 每日论文收录 BaseRSI 相关研究，该研究提出免微调的递归 Harness 内化范式，解决现有递归自改进（RSI）的三类核心问题：Harness 带来的增益仅停留在外部工具层、监督仅能读取模型输出的黑盒模式、编辑的位置与强度预定义导致不精准。研究配套提出 ReGap 监督机制，通过 Harness 对基座模型产生的高维激活差监督每个 Transformer 块，迭代多轮将 Harness 增益写入基座模型自身权重。当前仅公开论文摘要，完整性能数据与实现细节未披露，该条目当日获 33 次 upvote。
 
 rss · Hugging Face Daily Papers · 11月30日 00:00
 
-**「为什么重要」** 该研究针对现有递归自改进的 Harness 绑定痛点提出新路径，与 AI Agent Harness 设计方向直接相关，但当前公开信息不完整，尚未证实实际效果与落地可行性。
+**「为什么重要」** 该范式突破了传统 RSI 依赖外部 Harness 的边界，为设计可自主迭代优化的 Agent 提供了无需额外微调的技术路径，相关机制可直接指导现有 Harness 系统的改进方向。
 
-**「可关注」** 可关注：免训练将 Harness 能力写入基座权重的实现路径，以及 ReGap 机制对 Transformer 块的高维激活监督设计。
+**「可关注」** 可关注：免微调权重写入机制是否能在主流开源基座模型上复现，以及 ReGap 激活差监督的通用性边界。
 
-**标签**: `#harness`
+**标签**: `#harness`, `#eval`, `#observability`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [LongWM-Bench 长时序世界模型基准](https://huggingface.co/papers/2611.36088) ⭐️ 6.0/10
+### [LongWM-Bench 长期世界模型基准](https://huggingface.co/papers/2611.36088) ⭐️ 6.0/10
 
-LongWM-Bench 于 2026-11-30 发布，是一个包含 300 个任务的基准测试，目标 rollout 时长为 60-180 秒。该基准通过两个任务套件评估交互式世界模型在持续控制和重访记忆方面的长时序可靠性，结合自动视觉与运动测量及场景定制检查表，评估视觉质量、时序一致性、重访保持、物理与因果有效性及相机响应。当前评估覆盖 12 个现有模型，揭示外观一致性相似的模型在重访保持能力上存在显著差异。该基准主要面向从事模拟环境的 agent 工程师，但来源内容为截断摘要，技术细节有限。
+Hugging Face Daily Papers 于 2026-11-30 发布论文摘要，介绍 LongWM-Bench 基准。该基准包含 300 个任务，目标 rollout 时长 60-180 秒，通过两个任务套件评估交互式世界模型的持续控制与重访记忆能力。评估覆盖 12 个模型，指标包括视觉质量、时间一致性、重访保留、物理和因果有效性及相机响应。源内容截断，未披露完整技术实现与模型对比结果，且该领域相对小众，对多数 agent 工程工作的直接适用性有限。
 
 rss · Hugging Face Daily Papers · 11月30日 00:00
 
-**「为什么重要」** 该基准首次系统评估交互式世界模型在长时间交互中的重访记忆与物理有效性，填补了现有评估仅关注短期视觉质量的空白。对模拟环境方向的 agent 工程师有直接参考价值，但对更广泛的 agent 工程社区影响有限。
+**「为什么重要」** 长期交互式世界模型的可靠性评估缺乏标准化工具。LongWM-Bench 提供了任务设计与指标框架，但内容不完整且领域小众，实际价值需待完整论文验证。
 
-**「可关注」** 可关注：外观一致性相似的模型在重访保持能力上可能存在显著差异，说明视觉质量指标不足以全面评估长时序交互式世界模型的可靠性。
+**「可关注」** 可关注：LongWM-Bench 将自动视觉运动测量与场景定制检查表结合，这种多维度评估思路可能影响 agent 环境模拟器的评测标准设计。
 
 **标签**: `#eval`, `#memory`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [RoboHarness-RL 框架与 LiteHarness 骨架公开](https://huggingface.co/papers/2611.32016) ⭐️ 6.0/10
+### [HF 论文：RoboHarness-RL](https://huggingface.co/papers/2611.32016) ⭐️ 6.0/10
 
-2026 年 11 月 30 日 Hugging Face 每日论文推送了面向 VLM 机器人操作的智能体强化学习框架 RoboHarness-RL，以及配套的带层次记忆的智能体骨架 LiteHarness。RoboHarness-RL 先从成功教师演示完成监督微调，再通过多轮带任务结果奖励的强化学习提升 VLM 性能，不依赖视觉语言动作模型或世界动作模型；LiteHarness 通过层次记忆机制压缩多轮交互上下文，同时保留任务性能，当前测试基座为 Qwen3.5-9B。当前摘要内容被截断，无完整性能数据与实现信息，该方案的通用性尚未验证，相关技术对做 Agent 工程、工具调用 VLM 训练、多轮交互记忆设计的开发者有参考价值。
+2026 年 11 月 30 日 HF 每日论文 feed 收录了《RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation》的截断摘要，该摘要在当日获得 8 次 upvote，提出面向紧凑开源 VLM 的机器人操作 agentic RL 框架 RoboHarness-RL，以及配套的分层记忆 harness LiteHarness，支持多轮 agent 训练且无需专用视觉语言动作（VLA）模型。实验基于 Qwen3.5-9B 开展，RL 训练可提升任务成功率，该成果对做机器人操作 agent、紧凑开源 VLM 多轮训练的工程师有参考价值。但当前公开内容为截断版本，缺少完整技术细节、性能基准、可复现实现信息，且结论仅针对机器人操作场景，泛化性未证实。
 
 rss · Hugging Face Daily Papers · 11月30日 00:00
 
-**「为什么重要」** 该内容公开了不依赖额外动作模型的 VLM 机器人操作强化学习训练路径，以及层次记忆压缩多轮交互上下文的实现思路，对 Agent 工程中的工具调用 VLM 训练、多轮记忆设计有直接参考价值。但当前摘要被截断，无完整性能与实现细节，方案的通用性尚未得到验证，需结合全文评估实际落地价值。
+**「为什么重要」** 它提出了一种不依赖专用 VLA 模型、通过分层记忆压缩交互上下文来提升紧凑开源 VLM 多轮 agent 训练效率的方案，对机器人操作 agent 的研发有参考价值。但目前论文内容截断，该框架在其他 agent 场景的泛化性、实际性能表现均未得到完整验证。
 
-**「可关注」** 可关注：该方案通过工具调用+多轮强化学习提升 VLM 机器人操作性能、同时用层次记忆压缩多轮交互上下文的组合设计，对轻量 Agent 的训练与上下文管理有参考价值。
+**「可关注」** 可关注：分层记忆压缩多轮交互上下文的方案，为紧凑开源 VLM 的多轮 agent 训练提供了不依赖专用 VLA 模型的可行路径。
 
-**标签**: `#harness`, `#memory`
+**标签**: `#harness`, `#memory`, `#reinforcement-learning`, `#vlm`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [DEAL 测试平台提出单反馈 agent 训练](https://huggingface.co/papers/2611.35765) ⭐️ 6.0/10
+### [HF 每日论文：DEAL 单反馈部署学习](https://huggingface.co/papers/2611.35765) ⭐️ 6.0/10
 
-2026-11-30，Hugging Face Daily Papers 收录论文，提出 DEAL 可执行测试平台。该平台包含通用工作区辅助与 AI 研究任务流，用于研究小型 LLM agent 从单反馈部署经验中改进的方法。论文指出，现有方案多在固定模型参数下调整 agent harness 的记忆或技能，而基于参数的学习方向仍待探索。当前材料内容被截断，未披露关键技术细节或实验结果。
+2026 年 11 月 30 日，Hugging Face Daily Papers 发布论文摘要，介绍可执行测试床 DEAL，用于训练小尺寸 LLM agent，通过部署阶段的单反馈数据提升性能，解决任务顺序到达时用户不愿重复评估相同任务的问题。DEAL 覆盖通用工作区辅助、AI 研究两类相关任务流，当前公开摘要内容截断，未提供完整技术细节、性能数据或实现说明，需查阅完整论文获取全量信息。
 
 rss · Hugging Face Daily Papers · 11月30日 00:00
 
-**「为什么重要」** 该工作将单反馈部署经验定位为 agent 训练信号，为 eval、harness 与记忆相关研究提供新评估视角。但论文缺乏实验验证，实际效果尚未证实。
+**「为什么重要」** 该研究瞄准小自托管 agent 部署后的实际迭代痛点，若单反馈参数训练方案可行，可降低用户重复评估成本，对 agent harness 开发与部署后优化场景有参考价值。
 
-**「可关注」** 可关注：DEAL 测试平台将单反馈部署经验作为 agent 训练信号，与现有记忆/技能调整方案形成对比。
+**「可关注」** 可关注：小 LLM agent 部署后，参数更新路线与现有记忆/技能适配路线的落地成本对比。
 
-**标签**: `#eval`, `#harness`, `#memory`
+**标签**: `#eval`, `#harness`, `#agent-learning`
 
 ---
 
@@ -118,14 +118,14 @@ rss · Hugging Face Daily Papers · 11月30日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-deals-1"></a>
-### [Epic 本周免费福利汇总](https://www.appinn.com/eggs-261127/) ⭐️ 8.0/10
+### [本周 Epic 免费福利汇总（11.27~12.3）](https://www.appinn.com/eggs-261127/) ⭐️ 8.0/10
 
-你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/eggs-261127/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;Epic 平台本周（11.27~12.3）限时免费发放 2 款游戏及 1 份游戏礼包：电脑端可领取双人合作平台跳跃游戏《面包和年糕》，手机端可领取解谜冒险游戏《小贴纸故事》，《火之石 – 放置点击英雄 RPG》标注价值 100 美元的礼包电脑、Android、iOS 均可领取。领取《火之石》礼包需通过 Epic 安装并登录游戏，新玩家需先通关第 15 关。
+你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/eggs-261127/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;少数派整理本周 Epic 限时免费福利，共包含 2 款游戏及 1 份标注价值 100 美元的游戏礼包：《面包和年糕》仅电脑端可领取，《小贴纸故事》仅 Android、iOS 端可领取，《火之石 – 放置点击英雄 RPG》礼包电脑、Android、iOS 均可领取。领取《火之石》礼包需通过 Epic 安装并登录游戏，新玩家需通关第 15 关，所有内容均为限时免费，材料未标注具体截止时间。
 
 rss · 小众软件 · 11月29日 09:44
 
-**「可关注」** 可关注：Epic 本周免费内容按终端划分领取范围，《火之石》礼包需满足安装登录、新玩家通关第 15 关的限定条件才可领取。
+**「可关注」** 可关注：Epic 本周限免内容按平台划分领取范围，《火之石》礼包存在新玩家需通关第 15 关的前置限制。
 
-**标签**: `#limited-free`, `#promo`, `#free-game`
+**标签**: `#free-tier`, `#promo`, `#limited-free`
 
 ---
