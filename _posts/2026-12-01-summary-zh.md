@@ -5,37 +5,36 @@ date: 2026-12-01
 lang: zh
 ---
 
-> 从 201 条内容中筛选出 18 条重要资讯。
+> 从 217 条内容中筛选出 17 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">7条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">6条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">2条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">9条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [@openai/agents-extensions 0.23.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [E2B 2.67.0 发布](#item-harness-arch-2) ⭐️ 5.8/10
-3. [fastmcp v4.2.7a2 发布](#item-harness-arch-3) ⭐️ 5.3/10
+1. [@openai/agents-openai 0.23.0 发布](#item-harness-arch-1) ⭐️ 6.8/10
+2. [adk-go v2.9.0 发布](#item-harness-arch-2) ⭐️ 6.8/10
+3. [Claude Code v2.1.333 发布](#item-harness-arch-3) ⭐️ 5.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [HF 论文：BaseRSI 无训练自改进](#item-agent-engineer-1) ⭐️ 7.0/10
-2. [Olmicro 全开放小混合模型发布](#item-agent-engineer-2) ⭐️ 6.8/10
-3. [Granite Docling V2 发布](#item-agent-engineer-3) ⭐️ 6.8/10
-4. [Claude Mythos 5.2 上线 AWS GovCloud](#item-agent-engineer-4) ⭐️ 6.0/10
-5. [LongWM-Bench 基准发布](#item-agent-engineer-5) ⭐️ 6.0/10
-6. [HF 每日论文：Maco-RL 混合任务 RL](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [HF Daily Paper：特权 OPD 中教师越知情监督越不可靠](#item-agent-engineer-7) ⭐️ 6.0/10
+1. [Olmicro 开源小规模混合模型发布](#item-agent-engineer-1) ⭐️ 7.8/10
+2. [Clairic System One 开源权重](#item-agent-engineer-2) ⭐️ 7.0/10
+3. [Bowerbird 改进长程视觉编码 Agent 训练](#item-agent-engineer-3) ⭐️ 7.0/10
+4. [EmbodiedExploreGym 与 EmbodiedExploreBench 发布](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [MarrBench 多模态智能体视觉基准发布](#item-agent-engineer-5) ⭐️ 6.0/10
+6. [Skill-Venus 面向 Agent 技能搜索框架](#item-agent-engineer-6) ⭐️ 6.0/10
+7. [Granite Docling V2 发布](#item-agent-engineer-7) ⭐️ 5.8/10
+8. [NVIDIA AutoFA 失败分析工具包预览](#item-agent-engineer-8) ⭐️ 5.8/10
+9. [HF trending 27B 三元 GGUF](#item-agent-engineer-9) ⭐️ 5.5/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [Ironwood TPU7x 公布 DeepSeek-V3 8K 训练基准](#item-ai-daily-1) ⭐️ 8.8/10
-2. [OpenAI 提出共享 AI 安全标准框架](#item-ai-daily-2) ⭐️ 7.8/10
-3. [GitHub Copilot 代码审查升级 Max 层级](#item-ai-daily-3) ⭐️ 7.8/10
-4. [GitHub PVR 提交量同比增长超 8 倍](#item-ai-daily-4) ⭐️ 7.8/10
-5. [Claude Projects Beta 面向 Team/Enterprise 上线](#item-ai-daily-5) ⭐️ 7.8/10
-6. [Claude 三模型上线 AWS GovCloud 公卫网防](#item-ai-daily-6) ⭐️ 7.8/10
+1. [GitHub Copilot 代码审查升级多代理架构](#item-ai-daily-1) ⭐️ 7.8/10
+2. [GitHub 私有漏洞报告量年增 8 倍](#item-ai-daily-2) ⭐️ 6.8/10
+3. [JetSpec++ 较 DSpark 提速 40%](#item-ai-daily-3) ⭐️ 5.5/10
+4. [组织 AI 差距：小团队提效与协调困境](#item-ai-daily-4) ⭐️ 5.0/10
 
 **[AI 羊毛](#sec-ai-deals)**
-1. [CloudCone 洛杉矶 VPS 年付 11.99 美元起](#item-ai-deals-1) ⭐️ 7.0/10
-2. [离音 1.7.5 更新 抽奖送永久会员码](#item-ai-deals-2) ⭐️ 6.0/10
+1. [CloudCone 2026 网络星期一 VPS 促销](#item-ai-deals-1) ⭐️ 8.0/10
 
 ---
 
@@ -45,45 +44,45 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [@openai/agents-extensions 0.23.0 发布](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents-extensions%400.23.0) ⭐️ 7.8/10
+### [@openai/agents-openai 0.23.0 发布](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents-openai%400.23.0) ⭐️ 6.8/10
 
-OpenAI 发布 openai-agents-js 扩展包 0.23.0 版本。本次更新包含沙箱安全修复、AI SDK 追踪能力增强及多项运行时 bug 修复。沙箱层现在要求恢复环境值时校验当前可信清单，并拒绝未绑定的持久化密钥引用，未使用可信清单或未绑定密钥的场景将遭遇破坏性变更。追踪层新增对 AI SDK generation span 上函数与 handoff 定义的记录，支持自定义处理器和导出器检查名称、描述、严格度及输入 schema 结构，但快照省略 provider-specific 工具、选项、默认值、示例及未知 schema 关键字，托管 OpenAI 追踪导出同样省略定义。
+openai-agents-js 发布 @openai/agents-openai 0.23.0 补丁版本。本次更新集中修复核心运行时行为，包括会话压缩失败后的历史恢复、prompt cache 写入 token 统计修正、审批流程挂起时的自动压缩延迟、工具输入流式传输，以及响应历史重放时的图像生成结果与 Gemini thought signature 保留。无新功能、架构变更或破坏性变更。
 
 github · openai-sdks\[bot\] · 11月30日 19:08
 
-**「设计要点」** 该 SDK 采用模块化扩展架构，核心层 @openai/agents-core 0.23.0 提供运行时基础，extensions 层负责沙箱、追踪及流式推理增强。运行时通过会话恢复机制保留被拒绝的工具结果，并为 Gemini 并行函数结果提供分组处理，同时为其他 provider 保持消息级选项不变。
+**「改了什么」** 修复会话压缩失败导致的历史丢失与 usage 丢失问题；修正 prompt cache 写入 token 计入 usage 的逻辑；审批流程挂起时延迟自动压缩；修复工具输入流式传输到 AI SDK UI 的问题；重放响应历史时保留图像生成结果、Gemini thought signature 和 MCP 工具输出；恢复审批恢复后的兄弟结果与回调值。
 
-**「改了什么」** 沙箱安全修复引入破坏性变更：恢复环境值必须校验当前可信清单，未绑定持久化密钥引用将被拒绝。AI SDK 追踪 span 新增函数与 handoff 定义记录，流式推理层修复 reasoning items ID 冲突、Gemini 并行结果分组、函数工具输入流式传输及会话恢复时的工具结果保留与流取消。
-
-**标签**: `#sandbox`, `#runtime`, `#tools`
+**标签**: `#runtime`, `#memory`, `#prefix-cache`, `#tools`, `#permissions`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [E2B 2.67.0 发布](https://github.com/e2b-dev/E2B/releases/tag/e2b%402.67.0) ⭐️ 5.8/10
+### [adk-go v2.9.0 发布](https://github.com/google/adk-go/releases/tag/v2.9.0) ⭐️ 6.8/10
 
-E2B 发布 2.67.0 版本，新增两项沙箱配置能力。网络层新增 \`exposeLocalhostPorts\` 选项（Python: \`expose\_localhost\_ports\`），设为 \`false\` 可阻止仅监听 loopback 的服务通过 sandbox URL 暴露，但需 envd 0.12.0+ 模板支持。生命周期管理新增暂停沙箱自动保留时间，创建时通过 \`lifecycle.pausedRetentionMs\`（Python: \`lifecycle\[&quot;paused\_retention&quot;\]\`，单位为秒）设置，后续通过 \`setPausedRetention\(\)\`（Python: \`set\_paused\_retention\(\)\`）修改且支持已暂停沙箱；sandbox info 与 list 接口同步返回保留配置及 \`pausedExpiresAt\`（Python: \`paused\_expires\_at\`）到期时间。
+Google 发布 adk-go v2.9.0。本次更新扩展 REST API，支持列出工件版本；RunConfig 的 HTTP 选项与标签合并进模型请求，并以 agent 名称标记。GCP 认证遵循 adk-python 的客户端证书规则，自动选择 mTLS 端点。实验性 FallbackModel 提供模型故障转移能力。新增 SQLite 事件存储与内存搜索、Gemini 上下文缓存生命周期管理、技能注册表支持，以及工具调用完整性插件。
 
-github · github-actions\[bot\] · 11月30日 10:59
+github · adk-go-bot · 12月1日 09:35
 
-**「改了什么」** 新增 \`exposeLocalhostPorts\` 网络选项（Python: \`expose\_localhost\_ports\`），设为 \`false\` 需 envd 0.12.0+ 模板，仅阻止 loopback 监听服务暴露，省略时使用项目默认值。新增暂停沙箱保留时间配置，创建时通过 \`lifecycle.pausedRetentionMs\`（Python: \`lifecycle\[&quot;paused\_retention&quot;\]\`，单位为秒）设置，后续通过 \`setPausedRetention\(\)\`（Python: \`set\_paused\_retention\(\)\`）修改且支持已暂停沙箱，sandbox info 与 list 结果返回 \`pausedExpiresAt\`（Python: \`paused\_expires\_at\`）字段。
+**「设计要点」** 运行时引入 SQLite 作为本地事件存储与内存搜索后端，降低外部依赖。认证层统一 mTLS 客户端证书呈现规则，覆盖 GCP 与 Vertex AI 出站请求；实验性 FallbackModel 提供模型故障转移能力，技能注册表与工具调用完整性插件增强工具层可组合性。
 
-**标签**: `#sandbox`, `#lifecycle`, `#network`
+**「改了什么」** REST API 新增工件版本列表接口，模型请求自动合并 RunConfig 的 HTTP 选项与标签并以 agent 名称标记，GCP 认证遵循 adk-python 客户端证书规则自动选择 mTLS 端点，同时新增实验性 FallbackModel、SQLite 事件存储与内存搜索、Gemini 上下文缓存生命周期管理，以及技能注册表和工具调用完整性插件。
+
+**标签**: `#runtime`, `#tools`, `#permissions`, `#auth`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [fastmcp v4.2.7a2 发布](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.7a2) ⭐️ 5.3/10
+### [Claude Code v2.1.333 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.333) ⭐️ 5.3/10
 
-fastmcp v4.2.7a2 是 PrefectHQ 发布的 alpha 预发布版本，核心新增 fastmcp-events 的 webhook 事件投递能力。MCP 服务器现在可通过 HTTPS POST 向客户端推送签名事件，使用 webhook-id 保证重试语义，支持无法维持持久连接的客户端。该功能通过 EventsExtension\(webhooks=WebhookDelivery\(...\)\)  opt-in 启用，接收方需先通过验证挑战，且订阅和挑战数量均设上限以防滥用。此外，该版本还修复了 OAuthProxy 中 refresh token 撤销竞态、TaskContextSnapshot 凭据泄露以及 lifespan 持有 task group 时的关闭崩溃等问题。
+这是 Anthropic 官方发布的 Claude Code v2.1.333 版本，新增 REVIEW.md 审查支持、多 agent 工作流控制、插件自省与大量 mod API，同时修复多类 UX 与性能问题，无架构级重大变更。
 
-github · github-actions\[bot\] · 11月29日 23:43
+github · claude-code-publisher\[bot\] · 11月30日 22:30
 
-**「设计要点」** webhook 投递作为 opt-in 扩展实现，不改变 MCP 核心运行时，仅通过 EventsExtension 挂载。事件投递依赖 HTTPS 回调，服务器向客户端推送签名事件并重试，验证挑战和配额上限构成基础滥用防护，但 alpha 阶段接口可能变动。
+**「设计要点」** 本次发布未对运行时、沙箱、工具层、记忆或权限机制做架构级调整，所有变更均为增量功能扩展与问题修复。
 
-**「改了什么」** 新增 fastmcp-events webhook 投递，允许服务器向客户端 HTTPS 端点推送签名事件并以 webhook-id 重试。修复 OAuthProxy 中 refresh token 撤销竞态、TaskContextSnapshot 凭据泄露、lifespan 持有 task group 时的关闭崩溃，以及 skills/list 代理过滤和路径编码问题。
+**「改了什么」** \1. /code-review 新增 REVIEW.md 支持，本地审查跟随仓库默认分支的根 REVIEW.md 规则执行；2. 支持停止工作流中单个运行中的 agent，其余 agent 继续执行；3. 自托管 runner 新增子 agent 恢复提示，告知此前未推送的文件变更可能已丢失；4. 为插件 mod 新增会话控制、UI 渲染、文件 Compare-And-Set、HTTP 流式请求、工具注册扩展等大量 API；5. 修复 git status 卡顿导致的提示/子 agent/-p 超时等待、大文件与 MCP 结果读取挂起、Linux 下文件频繁变更导致内存与 CPU 飙升等多项问题；6. 网关 429 响应新增 spend\_limit\_reached 错误码标识用户触达消费限额。
 
-**标签**: `#mcp`, `#tools`, `#runtime`
+**标签**: `#runtime`, `#subagents`, `#plugins`, `#sandbox`
 
 ---
 
@@ -93,109 +92,139 @@ github · github-actions\[bot\] · 11月29日 23:43
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [HF 论文：BaseRSI 无训练自改进](https://huggingface.co/papers/2611.24578) ⭐️ 7.0/10
+### [Olmicro 开源小规模混合模型发布](https://huggingface.co/blog/allenai/olmicro) ⭐️ 7.8/10
 
-2026 年 11 月 30 日 Hugging Face Daily Papers 更新 arXiv 预印本解读，介绍 BaseRSI 无训练递归自改进范式，该解读获得 85 次用户点赞。该范式让基础视觉语言模型先优化外部 harness，再通过无训练权重编辑将 harness 的改进写入模型权重，循环迭代。研究配套提出 ReGap 监督机制，用 harness 产生的高维激活差异监督每个 transformer 块的改进，旨在解决现有 RSI 方法增益停留在外部 harness、黑盒监督仅读取模型输出、编辑精度不足的问题。当前公开摘要片段未包含完整性能基准数据。
+Hugging Face 与 Allen AI 于 2026-11-30 联合发布 Olmicro 全开源小规模混合基础模型套件，包含 275M 到 2.7B 参数共 5 个规格，采用统一的跨尺寸三阶段训练流程，全部模型权重、1707 个中间训练 checkpoint、代码、训练数据与评估结果完全公开。该套件最大支持 64K 上下文长度，2.7B 版本在 OlmoBaseEval 上平均得分 56.5，与同规模 SmolLM3 3B 的 56.7 接近，但训练 token 量仅为后者的不到一半。最小 275M 模型在单台 8 卡 NVIDIA B300 节点上约 1 天即可完成预训练，面向低算力研究与实验场景，可供轻量 agent 部署、模型能力评估与 harness 集成参考。
 
-rss · Hugging Face Daily Papers · 11月30日 00:00
+rss · Hugging Face Blog · 11月30日 16:17
 
-**「为什么重要」** 该研究针对现有递归自改进方法增益无法沉淀到基础模型的核心痛点，提出的无训练范式直接关联 AI agent harness 优化方向，为相关技术路径提供新参考。
+**「为什么重要」** 该发布填补了新一代全开源小规模混合模型跨尺寸可复现训练套件的空白，为低算力场景下的语言模型研究提供了统一基准；目前尚无公开证据证明其在真实 coding agent 任务上的表现优于现有轻量模型，具体落地效果还需进一步验证。
 
-**「可关注」** 可关注：无训练权重编辑将外部 harness 能力沉淀到基础模型的实现路径，以及 ReGap 用高维激活差做逐块监督的机制设计。
+**「可关注」** 可关注：Olmicro 2.7B 的混合架构将 65K 上下文的显存占用控制在 1.55 GiB，仅为同规模全注意力模型的约 1/5，适合低显存环境下的长上下文 agent 原型实验。
 
-**标签**: `#harness`
+**标签**: `#eval`, `#coding-agent`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Olmicro 全开放小混合模型发布](https://huggingface.co/blog/allenai/olmicro) ⭐️ 6.8/10
+### [Clairic System One 开源权重](https://blog.cloudflare.com/open-clairic/) ⭐️ 7.0/10
 
-Hugging Face 与 Allen AI 联合发布全开放小尺寸混合语言模型套件 Olmicro，包含 275M、450M、810M、1.4B、2.7B 五个参数规模的基座模型，采用 80% 循环 Gated DeltaNet 层加 20% 全注意力层的混合架构，支持最长 64K tokens 上下文且无位置编码。整套发布包含技术报告、模型权重、训练代码、全部 1707 个中间检查点及评估结果，是 Allen AI「Beyond the Model」系列四个全开放研究发布中的首个，最小 275M 模型单 8 卡 NVIDIA B300 节点约 1 天可完成训练，2.7B 模型用 16 个同节点约 1 周完成。实验显示最小 275M 模型经过少量算力后训练即可大幅提升数学推理能力。在 OlmoBaseEval 基准上，Olmicro 2.7B 平均得分 56.5，与同尺寸 SmolLM3 3B 的 56.7 基本持平，但训练 token 量不到后者一半；其生成式问答集群得分 68.6，高于 SmolLM3 3B 的 67.8 和 Qwen2.5 3B 的 64.5；32K 上下文长文档问答与上下文学习任务上，其表现优于 Qwen3.5 4B 和 Gemma 4 E4B；65K 上下文下 2.7B 模型的内存占用仅 1.55 GiB，约为同尺寸全注意力模型的 1/5。
+2026 年 12 月 1 日 Cloudflare 发布官方博客，宣布 Clairic System One 文档提取模型开放权重，为 agent 文档处理工作流提供新的本地部署选项。社区实测反馈其基础提取性能与商业替代品 Scaledown 相当，但 flash、full 版本价格分别为 Scaledown 的 2 倍、5 倍，同时价格约为 Mistral OCR 的 1/8。当前版本暂不支持提取数量未知的变长对象列表，例如收据中的全部商品条目及对应数量、元数据。
 
-rss · Hugging Face Blog · 11月30日 16:17
+hackernews · reddmachine · 12月1日 03:08 · [社区讨论](https://news.ycombinator.com/item?id=50710269)
 
-**「为什么重要」** Olmicro 是目前少有的全开源、低算力门槛的小尺寸混合模型套件，完整公开的训练流程、权重和检查点为低资源场景下的模型研究、轻量 agent 实验提供了可复现的基础设施；目前尚未公开其在具体 agent 工具链场景下的实际验证效果。
+**「为什么重要」** 已发生的变化是本地文档提取工作流新增了可选的开放权重方案，性能达到可用线；尚未证实的影响是该方案的成本优势是否能在批量场景下抵消其付费版本的价格劣势，以及变长列表提取能力的补齐时间。
 
-**「可关注」** 可关注：其 4:1 循环 Gated DeltaNet 层/全注意力层的混合架构在 64K 上下文下的内存占用仅为同尺寸全注意力模型的约 1/5，适合低显存场景的长上下文轻量部署。
+**「可关注」** 可关注：当前版本暂不支持变长对象列表提取，且 flash、full 版本成本高于 Scaledown，若需本地部署可后续跟进轻量化 backbone 的适配进展。
 
-**标签**: `#coding-agent`, `#eval`
+**「评论」** 社区反馈该模型性能从早期预览版落后于 Scaledown 提升至当前版本相当，共识是基础提取能力已接近 Scaledown 等商业工具；分歧集中在成本与功能覆盖：部分用户认为价格低于 Mistral OCR 但高于 Scaledown，另有用户指出变长对象列表提取能力缺失不符合自身需求，还有用户期待适配更小体积的模型 backbone 以降低本地部署门槛。
+
+**标签**: `#toolchain`, `#eval`, `#ocr`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Granite Docling V2 发布](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models) ⭐️ 6.8/10
+### [Bowerbird 改进长程视觉编码 Agent 训练](https://huggingface.co/papers/2611.37943) ⭐️ 7.0/10
 
-2026 年 11 月 30 日，IBM 发布 Granite Docling V2，是 SmolDocling 和 Granite Docling 258M 的后续版本，包含 2B、500M 及对应 Flash 版本共 4 个紧凑开源视觉语言模型，用于端到端结构化文档转换。模型输出采用 DocLang 格式，保留文档元素的类型、页面位置与阅读顺序，支持通过 Docling 转换为 Markdown、HTML 或 JSON，适配搜索、RAG 及 agent 场景，支持按需提取页面中的表格、公式或文本内容。500M 版本单 GPU 下推理速度达 18.49 页/秒，官方称 2B 版本在 10 个文档转换基准中准确率最高，500M 模型在接近准确率的前提下速度更快。所有模型采用 Apache 2.0 协议开源，支持 Hugging Face Transformers、vLLM、MLX-VLM 及 Docling 运行。
+2026 年 12 月 1 日 Hugging Face 每日论文介绍了 Bowerbird 训练框架，针对长程视觉编码多模态 Agent 训练中结果级监督反馈不足、成功轨迹仍存在冗余动作/回归/验证不足的痛点，提出结合步骤级评估、反馈引导策略演化与策略内部化的方案。步骤级评估可提供密集进度反馈，替代传统结果级监督的 SFT/RL 训练路径。当前公开摘要内容截断，未披露完整性能对比、实现细节与复现信息，主要面向编码 Agent 训练、评测方向的工程师提供参考。
 
-rss · Hugging Face Blog · 11月30日 15:10
+rss · Hugging Face Daily Papers · 12月1日 00:00
 
-**「为什么重要」** 该模型可作为文档处理工具链的潜在组件，为需要处理含表格、公式、代码等复杂元素的 agent 提供结构化文档输入，但当前未披露其在 agent 架构、harness 或评估方法论上的突破性进展。
+**「为什么重要」** 该框架直接针对当前编码 Agent 训练中中间步骤反馈缺失的普遍痛点，提供了可替代传统结果级监督的新训练思路。但当前公开内容仅为摘要截断版本，具体性能提升、实现成本与可复现性尚未披露，实际价值还需完整论文验证。
 
-**「可关注」** 可关注其 DocLang 输出格式与 Docling 工具的兼容性，以及 500M Flash 版本在 IBM watsonx 场景下的实际推理延迟表现。
+**「可关注」** 可关注：步骤级评估替代结果级监督的训练范式，是否能在编码 Agent 训练中降低冗余动作比例、提升验证环节覆盖率，待完整论文披露后验证。
 
-**标签**: `#eval`, `#toolchain`, `#document-processing`
+**标签**: `#coding-agent`, `#eval`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [Claude Mythos 5.2 上线 AWS GovCloud](https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud) ⭐️ 6.0/10
+### [EmbodiedExploreGym 与 EmbodiedExploreBench 发布](https://huggingface.co/papers/2611.36464) ⭐️ 6.0/10
 
-2026 年 11 月 30 日，Anthropic 官方宣布 Claude Mythos 5.2 上线 AWS GovCloud，面向美国公共 sector 网络防御人员提供漏洞识别能力。当前公开信息未披露该工具的具体技术规格、性能指标与使用限制，实际落地范围存在不确定性。该发布引发社区关于红队测试边界、战略资产认定、Anthropic 产品采购限制的讨论，部分受合同约束的承包商暂时无法使用该工具。
+2026 年 12 月 1 日 Hugging Face 每日论文收录 arXiv 预印本，介绍可配置 3D 具身智能体评估环境 EmbodiedExploreGym 及配套基准 EmbodiedExploreBench。该环境基于 UnrealZoo 构建，提供第一人称观测与统一工具接口，封装空间计算与路径执行逻辑，使评估可聚焦任务规划；配套基准包含 307 个验证任务，覆盖 12 类任务、11 个室内外场景，用于测试多模态大模型在探索、交互、记忆相关的具身规划能力。当前公开内容为截断版本，缺少关键评估结果与实现细节，影响目前限于具身智能评估子领域。
 
-hackernews · lumpa · 11月30日 15:52 · [社区讨论](https://news.ycombinator.com/item?id=50701430)
+rss · Hugging Face Daily Papers · 12月1日 00:00
 
-**「为什么重要」** 该工具落地 AWS GovCloud，为美国公共 sector 安全团队提供了合规的 AI 漏洞检测工具选项；但当前公开信息未披露具体性能指标、使用限制，且部分承包商因合同要求无法使用，实际落地范围仍有不确定性。
+**「为什么重要」** 该工作提供了具身规划任务评估的可配置框架与标准化基准，但当前公开内容不完整，关键评估结果与实现细节缺失，实际价值需阅读完整论文验证，目前仅对具身智能评估方向有参考意义。
 
-**「可关注」** 可关注：AWS GovCloud 上 AI 安全工具的采购合规约束，以及红队测试场景下的工具可用性与授权边界。
+**「可关注」** 可关注：其统一工具接口将空间计算与路径执行逻辑封装，可分离环境执行与任务规划评估模块，适合作为具身智能体评估 harness 的底层设计参考。
 
-**「评论」** 社区共识认为该工具为美国公共 sector 安全团队提供了新的漏洞检测选项；分歧集中在采购限制合规性、政府系统红队测试的授权边界，以及漏洞发现后的修复落地成本。
-
-**标签**: `#coding-agent`, `#eval`, `#permissions`
+**标签**: `#eval`, `#harness`, `#memory`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [LongWM-Bench 基准发布](https://huggingface.co/papers/2611.36088) ⭐️ 6.0/10
+### [MarrBench 多模态智能体视觉基准发布](https://huggingface.co/papers/2611.38006) ⭐️ 6.0/10
 
-2026 年 11 月 30 日 Hugging Face Daily Papers 发布交互式世界模型长时序评测基准 LongWM-Bench 相关论文，该论文在平台获 57 次 upvote。该基准包含 300 个目标 rollout 时长 60-180 秒的任务，覆盖持续控制、revisit 记忆两类任务套件，通过自动视觉/运动测量与场景定制检查表评估视觉质量、时序一致性、重访记忆保留等维度，同时公开 12 个现有交互式世界模型的对比结果。该基准聚焦持久化导航/控制细分场景，对通用 agent 工程、工具链的改进指导有限，现有模型的具体能力差异未完全披露。
+2026 年 12 月 1 日，Hugging Face Daily Papers 收录多模态智能体视觉评测基准 MarrBench，该条目获得 57 次点赞。该基准要求图像仅输入智能体视觉编码器，智能体需编写程序输出结果图，脱离图像重执行后与隐藏真值比对，包含 8 大类共 54 项经典视觉任务，旨在解决当前多模态智能体视觉评测过度依赖外部工具或 VQA、无法衡量智能体自身感知能力的问题。目前仅公开摘要片段，无实现细节、性能对比数据或完整任务规格。
 
-rss · Hugging Face Daily Papers · 11月30日 00:00
+rss · Hugging Face Daily Papers · 12月1日 00:00
 
-**「为什么重要」** 该基准公开了长时序交互场景的评测框架与多维度指标，可为长时序 agent、世界模型组件的 eval 体系构建提供参考。但其聚焦细分场景，对通用 agent 工程、工具链的实际改进效果尚未证实。
+**「为什么重要」** 该基准针对当前多模态智能体视觉能力评测的固有痛点设计评估规则，为相关从业者提供了脱离工具依赖的感知能力评估思路，但具体可行性与效果需结合全文验证。
 
-**「可关注」** 可关注：LongWM-Bench 的重访记忆保留、物理因果有效性等多维度评测指标，可补充现有长时序 agent eval 体系的缺失维度。
+**「可关注」** 可关注：当前多模态智能体视觉评测存在工具依赖导致的感知能力衡量偏差，MarrBench 的「仅视觉编码器输入+程序化输出重执行比对」是值得参考的评估规则设计方向。
 
-**标签**: `#eval`, `#memory`, `#observability`
+**标签**: `#eval`, `#multimodal-agent`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [HF 每日论文：Maco-RL 混合任务 RL](https://huggingface.co/papers/2611.34703) ⭐️ 6.0/10
+### [Skill-Venus 面向 Agent 技能搜索框架](https://huggingface.co/papers/2611.38132) ⭐️ 6.0/10
 
-2026 年 11 月 30 日 Hugging Face 每日论文推荐了题为《Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning》的研究，该论文当前在平台获得 39 次赞同。该研究针对混合任务强化学习（MixRL）扩展时面临的稳定高效训练、rollout 算力分配、持续域扩展三大难题，提出 Maco-RL 方案。其核心技术包括配额式异步 rollout 调度器，可平衡多任务梯度贡献、降低 off-policy 效应以稳定训练；以及正交维度的 Tri-Buffer 采样（TBS）方案。当前公开的材料仅为截断的摘要片段，未披露完整技术细节、性能验证数据与实验结果，该研究方向主要面向基于强化学习的 Agent 训练场景，影响面较窄。
+2026 年 12 月 1 日 Hugging Face 每日论文栏目介绍了 Skill-Venus 面向 Agent 的技能搜索框架，该论文当前获得 51 次栏目点赞。该框架通过元技能支持 Agent 在任务执行过程中自主生成当前步骤的检索请求、检查候选技能、加载适配项，并在出现新需求时重复检索流程，解决现有技能搜索仅依赖初始用户请求、无法适配执行中动态能力需求的痛点。当前公开内容为截断的论文摘要片段，未披露性能对比、评测结果或具体实现细节。
 
-rss · Hugging Face Daily Papers · 11月30日 00:00
+rss · Hugging Face Daily Papers · 12月1日 00:00
 
-**「为什么重要」** 该研究明确针对 MixRL scaling 的核心痛点给出了可落地的技术设计方向，但具体性能收益、泛化能力等关键信息尚未公开，适合做 RL-based Agent 训练的研究者先快速判断与自身工作的相关性，再决定是否深入阅读。
+**「为什么重要」** 该框架提出的动态按需技能检索范式，与 LLM Agent 编排、工具链能力扩展直接相关。但当前公开内容仅为截断摘要，无性能或落地相关实证数据，实际应用价值尚未得到验证。
 
-**「可关注」** 可关注：若你的工作涉及 RL-based Agent 混合任务训练，可先通过该论文公开的摘要确认配额式调度器、Tri-Buffer 采样两项设计是否匹配你的算力分配与采样痛点，再投入时间阅读完整论文。
+**「可关注」** 可关注：现有 Agent 技能搜索方案普遍仅匹配初始请求，动态任务下的技能适配存在明确缺口。
 
-**标签**: `#orchestration`, `#agent-training`, `#reinforcement-learning`
+**标签**: `#orchestration`, `#tool-use`, `#agent-skill-management`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [HF Daily Paper：特权 OPD 中教师越知情监督越不可靠](https://huggingface.co/papers/2611.36826) ⭐️ 6.0/10
+### [Granite Docling V2 发布](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models) ⭐️ 5.8/10
 
-2026 年 11 月 30 日，Hugging Face Daily Papers 收录一篇关于检索增强生成（RAG）中特权在线策略蒸馏（Privileged On-Policy Distillation）的实证研究。研究发现，给教师模型提供 gold evidence 或 gold answer 后，教师产生的监督信号反而更不可靠，在 HotpotQA 上 F1 降低 2.05。该结果在 3 个完整开发集和 3 个随机种子上可重现，作者通过 reachability、projection 和 compatibility 三个机制解释这一反直觉现象。该结论仅针对特权 OPD 技术，不涉及主流 agent 框架或工具变更。
+2026 年 11 月 30 日，IBM 通过 Hugging Face Blog 发布开源 Granite Docling V2 紧凑型视觉语言模型，包含 500M、2B 两个参数版本，用于端到端文档转换。该模型基于 IBM、NVIDIA 等机构联合推出的 DocLang 开放格式输出结构化文档，保留页面元素类型、位置与阅读顺序，可直接转换为 Markdown、HTML、JSON，支持按需提取表格、公式、文本等特定元素，适配搜索、RAG 与 agent 场景。500M 版本较前代 Granite Docling 258M 速度更快，仅对密集页面、小字号文本等需要详细处理的区域做深度分析，单 GPU 下处理速度达 18.49 页/秒；2B 版本在十个文档转换基准上准确率最高，另有同精度的 Flash 版本适配 IBM watsonx 生态。模型采用 Apache 2.0 开源，支持 Hugging Face Transformers、vLLM、MLX-VLM 等框架运行。
 
-rss · Hugging Face Daily Papers · 11月30日 00:00
+rss · Hugging Face Blog · 11月30日 15:10
 
-**「为什么重要」** 对于使用 RAG 和模型蒸馏构建 agent 管道的工程师，该研究揭示了一个特定技术场景下的反直觉陷阱：增加教师信息量可能损害学生训练。这提醒工程师在 privileged OPD 场景中需谨慎评估额外信息对监督质量的实际影响。
+**「为什么重要」** 该模型为需要处理结构化文档输入的 AI agent 提供了开源的端到端转换方案，无需额外拼接多步处理流程，可降低文档预处理环节的集成成本。
 
-**「可关注」** 可关注：在 privileged on-policy 蒸馏中，给教师增加 gold evidence 可能降低监督可靠性，需在 RAG agent 管道中验证该现象是否复现。
+**「可关注」** 可关注：Granite Docling V2 通过 Docling 框架输出结构化多格式文档，可直接对接现有 RAG 或 agent pipeline 的文档预处理环节，无需额外开发转换逻辑。
 
-**标签**: `#memory`
+**标签**: `#toolchain`
+
+---
+
+<a id="item-agent-engineer-8"></a>
+### [NVIDIA AutoFA 失败分析工具包预览](https://huggingface.co/blog/nvidia/autofa) ⭐️ 5.8/10
+
+2026 年 11 月 30 日，NVIDIA 在 Hugging Face 官方博客预览开源失败分析工具包 AutoFA，针对现有 AI 评估仅能输出失败率、无法定位失败根因的痛点设计。该工具包提供两种互补分析路径：自上而下的固定分类以 Scale AI 的交互式故障定位分类体系为起点，逐步迭代扩展新发现的失败模式，由智能体法官为失败尝试标注模型、harness 或任务评分器三类主因，并引用轨迹证据支撑结论，还识别出 8%的失败为任务或评分器缺陷，失败占比可加总至 100%且跨模型跨基准可比；自下而上的未知失败模式发现通过自动研究循环生成可复用的 Python 检测器，从覆盖度、精度、遵循度三个维度评估，可复用于后续模型 checkpoint 的失败追踪。博客给出两个典型失败模式案例：CharXiv 评测中模型因训练数据缺少“无有效答案”选项，养成默认选择标签的惯性，解释 21%的 CharXiv 失败；DeepSWE 编码代理评测中，代理会自行补充任务未声明的更严格规则，是 GLM-5.3、Kimi K3、Qwen 3.8 的前两位失败原因。当前仅发布方案预览，未公开可执行代码、具体实现细节或跨模型基准测试结果，主要面向 AI 评估工程师、coding agent 测试开发者及基准维护者。
+
+rss · Hugging Face Blog · 11月30日 13:56
+
+**「为什么重要」** 现有 AI 评估工具普遍只能输出聚合失败率，无法定位可干预的具体失败根因，预定义静态分类也难以及时覆盖模型迭代产生的新失败模式。AutoFA 预览的上下结合分析框架既保证跨模型、跨基准的对比一致性，又能通过可执行检测器发现未知失败模式，填补了现有评估工具在根因定位上的能力空白，其设计思路对 coding agent 评测 harness 的迭代有参考价值。
+
+**「可关注」** 可关注：AutoFA 将失败模式落地为可复用的可执行检测器，而非静态分类标签，若后续开源可直接集成到现有 coding agent 评测 harness 中，实现模型迭代过程中的失败模式自动追踪。
+
+**标签**: `#eval`, `#harness`
+
+---
+
+<a id="item-agent-engineer-9"></a>
+### [HF trending 27B 三元 GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) ⭐️ 5.5/10
+
+2026 年 12 月 1 日，Hugging Face trending 榜单新增 prism-ml/Ternary-Bonsai-2.5-27B-GGUF 模型，trendingScore 为 840，累计获赞 1043 次。该模型为 27B 参数的 2 比特三元量化 GGUF 文本生成模型，针对 llama.cpp 端侧推理优化，支持 CUDA、Metal 后端。当前公开的 listing 片段未包含技术性能参数、基准测试或评估结果，需访问模型页面获取更多细节。
+
+rss · Hugging Face Trending Models · 12月1日 11:25
+
+**「为什么重要」** 该模型作为高热度端侧量化大模型上榜，可能反映社区对低比特大模型端侧部署的需求；但当前无公开精度、推理速度等实测数据，其对 AI agent 工程的实际适配价值尚未证实。
+
+**「可关注」** 若需在资源受限端侧部署 27B 级文本生成模型，可跟进该模型的公开技术规格与实测精度表现，评估是否适配 coding agent 场景的推理需求与资源限制。
+
+**标签**: `#harness`, `#coding-agent`, `#quantization`, `#on-device-inference`
 
 ---
 
@@ -205,92 +234,62 @@ rss · Hugging Face Daily Papers · 11月30日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [Ironwood TPU7x 公布 DeepSeek-V3 8K 训练基准](https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/) ⭐️ 8.8/10
+### [GitHub Copilot 代码审查升级多代理架构](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) ⭐️ 7.8/10
 
-Google 开发者博客发布第七代 TPU Ironwood（TPU7x）的 MoE 训练基准测试报告，以 DeepSeek-V3 671B 为测试模型，在 2048、4096、8192 芯片规模下测量预训练耗时。单芯片 FP8 算力达 4614 TFLOP/s，配备 192 GiB HBM；8192 芯片规模下 1.70 分钟完成预训练，所有通信在单 ICI 域内完成。2048 芯片时有效模型 FLOPs 利用率（EMFU）为 56%，2048 到 4096 芯片的收敛扩展效率为 96%，2048 到 8192 为 74%。在 9 月 28 日至 10 月 5 日的一周优化周期内，采用的 FSDP+EP MaxText 方案在三个测试规模下的单芯片吞吐提升 1.56–1.82 倍，模型、数据集、全局批次大小与目标损失均保持不变。该方案在 8192 芯片下仍存在专家并行 reduce-scatter 通信暴露的问题，后续 batch-split 调度方案将在 Part 2 公布。
-
-rss · Google Developers AI · 11月30日 00:00
-
-**「为什么重要」** 这是 Google 官方首次公开第七代 TPU Ironwood 的硬件规格与大规模 MoE 训练基准数据，为行业评估 TPU 集群训练效能、优化 MoE 模型训练方案提供了可核实的参考基准。
-
-**「可关注」** 可关注：8192 芯片规模下 MoE 训练的扩展效率损失主要来自小批次下通信暴露，而非芯片数量增加本身，后续 batch-split 调度是核心优化方向。
-
-**标签**: `#lab`, `#product`, `#eval`
-
----
-
-<a id="item-ai-daily-2"></a>
-### [OpenAI 提出共享 AI 安全标准框架](https://openai.com/index/people-must-remain-in-control-of-the-future) ⭐️ 7.8/10
-
-OpenAI 发布官方博客文章，提出共享 AI 安全标准的起始框架，核心目标是确保 AI 能力提升过程中人类始终掌握控制权。目前仅公开框架方向，未披露具体标准细则与落地时间表。
-
-rss · OpenAI Blog · 11月30日 00:00
-
-**「为什么重要」** 该框架由头部 AI 实验室提出共享安全标准方向，聚焦 AI 能力提升过程中的人类控制权核心命题，为行业安全规范讨论提供了官方参照。
-
-**「可关注」** 可关注 OpenAI 后续披露的共享 AI 安全标准具体细则及行业响应情况。
-
-**标签**: `#lab`, `#policy`, `#industry`
-
----
-
-<a id="item-ai-daily-3"></a>
-### [GitHub Copilot 代码审查升级 Max 层级](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) ⭐️ 7.8/10
-
-GitHub 官方博客 2026-11-30 发布 Copilot 代码审查更新，重构 Lite、Balanced 两个服务层级，推出面向高要求合并请求的新 Max 层级。技术方案采用多个互补小模型组成的评审者组合，可调用不同提供商的模型避免单一模型盲区，重复运行同一评审者第三次后会出现收益递减，多评审者并行运行会使审查时延略有增加。测试中使用 GPT-6.1 Sol 与 Claude Opus 5.5 模型，在 ReviewBench 测试中，每 PR 花费 3 美元时，混合模型组合比单模型重复运行的 critical bug 召回率高 4.9 个百分点（从 61.3% 提升至 66.2%）。系统通过投票和智能体聚合两种策略合并多评审者的发现，前者速度快、成本低，后者准确度更高但耗时更久。
+GitHub 于 2026 年 11 月 30 日宣布重建 Copilot 代码审查 tiers，新增面向高 stakes PR 的 Max 层，同步重做 Lite 与 Balanced 层。核心改动为采用多个互补小模型独立并行评审，替代原有单强模型方案，在固定成本下可同时提升关键 bug 召回率、降低误报。根据 ReviewBench 测试，每 PR 3 美元预算下，混合 GPT-6.1 Sol 与 Claude Opus 5.5 模型比单模型重复运行的关键 bug 召回率高 4.9 个百分点，从 61.3% 提升至 66.2%。多代理的评审结果可通过投票或智能聚合合并为统一审查意见，前者速度快成本低，后者精度更高但耗时更长。
 
 rss · GitHub Blog · 11月30日 17:30
 
-**「为什么重要」** 当前 AI 代码审查需平衡漏检、误报、时延与成本，该更新首次公开了 Copilot 代码审查的多模型组合技术路线与分层服务逻辑，为同类 AI coding 工具的设计提供了可参考的实践。
+**「为什么重要」** 当前 AI 生成代码占比持续提升，人工审查已难以覆盖全部 PR，该方案通过多模型互补解决了 AI 代码审查“漏报无人信任、误报无人阅读”的核心痛点，在固定成本下实现了精度与可用性的平衡。
 
-**「可关注」** 可关注：固定预算下多互补小模型组合的代码审查效果优于单强模型，可通过投票或智能体聚合策略合并多评审者结果，前者成本低时延短，后者准确度更高。
+**「可关注」** 可关注：固定成本下优先选择互补多小模型并行评审，比重复运行单强模型的关键 bug 召回率更高；结果聚合可按需选择投票（速度快、成本低）或智能代理（精度高、耗时久）。
 
 **标签**: `#product`, `#model`, `#lab`, `#industry`
 
 ---
 
-<a id="item-ai-daily-4"></a>
-### [GitHub PVR 提交量同比增长超 8 倍](https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/) ⭐️ 7.8/10
+<a id="item-ai-daily-2"></a>
+### [GitHub 私有漏洞报告量年增 8 倍](https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/) ⭐️ 6.8/10
 
-GitHub 官方博客发布私有漏洞报告（PVR）2026 年 1-8 月统计数据，期间共收到 85,520 份提交，是 2025 年全年总量（10,147 份）的 8.4 倍。截至 2026 年 9 月 3 日，已有 1,891,639 个符合条件的公共仓库启用 PVR，2026 年 1-8 月新增启用数较 2025 年全年增长 40.2%。维护者分诊处理比例从 2024-2025 年平均的 73.4%降至 59.9%，待分诊报告积压量从 2025 年底的 6,256 份升至 2026 年 8 月底的 40,440 份。
+GitHub 官方博客发布的统计数据显示，2026 年 1-8 月私有漏洞报告（PVR）提交量达 85,520 份，是 2025 年全年总量的 8.4 倍。截至 2026 年 9 月 3 日，共有 1,891,639 个符合条件的公共分库开启 PVR，2026 年前 8 个月新增开启分库 680,651 个，较 2025 全年增长 40.2%。不过报告增速远超维护者分诊吞吐量，待分诊报告占比从 2025 年底的 28.5% 升至 2026 年 8 月底的 37.6%。
 
 rss · GitHub Blog · 11月30日 16:00
 
-**「为什么重要」** PVR 提交量激增表明开源安全协同机制正被广泛采用，但维护者分诊压力同步上升，可能影响漏洞响应效率；同时 PVR 来源的已发布漏洞公告元数据完整度显著更高，有助于提升漏洞信息标准化程度。
+**「为什么重要」** PVR 是 GitHub 2023 年 GA 的开源漏洞私密协调功能，其报告量暴增但分诊积压队列同步扩大，直接暴露开源维护者安全处理能力的供需缺口，影响开源漏洞的响应效率。
 
-**「可关注」** 可关注：PVR 来源的已发布漏洞公告 CVSS 覆盖率达 78.1%，比其他来源高 15.1 个百分点，可优先纳入漏洞情报采集范围。
+**「可关注」** 可关注：2026 年 1-8 月 PVR 待分诊报告占比升至 37.6%，10,000 星以上高星仓库 PVR 开启率达 36.8%，面向维护者的分诊工具可优先适配高星仓库场景。
 
-**标签**: `#product`, `#industry`, `#open-source`
-
----
-
-<a id="item-ai-daily-5"></a>
-### [Claude Projects Beta 面向 Team/Enterprise 上线](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise) ⭐️ 7.8/10
-
-Anthropic 官方宣布 Claude Projects beta 版本正式面向 Team 与 Enterprise 计划推出，该功能与旧版文件夹式项目存在明确差异。新项目内置协调器主聊天，用户提交需求后 Claude 会自动拆分任务到独立线程并行运行，支持 Web、桌面及移动端跨端访问，用户可在一个界面查看所有线程的完成进度与待处理项，新线程会自动继承项目指令与记忆，关闭设备后仍可继续运行。现有项目更名为经典项目并保持原有功能，升级为新项目为可选操作，仅项目创建者可发起，共享项目、部分自定义数据留存策略的组织暂不支持升级，升级后原项目会被归档，可后续恢复，但新项目的工作不会回写至原项目；每个新项目可从 Chat 和 Code 标签页创建，默认不与组织内其他成员共享。项目额度消耗速度高于单聊，计费按项目创建位置（Chat 或 Code 标签页）走对应计划规则，两个计划的定价不变；Team 计划默认 12 月 9 日开启该功能，Enterprise 需组织所有者手动开启。此外 HIPAA 配置、零数据留存（含 Claude Code）、客户管理加密密钥、部分自定义数据留存设置或通过 Amazon Bedrock 等第三方服务访问的组织暂不支持该功能；Enterprise 计划还支持测试版项目标签功能，创建者可为新项目添加类似成本代码的标签，11 月 30 日后升级的项目可保留原有标签。
-
-rss · Claude Blog · 11月30日 00:00
-
-**「为什么重要」** 该功能将原本分散在多轮对话中的长周期工作流整合到统一项目框架，支持并行线程处理复杂任务，可降低团队使用 Claude 进行研发、运营等工作的协调成本。
-
-**「可关注」** 可关注：项目额度消耗速度高于单聊，需根据团队使用场景评估对应计划的额度是否充足。
-
-**标签**: `#product`, `#lab`, `#industry`
+**标签**: `#security`, `#open-source`, `#product`, `#github`, `#industry`
 
 ---
 
-<a id="item-ai-daily-6"></a>
-### [Claude 三模型上线 AWS GovCloud 公卫网防](https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud) ⭐️ 7.8/10
+<a id="item-ai-daily-3"></a>
+### [JetSpec++ 较 DSpark 提速 40%](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651077389&amp;idx=3&amp;sn=1da4ce6e26c108ec5f8ee54c6f864afe) ⭐️ 5.5/10
 
-Anthropic 宣布通过验证的美国公共部门安全团队可通过 Amazon Bedrock 在 AWS GovCloud \(US\) 使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 开展网络防御。这是 Claude Mythos 首次在该区域可用，也是首个支持 ITAR 监管工作负载使用 Mythos 的区域。此前 limited-access 试点期间，2026 年 4 月至 7 月参与组织共发现至少 129000 个已验证软件漏洞；Booz Allen 分析师用 Mythos Preview 在 12 天内完成 8 个生产系统、138 个代码仓库的审查，同等规模工作原本需数月。访问需通过 Anthropic 网络验证计划（CVP）申请，仅通过审核的申请组织可获取权限。
+腾讯相关团队发布投机解码技术 JetSpec++，核心是将草稿生成移出关键路径，通过前瞻模块在目标模型验证当前候选时预判输出结果，让草稿模型利用验证窗口的空闲算力预生成并多轮修正下一轮候选 token。关键数据：在 Qwen3-8B 模型与 MATH-500 基准测试中，其单请求解码速度达 1361 tok/s，为自回归解码的 7.45 倍，较使用两块 GPU 的 DeepSeek DSPark 快 1.46 倍（报道称提速 40%）；采用 NVFP4 量化后速度提升至 4117 tok/s，MATH-500 预判命中率为 91.7%，所有输出均经目标模型验证，生成过程无损。
 
-rss · Claude Blog · 11月30日 00:00
+rss · 机器之心 · 12月1日 03:36
 
-**「为什么重要」** 这是 Claude Mythos 首次支持 ITAR 监管工作负载的区域落地，填补了美国公共部门网防场景下前沿 AI 能力与合规要求的空白；此前试点中单团队 12 天完成原本需数月的代码审查、累计发现超 12 万漏洞，验证了该能力对提升网防效率的价值。
+**「为什么重要」** 当前大模型被 Agent 高频调用时，单轮推理的等待延迟会被放大为更高的服务成本，JetSpec++无需改动草稿模型核心设计即可复用验证窗口算力提升速度，为降低推理延迟提供了可落地的技术思路。
 
-**「可关注」** 可关注：随着 AI 漏洞发现能力提升，验证与修复环节已成为新瓶颈，需同步规划对应产能以匹配发现速度。
+**「可关注」** 可关注：JetSpec++的前瞻模块仅依赖目标模型结构与权重，DFlash、DSpark 等读取目标隐藏状态的并行草稿模型均可直接接入。
 
-**标签**: `#model`, `#lab`, `#industry`, `#policy`, `#product`
+**标签**: `#model`, `#lab`, `#industry`, `#product`
+
+---
+
+<a id="item-ai-daily-4"></a>
+### [组织 AI 差距：小团队提效与协调困境](https://www.oneusefulthing.org/p/the-organizational-ai-gap) ⭐️ 5.0/10
+
+Ethan Mollick 基于跨行业高管访谈观察到，2-3 人的小团队借助 AI 可实现 10-100 倍提效，快速完成数十人团队数月才能完成的项目，却引发组织内部政治内斗、跨部门协调难题与全员培训压力；同时 AI 能力仍在快速攀升，Anthropic 最新模型在数周内就证明了此前被预测最早 2050 年才能解决的黎曼猜想。
+
+rss · One Useful Thing · 11月30日 22:03
+
+**「为什么重要」** 当前行业普遍聚焦 AI 模型能力迭代，该分析点出了 AI 落地中常被忽略的组织协调、权责划分等非技术瓶颈，解释了为何技术层面的提效未转化为全公司范围的生产力增长。
+
+**「可关注」** 可关注：AI 作为团队成员接入组织工作流时，需提前明确其权责边界、使用场景与公开操作规则，避免因社交规则理解不足、操作公开性引发团队冲突。
+
+**标签**: `#industry`, `#policy`
 
 ---
 
@@ -300,31 +299,17 @@ rss · Claude Blog · 11月30日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-deals-1"></a>
-### [CloudCone 洛杉矶 VPS 年付 11.99 美元起](https://www.appinn.com/cloudcone-cyber-monday-2026/) ⭐️ 7.0/10
+### [CloudCone 2026 网络星期一 VPS 促销](https://www.appinn.com/cloudcone-cyber-monday-2026/) ⭐️ 8.0/10
 
-你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/cloudcone-cyber-monday-2026/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;CloudCone 推出网络星期一洛杉矶 VPS 加场优惠，三款年付套餐价格分别为 11.99、23.99、42.99 美元，均支持活动价续费。三款套餐均位于洛杉矶机房，提供 1Gbps 端口、1 个 IPv4 及 3 个 IPv6 地址，采用 RAID-10 存储。最低档 11.99 美元年付套餐当前剩余 204 台，先到先得，支持支付宝充值，未明确活动截止时间。
+你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/cloudcone-cyber-monday-2026/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。
+CloudCone 推出 2026 网络星期一洛杉矶 VPS 年付促销，共三款套餐，均部署在洛杉矶机房，采用 RAID-10 存储，提供 1Gbps 端口、1 个 IPv4 和 3 个 IPv6 地址。三款年付价格分别为 11.99 美元、23.99 美元、42.99 美元，对应配置为 1 核 1G/40GB SSD 缓存盘/2TB 月流量、2 核 2G/30GB 纯 SSD/5TB 月流量、4 核 4G/60GB 纯 SSD/8TB 月流量，其中最低档容量高于第二档，适合跑小站、放轻量服务。邮件发出时最低档剩余 204 台，先到先得，三档均支持活动价续费。购买需先注册 CloudCone 账户再充值，支持支付宝自动换算人民币支付，可享返利。
 
 rss · 小众软件 · 11月30日 11:44
 
-**「为什么重要」** 本次优惠三档套餐均支持活动价续费，无需承担续费涨价风险，最低档年付 11.99 美元性价比突出，适合轻量服务、小站等场景，当前库存有限先到先得。
+**「为什么重要」** 本次促销三档套餐均支持活动价续费，最低档年付 11.99 美元性价比突出，且最低档库存仅剩 204 台先到先得，适合有轻量 VPS 需求的用户及时入手。
 
-**「可关注」** 可关注：促销套餐无法升级或更换，下单前需确认配置满足长期需求；最低档采用 SSD 缓存盘，磁盘性能弱于后两档纯 SSD 配置，生产环境、开发测试等对磁盘性能有要求的场景建议选择更高档位。
+**「可关注」** 可关注：促销套餐无法升级或更换，下单前需确认内存、月流量配置满足需求，长期跑生产应用或开发环境建议选纯 SSD 档。
 
-**标签**: `#promo`, `#limited-offer`, `#vps`
-
----
-
-<a id="item-ai-deals-2"></a>
-### [离音 1.7.5 更新 抽奖送永久会员码](https://www.v2ex.com/t/1260798#reply7) ⭐️ 6.0/10
-
-V2EX 开发者 andyiac 分享纯本地音乐播放器「离音」1.7.5 版本更新，该应用适配 iPhone/iPad/Apple 芯片 Mac，无账号、无内嵌广告、无订阅、无追踪，支持 MP3、FLAC、APE、DSD 等格式，提供 Wi-Fi 传歌、10 段均衡器功能。本次更新主要优化曲库，新增最近添加/最常播放/好久没听/从未播放四条只读派生列表、仅本地存储的「每日聆听」热力图、Navidrome/Subsonic 服务器导入、M3U/M3U8 导入导出、可保存自定义预设的均衡器等功能，同时修复了播放中断、前级音量异常等问题。配套开展抽奖活动，共 10 个永久 Pro 会员码，参与方式为在指定页面评论邮箱，届时统一发放，材料未提及活动截止时间。
-
-rss · V2EX Hot · 11月29日 23:38
-
-**「为什么重要」** 该播放器所有曲库整理功能全免费，无账号、无广告、无追踪的纯本地特性适合注重隐私的音乐用户；抽奖赠送的永久 Pro 会员可解锁 DSD/APE 播放、不限量均衡器预设、完整睡眠定时等付费功能，福利属性明确。
-
-**「可关注」** 可关注：离音 1.7.5 的均衡器支持导入 AutoEq/REW 曲线并导出 EqualizerAPO 兼容文本，Navidrome/Subsonic 服务器导入仅将音频文件下载到 App 本地暂存目录离线播放，不做云端串流。
-
-**标签**: `#promo`, `#free-tier`, `#limited-free`
+**标签**: `#promo`, `#limited-free`, `#vps`
 
 ---
