@@ -5,312 +5,314 @@ date: 2026-12-03
 lang: en
 ---
 
-> From 226 items, 18 important content pieces were selected
+> From 218 items, 18 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [Codex v0.173.0 ships](#item-harness-arch-1) ⭐️ 7.8/10
-2. [pydantic-ai v2.78.0 发布](#item-harness-arch-2) ⭐️ 7.8/10
-3. [OpenAI Agents a3 发布](#item-harness-arch-3) ⭐️ 7.8/10
+1. [OpenAI Agents SDK alpha.3 发布](#item-harness-arch-1) ⭐️ 8.8/10
+2. [Codex rust-v0.173.0 发布](#item-harness-arch-2) ⭐️ 7.8/10
+3. [pydantic-ai v2.78.0 发布](#item-harness-arch-3) ⭐️ 7.8/10
 
 **AI Agent Engineer**
-1. [MolmoWeb 2 发布 开源视觉网页 Agent](#item-agent-engineer-1) ⭐️ 8.8/10
-2. [FrontierCS 2 基准发布](#item-agent-engineer-2) ⭐️ 8.8/10
-3. [EVA-Multilingual 多语言语音代理基准发布](#item-agent-engineer-3) ⭐️ 7.8/10
-4. [ty 1.0 发布 官方推荐生产使用](#item-agent-engineer-4) ⭐️ 7.0/10
-5. [Freehand 论文：Harness 去预设化](#item-agent-engineer-5) ⭐️ 7.0/10
-6. [VideoRSI 程序级 4D 验证](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [CohereWorld 提升交互世界模型一致性](#item-agent-engineer-7) ⭐️ 6.0/10
+1. [FrontierCS 2 论文复现基准上线](#item-agent-engineer-1) ⭐️ 9.8/10
+2. [MolmoWeb 2 开源视觉网页智能体发布](#item-agent-engineer-2) ⭐️ 8.8/10
+3. [Freehand 让 Harness 自主决策](#item-agent-engineer-3) ⭐️ 8.0/10
+4. [EVA-Bench 扩展多语言评测](#item-agent-engineer-4) ⭐️ 7.8/10
+5. [Datasette 1.0a46 大文件CSV导入上线](#item-agent-engineer-5) ⭐️ 7.0/10
+6. [ty 1.0 发布 推荐生产使用](#item-agent-engineer-6) ⭐️ 7.0/10
+7. [EnvOpt 提出 agent 后训练环境优化](#item-agent-engineer-7) ⭐️ 7.0/10
+8. [Sage-Med-Harness 医疗 Agent 框架提出](#item-agent-engineer-8) ⭐️ 7.0/10
 
 **AI Daily**
-1. [Claude 上线 AWS AI Factories 本地部署方案](#item-ai-daily-1) ⭐️ 8.8/10
-2. [Anthropic 发布 Claude AWS 托管与本地部署](#item-ai-daily-2) ⭐️ 8.8/10
-3. [Ironwood TPU7x MoE 基准](#item-ai-daily-3) ⭐️ 8.3/10
-4. [Claude托管代理登陆Bedrock公测](#item-ai-daily-4) ⭐️ 7.8/10
-5. [OpenAI Dots 向全球 ChatGPT Plus 用户开放](#item-ai-daily-5) ⭐️ 6.8/10
+1. [Claude 本地部署上线 AWS](#item-ai-daily-1) ⭐️ 8.8/10
+2. [Claude 新增两项 AWS 集成能力](#item-ai-daily-2) ⭐️ 8.8/10
+3. [Ironwood TPU7x DeepSeek-V3 基准发布](#item-ai-daily-3) ⭐️ 8.8/10
+4. [Bedrock 公测 Claude 托管服务](#item-ai-daily-4) ⭐️ 7.8/10
 
 **AI Deals**
-1. [椒图AI 新用户赠35张生图额度](#item-ai-deals-1) ⭐️ 7.0/10
-2. [POK 多平台模拟器 PRO 终身限免](#item-ai-deals-2) ⭐️ 7.0/10
-3. [AWS Context GA 免费创建上下文图](#item-ai-deals-3) ⭐️ 6.0/10
+1. [椒图AI 新用户35张生图福利](#item-ai-deals-1) ⭐️ 7.0/10
+2. [POK 模拟器终身 PRO 限免](#item-ai-deals-2) ⭐️ 6.0/10
+3. [AWS Context GA 免费图创建上线](#item-ai-deals-3) ⭐️ 6.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [Codex v0.173.0 ships](https://github.com/openai/codex/releases/tag/rust-v0.173.0) ⭐️ 7.8/10
+### [OpenAI Agents SDK alpha.3 发布](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3) ⭐️ 8.8/10
 
-openai/codex rust-v0.173.0 ships with MCP connection sharing enabled by default, adding backward compatibility for legacy local servers that require \`initialize\` as the first request. Synchronous command and MCP tool hooks now support \`onFailure: block\` to prevent tool execution when \`PreToolUse\` checks fail. The release also lets administrators disable daemon updates via \`features.daemon\_updates = false\`, auto-discovers OAuth endpoints for config servers, and improves WebSocket error reporting for rejected or stalled uploads.
+OpenAI released openai-agents-python v1.0.0-alpha.3, replacing the default runtime with the Codex harness that runs the Codex CLI agent loop inside the Python process. The release introduces tool result reaction, conversation compaction, and checkpoint resumption on another worker. It breaks the alpha.2 namespace by removing the \`agents\` alias and root provider switch, requiring \`openai\_agents\` imports. The prerelease ships four platform wheels for CPython 3.10–3.14 via GitHub only, each pinned with SHA-256 digests, and does not publish to PyPI.
+
+github · markstuart-oai · Dec 2, 08:37
+
+**「设计要点」** The Codex runtime executes the same agent loop as the Codex CLI within the user&\#x27;s Python process, while the application supplies tools, access checks, approvals, and storage. The state layer supports conversation compaction and cross-worker checkpoint resumption, and tool results can trigger reactive agent behavior.
+
+**「改了什么」** Root imports now select Codex instead of the classic loop, and the namespace changed from \`agents\` to \`openai\_agents\` with no root alias or provider switch. Existing workflows must migrate to \`openai\_agents.classic\` or \`openai\_agents.realtime\`, while new Codex agents gain tool result reaction, conversation compaction, and checkpoint resumption.
+
+**Tags**: `#runtime`, `#tools`, `#memory`
+
+---
+
+<a id="item-harness-arch-2"></a>
+### [Codex rust-v0.173.0 发布](https://github.com/openai/codex/releases/tag/rust-v0.173.0) ⭐️ 7.8/10
+
+Codex 发布 rust-v0.173.0。默认共享 MCP 连接，兼容以 \`initialize\` 为首请求的旧版本地服务器。同步工具钩子支持 \`onFailure: block\`，\`PreToolUse\` 检查失败时阻断执行。管理员可通过 \`features.daemon\_updates = false\` 禁用守护进程更新。配置服务器省略 \`config\_server.oauth\` 时自动发现 OAuth 端点。
 
 github · github-actions\[bot\] · Dec 2, 02:16
 
-**「Design Key Points」** The release centralizes policy enforcement by refreshing Guardian policies on running threads during config reload and account changes. MCP connection pooling reduces per-tool connection overhead, while hook-based tool gating with blocking failures extends the control plane for execution permissions.
+**「设计要点」** MCP 连接默认共享，减少重复握手。工具钩子执行流增加失败阻断分支。守护进程更新控制下沉至托管配置与 MDM 策略层。
 
-**「What Changed」** MCP connections are shared by default with legacy server fallback support. \`PreToolUse\` hooks gain \`onFailure: block\` to halt execution on failure. Administrators can disable daemon updates via \`features.daemon\_updates = false\`. Config servers auto-discover OAuth endpoints when \`config\_server.oauth\` is omitted. WebSocket failures now report server rejection reasons including size limits.
+**「改了什么」** MCP 连接默认共享并兼容旧版本地服务器。同步工具钩子支持 \`onFailure: block\` 阻断失败检查后的执行。管理员可配置禁用守护进程更新，配置服务器 OAuth 端点自动发现。
+
+**「评论」** 无可用社区评论。
 
 **Tags**: `#mcp`, `#tools`, `#permissions`, `#runtime`
 
 ---
 
-<a id="item-harness-arch-2"></a>
+<a id="item-harness-arch-3"></a>
 ### [pydantic-ai v2.78.0 发布](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0) ⭐️ 7.8/10
 
-pydantic-ai v2.78.0 发布，引入 breaking change 调整 capability function 的 workspace 附件时机与 \`for\_run\` 执行顺序，改变 durable execution 行为。pax 中包装 workspace factory 并返回 sandbox 的插件（如 \`BubblewrappedWorkspace\(DynamicCapability\(...\)\)\`）现直接失败。同步扩展 pax \`input.\*\` 配置、将 agent-graph 等待路由至 \`BaseDurabilityCapability.durable\_sleep\` 以支持 AWS Lambda/Absurd/pgtask 持久化，并调整 \`CodeMode\` 在 DBOS 重放分歧时的失败策略。
+pydantic-ai v2.78.0 正式发布，包含能力运行时工作区附着时机调整、pax 沙箱行为变更及持久化执行改进。\`for\_run\` 现在可读取能力函数提供的工作区，而非未附着占位符；pax 中包装工作区工厂的插件若返回沙箱，运行将直接失败。持久化引擎下，\`CodeMode\` 的 \`run\_code\` 内 DBOS 重放 diverged 时失败，\`max\_duration\_seconds\` 限制全面关闭；AWS Lambda、Absurd 和 pgtask 的等待操作改为挂起执行，已部署升级前正在等待背景响应的 Lambda 执行需先完成，否则重放时失败。\`FallbackModel\` 在 Temporal 上恢复对可重试错误的重试，\`CurrentTime\` 重命名为 \`AnnounceCurrentTime\` 并保留废弃别名。
 
 github · dsfaccini · Dec 2, 16:07
 
-**「设计要点」** Durable execution 引擎覆盖 Temporal、DBOS、AWS Lambda、Absurd 与 pgtask，通过 \`BaseDurabilityCapability.durable\_sleep\` 统一等待路由。Capability 系统的 workspace 生命周期与 \`for\_run\` 执行顺序耦合，影响重放历史与沙箱隔离边界。
+**「设计要点」** 能力运行时将工作区附着提前至 \`for\_run\` 之前，改变持久化执行下的步骤顺序与历史记录追加时机。pax 沙箱拒绝包装工作区工厂的插件返回沙箱，强制工作区能力直接从能力函数返回或提前供给。
 
-**「改了什么」** Workspace 附件时机前移至 \`for\_run\` 之前，\`for\_run\` 现可读取已附件的 \`ctx.workspace\`；pax 包装 workspace factory 并返回 sandbox 的插件失败。\`CodeMode\` 在 DBOS/AWSLambda 重放分歧时失败而非返回检查点结果，\`max\_duration\_seconds\` 在所有 durable engine 下失效。\`WrapUpAtLimits\` 在达到 \`cost\_limit\` 或 \`timeout\` 前返回包装答案。\`CurrentTime\` 重命名为 \`AnnounceCurrentTime\`。Durable workflow 内拒绝 realtime 会话并抛 \`UserError\`。Pax 非字符串输出以 JSON 打印，输出工具标记 \`tool\_kind=&\#x27;output&\#x27;\`。Temporal 上 \`FallbackModel\` 在可重试错误时重试。
+**「改了什么」** 工作区附着时机前移，\`for\_run\` 现在读取能力函数提供的工作区；pax 中包装工作区工厂的插件返回沙箱时运行失败。持久化引擎下 \`CodeMode\` 的 \`max\_duration\_seconds\` 限制全面关闭，DBOS 重放 diverged 时直接失败。\`FallbackModel\` 在 Temporal 上恢复对可重试错误的重试。\`CurrentTime\` 重命名为 \`AnnounceCurrentTime\`，输出工具部分标记 \`tool\_kind=&\#x27;output&\#x27;\`。
 
 **Tags**: `#runtime`, `#sandbox`
-
----
-
-<a id="item-harness-arch-3"></a>
-### [OpenAI Agents a3 发布](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3) ⭐️ 7.8/10
-
-OpenAI 发布 openai/openai-agents-python v1.0.0-alpha.3。该版本将默认运行时切换为 Codex harness，根命名空间统一为 \`openai\_agents\`，移除 \`agents\` 别名与 provider 切换入口。新增工具结果反应、长对话压缩、跨 worker 检查点恢复能力。经典与实时工作流分别保留在 \`openai\_agents.classic\` 与 \`openai\_agents.realtime\` 子模块。当前为 GitHub 专属预发布，未上传 PyPI，支持 CPython 3.10 至 3.14，提供四平台 wheel 及 SHA256 校验。
-
-github · markstuart-oai · Dec 2, 08:37
-
-**「设计要点」** Agent 循环与 Codex CLI 同构，运行在 Python 进程内。Wheel 内置编译引擎，应用层负责提供工具、访问检查、审批逻辑与存储后端。
-
-**「改了什么」** 根导入 \`from openai\_agents import Agent, Runner\` 默认启动 Codex 运行时，替代原有 provider 选择机制。与 alpha.2 不同，根命名空间统一为 \`openai\_agents\`，移除 \`agents\` 别名。新增工具结果反应、长对话压缩、跨 worker 检查点恢复三项核心运行时能力。经典与实时工作流迁移至独立子模块，旧版 \`agents\` 导入路径失效。
-
-**Tags**: `#runtime`, `#tools`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [MolmoWeb 2 发布 开源视觉网页 Agent](https://huggingface.co/blog/allenai/molmoweb2) ⭐️ 8.8/10
+### [FrontierCS 2 论文复现基准上线](http://bair.berkeley.edu/blog/2026/12/02/fcs2/) ⭐️ 9.8/10
 
-2026 年 12 月 2 日，Hugging Face Blog 发布 MolmoWeb 2，一套基于 Qwen3.5、参数 4B 至 27B 的开源视觉网页 Agent，经两阶段监督微调（SFT）与强化学习（RL）训练，可直接处理长程浏览任务。团队同步放出完整模型权重、约 34,000 条轨迹的 MolmoWebMix 2 数据集、训练代码、评估框架及在线 Demo。27B 模型在 Odysseys 上完美完成率 46.0%，高于 Claude Opus 4.6 报告的 44.5%；Online-Mind2Web 成功率 75.3%，WebTailBench-Refusals 拒绝率 95.5%。异步 RL 使训练步速约为同步方案的三倍，judge 单次调用评估完整轨迹而非逐截图。
+2026-12-02，Berkeley AI Research 发布 FrontierCS 2 论文复现基准。该基准包含 48 个跨 13 个 CS 领域的任务，每个任务删除已发表论文仓库中的核心贡献代码，要求 agent 在 5 小时内提交补丁，且最终版本必须在隐藏测试集上全面超越原作者代码。20 个模型参与评测，Claude Opus 5.5 以 58%（28/48）通过率领先，Gemini 4 Carbon/Argon 和 Claude Sonnet 5.5 分列二至四位。16 个任务无模型通过，且同一模型在不同 harness 下视为不同 agent。
 
-rss · Hugging Face Blog · Dec 2, 15:59
+rss · BAIR · Dec 2, 09:00
 
-**「为什么重要」** 多数高性能网页 Agent 仍以 proprietary 形式存在，MolmoWeb 2 以开源方式公开完整训练配方、权重与安全训练数据，降低了研究社区复现与适配的门槛。其 RL 流程与拒绝行为的可验证评估，为网页 Agent 的行为对齐提供了可复现的基线。
+**「为什么重要」** 该基准将 coding agent 评测锚定到真实论文仓库与作者代码，而非单元测试或重新实现。其“全指标全测试集通过”的严格规则和开发集实时反馈，更接近研究员继承代码库做增量研究的实际工作流，为区分模型能力与 harness 设计提供了标准化场。
 
-**「可关注」** 可关注：异步 RL 框架将训练步速提升至同步方案的三倍，且 judge 单次调用评估完整浏览轨迹，减少了 LLM 调用次数与延迟。
+**「可关注」** 可关注：同一模型在不同 harness 下视为不同 agent，说明 harness 设计（工具调用、补丁策略、上下文管理）本身是评测变量，排名反映的是模型-harness 组合能力而非纯模型能力。
 
-**Tags**: `#coding-agent`, `#orchestration`, `#reinforcement-learning`, `#web-agent`
+**Tags**: `#eval`, `#coding-agent`, `#harness`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [FrontierCS 2 基准发布](http://bair.berkeley.edu/blog/2026/12/02/fcs2/) ⭐️ 8.8/10
+### [MolmoWeb 2 开源视觉网页智能体发布](https://huggingface.co/blog/allenai/molmoweb2) ⭐️ 8.8/10
 
-2026年12月2日，BAIR发布FrontierCS 2基准测试，包含48个跨13个CS领域的开放R&amp;D任务，每个任务基于已发表论文的真实代码仓库，删除其中的核心贡献代码后交由agent还原。任务限制为单次5小时运行时长，agent仅可编辑被删除贡献对应的文件，沙箱无外网访问权限，需自行提交补丁，每次提交返回开发集分数及达标workload数量、不暴露参考代码分数；GPU类任务允许agent自行启动开发用GPU，评分在独立验证硬件上执行，最终提交将在隐藏测试集上评分，仅当补丁在所有指标和所有保留workload上均超越原作者代码时才算通过。相较于FrontierCS 1，其任务从抽象问题陈述改为真实仓库还原，评分基准从无已知最优改为原作者代码，新增开发集实时反馈，覆盖领域从7个扩展至13个，headline指标从平均分改为通过率、平均分与FCI。排行榜覆盖20个模型，每个模型搭配对应harness（如Claude Code、Codex CLI等）运行一次所有任务，该基准明确将harness纳入测量范围，同一模型搭配不同harness视为不同agent；Claude Opus 5.5以28/48的通过率（58%）领先，Gemini 4 Carbon、Gemini 4 Argon以26个通过任务紧随其后，Claude Sonnet 5.5、GPT-6 Astra分别通过24、22个任务，排名第8之后的模型通过任务数均不超过11，且基准三分之一的任务无任何模型通过。
+2026 年 12 月 2 日，Allen AI 发布 MolmoWeb 2 开源视觉网页智能体系列（4B、27B），基于 Qwen3.5，采用两阶段监督微调加异步强化学习训练，训练步速约为同步方案的三倍。27B 模型在 Odysseys 上达到 46.0% 完美完成率（高于 Claude Opus 4.6 报告的 44.5%），在 Online-Mind2Web 上达 75.3%；4B 模型为 60.3%。仅 4K 条拒绝示例即让 27B 模型在 WebTailBench-Refusals 上的拒绝率从 61.9% 升至 95.5%，且 RL 后保持不变。项目公开权重、约 34,000 条轨迹数据、技术报告、训练代码、评估框架及演示。
 
-rss · BAIR · Dec 2, 09:00
+rss · Hugging Face Blog · Dec 2, 15:59
 
-**「为什么重要」** 已发生的变化是FrontierCS 2填补了现有coding agent评测的空白：此前同类评测多基于问题陈述、单元测试或复现代码评分，未直接对标论文原作者的真实代码与私有workload，更贴近真实CS R&amp;D中“继承代码库、迭代组件、验证是否超越原结果”的日常工作场景。尚未证实的影响是其严格通过标准揭示的当前agent能力天花板，以及对后续评测体系、harness设计的参考价值仍需更多实践验证。
+**「为什么重要」** 当前多数高性能网页智能体仍闭源，MolmoWeb 2 提供了可复现的开源训练配方与完整工具链，降低了研究门槛。其在部分基准上接近或超越部分 proprietary 模型，且少量拒绝训练即可在 RL 后保持高安全拒绝率，为智能体安全对齐提供了可复现参考。
 
-**「可关注」** 可关注：FrontierCS 2要求最终补丁在所有指标和所有隐藏workload上均超越原作者代码，单指标整体领先但存在单个阈值不满足仍判定失败，这对agent的跨指标泛化能力和评测harness的评分规则设计有直接参考。
+**「可关注」** 可关注：异步 RL 训练框架将网页智能体训练步速提升至同步方案的三倍，且单次 judge 调用评估完整浏览轨迹而非逐截图判断，这两项工程选择可能直接影响后续网页智能体训练基础设施的设计。
 
-**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#harness`
+**Tags**: `#coding-agent`, `#eval`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [EVA-Multilingual 多语言语音代理基准发布](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) ⭐️ 7.8/10
+### [Freehand 让 Harness 自主决策](https://huggingface.co/papers/2612.02442) ⭐️ 8.0/10
 
-Hugging Face与ServiceNow AI联合发布EVA-Bench的多语言扩展EVA-Multilingual，覆盖英语、法语、西班牙语、意大利语、德语、荷兰语、日语、韩语、印地语共9种语言，包含全部213个企业语音代理场景。该扩展针对字母-数字同音、语法性别/正式度一致、跨语言边界三类语言专属故障场景，本地化了场景数据并新增语言感知的LLM评判规则。评估对象包含6款语音代理系统，结果以0-100分的指标得分、与英语的差值、多语言通过率等形式呈现。
+2026-12-02，Hugging Face Daily Papers 介绍了论文《Freehand: The Bitter Lesson Comes to Agent Harnesses》。Freehand 是一种通用 agent harness，其设计仅向模型提供 shell、自有 memory 和 resource meter，由模型自主决定任务执行策略，替代主流 harness 中预设的 prompts、工具套件、超时时间和记忆压缩规则。论文在五个领域和三个 frontier model 家族上评估称，Freehand 在效果、成本和速度上优于现有 harness，但未披露具体数值、领域名称、模型家族及对比基线。该结果直接影响 agent harness 的架构设计与选型。
 
-rss · Hugging Face Blog · Dec 2, 15:06
+rss · Hugging Face Daily Papers · Dec 2, 00:00
 
-**「为什么重要」** 现有主流语音代理基准多为英语-only设计，无法暴露多语言场景下的专属故障模式，该扩展填补了企业级多语言语音代理评估的空白。目前仅公开了6款系统的评估结果，尚未覆盖更多主流语音代理产品。
+**「为什么重要」** 该论文直接挑战当前 agent harness 普遍采用的预设规则范式，提出将执行控制权完全交给 frontier 模型。若结论可复现，可能推动 harness 设计从“规则固化”转向“模型自治”，进而影响 eval 与 memory 模块的实现方式。
 
-**「可关注」** 可关注：EVA-Multilingual通过保持场景核心任务与业务策略不变、仅本地化用户侧内容，实现了多语言结果与英语基准的可比性，同时针对不同语言的发音、语法、语码转换特征定制了LLM评判规则。
+**「可关注」** 可关注：当前主流 harness 对 prompts、工具、超时和记忆规则的预设可能在 frontier 模型上成为瓶颈，可评估“最小干预”式 harness 设计对自身场景的适用性。
 
-**Tags**: `#eval`, `#harness`
+**Tags**: `#harness`, `#eval`, `#memory`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [ty 1.0 发布 官方推荐生产使用](https://simonwillison.net/2026/Dec/1/ty/) ⭐️ 7.0/10
+### [EVA-Bench 扩展多语言评测](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) ⭐️ 7.8/10
 
-Astral 旗下 Python 类型检查器 ty 正式发布 1.0 版本，官方即日起推荐用于生产环境。OpenAI 已将 ty 作为内部默认类型检查器，覆盖数百万行关键 Python 代码，迁移后中位检查速度提升 24 倍，峰值内存占用降低 73%。新版本内置 Django 类型检查支持，需额外安装 django-types 包。
+Hugging Face 与 ServiceNow-AI 于 2026-12-02 发布 EVA-Multilingual，将 EVA-Bench 语音智能体基准扩展至 9 种语言（英语、法语、西班牙语、意大利语、德语、荷兰语、日语、韩语、印地语），覆盖全部 213 个企业场景。该扩展针对三类语言特定失败模式——实体识别、语法一致性与礼貌层级、跨语言边界——分别本地化了场景数据，并为 LLM 评判员增加了语言感知指导。评估包含 6 个语音系统（Grok Voice 3.0、Gemini 3.8 Live、Gemini 3.8 Live Extended Thinking Low、GPT Realtime 2.1、Cartesia Managed Agents 及 Ele...），指标沿用 EVA-A（准确率）与 EVA-X（对话体验），以英语基线作对比。原文结果表格未完整显示，具体分数与显著性差异待补充。
 
-rss · Simon Willison · Dec 1, 21:53
+rss · Hugging Face Blog · Dec 2, 15:06
 
-**「为什么重要」** 这是 ty 首个稳定大版本，生产可用性已获 OpenAI 大规模内部场景验证，对 Python 工具链选型有直接参考价值。目前公开的性能数据仅来自 OpenAI 内部场景，其他规模项目的实际表现尚未有广泛验证。
+**「为什么重要」** 现有语音智能体基准多为英语单语，无法暴露字母-数字同音、性别一致性与语码转换等跨语言故障。EVA-Multilingual 提供了可对比的多语言评测框架，但原文未展示完整结果，其对工程实践的直接影响尚待观察。
 
-**「可关注」** 可关注：Python 项目若当前使用其他类型检查工具，可对比 ty 在自身代码库上的性能表现，评估迁移成本。
+**「可关注」** 多语言评测需同时本地化场景数据与评判标准，否则英语基线会掩盖字母-数字同音、性别一致性与语码转换等真实故障。
 
-**Tags**: `#toolchain`, `#python`, `#performance`
+**Tags**: `#eval`, `#voice-agent`, `#multilingual`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [Freehand 论文：Harness 去预设化](https://huggingface.co/papers/2612.02442) ⭐️ 7.0/10
+### [Datasette 1.0a46 大文件CSV导入上线](https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/) ⭐️ 7.0/10
 
-2026-12-02 Hugging Face Daily Papers 收录 Freehand 论文，提出通用 agent harness。该设计以 shell、模型控制内存和使用表替代主流 harness 预设的任务、动作与记忆规则，在五个领域和三个前沿模型家族上表现、成本与速度均更优。论文未披露具体性能数字与领域名称。
+2026年12月1日，Datasette项目作者Simon Willison发布演示视频，介绍数小时前上线的Datasette 1.0a46新增的大文件CSV/TSV导入功能：该功能通过浏览器端流式解析上传文件、批量调用Datasette插入API实现，支持导入任意大小的CSV/TSV文件，演示中导入26000行iNaturalist观测数据仅耗时数秒；该版本同时新增表格列选择与重排的UI。
 
-rss · Hugging Face Daily Papers · Dec 2, 00:00
+rss · Simon Willison · Dec 1, 23:59
 
-**「为什么重要」** 该设计直接挑战预设驱动范式，对构建 coding agent 与评估系统的工程师有参考价值。结果尚未在更广泛模型或工业场景中独立验证。
+**「为什么重要」** 该功能解决了Datasette此前大文件结构化数据导入的能力限制，为使用Datasette做数据探查的工程师提供了开箱即用的导入方案，目前影响面聚焦于Datasette工具链本身。
 
-**「可关注」** 可关注：前沿模型下，预设规则可能从辅助变为约束，模型自主决策空间或成新变量。
+**「可关注」** 可关注：Datasette 1.0a46采用浏览器端流式解析+批量调用插入API的实现路径，无需修改后端核心逻辑即可支持超大CSV/TSV文件导入，具备轻量复用的参考价值。
 
-**Tags**: `#harness`, `#eval`, `#memory`, `#orchestration`
+**Tags**: `#harness`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [VideoRSI 程序级 4D 验证](https://huggingface.co/papers/2611.38151) ⭐️ 6.0/10
+### [ty 1.0 发布 推荐生产使用](https://simonwillison.net/2026/Dec/1/ty/) ⭐️ 7.0/10
 
-2026-12-02 的 HF daily paper 收录论文 VideoRSI，提出程序级 4D 状态验证方法，用于代码到视频生成的自改进代理。该方法针对 2D VLM judges 无法检测生成程序中不可见 4D 时空错误的缺陷：VideoRSI 执行程序并维护统一 4D 状态（对象与相机），在其上检查时空约束。源内容在 &\#x27;As a non-compens&\#x27; 处截断，细节不全。论文获 48 个赞，暂无社区评论。
+12 月 1 日，Astral 的 Python 类型检查器 \`ty\` 发布 1.0 版本，官方推荐用于生产环境。OpenAI 已将其作为默认类型检查器，覆盖数百万行关键 Python 代码，内部迁移后中位速度提升 24 倍，峰值内存降低 73%。\`ty\` 内置 Django 支持，需配合 \`django-types\` 包使用。
 
-rss · Hugging Face Daily Papers · Dec 2, 00:00
+rss · Simon Willison · Dec 1, 21:53
 
-**「为什么重要」** 程序级 4D 状态验证的思路对自改进编码代理的评估与 harness 设计有参考价值，但论文聚焦代码到视频生成这一相对 niche 的领域，且内容不完整，其通用影响尚未证实。
+**「为什么重要」** \`ty\` 达到 1.0 并获 OpenAI 大规模生产验证，Python 类型检查工具链新增成熟选项。性能数据来自 OpenAI 内部迁移，尚未见第三方独立复现。
 
-**「可关注」** 可关注：自改进代理的评估若只 judging 最终输出，可能漏掉执行轨迹中的隐式状态错误；程序级验证提供了另一种检查维度。
+**「可关注」** 可关注：在 Python 代码库规模较大时，\`ty\` 的 24 倍速度提升和 73% 内存下降可能改变类型检查的 CI 成本和本地体验。
 
-**Tags**: `#eval`, `#coding-agent`, `#harness`
+**Tags**: `#harness`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [CohereWorld 提升交互世界模型一致性](https://huggingface.co/papers/2612.02452) ⭐️ 6.0/10
+### [EnvOpt 提出 agent 后训练环境优化](https://huggingface.co/papers/2611.41901) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 于 2026-12-02 介绍 CohereWorld 研究论文。该框架采用强化学习后训练，通过 Cross-Action Branch Consistency Reward 与 Long-Horizon Loop Consistency Reward 两个互补奖励，解决交互式视频世界模型在视角变化和长期探索中的场景身份保持与几何一致性问题。前者对齐共享历史中噪声匹配动作分支的共同可见场景内容，后者在闭合相机轨迹的姿态匹配重访处评估场景恢复。两者均结合语义与几何反馈，并辅以动作遵循与视觉质量反馈。作为研究摘要，其直接生产适用性尚未证实。
+Hugging Face Daily Papers 于 2026-12-02 介绍 EnvOpt 框架。该框架针对工具使用 agent 的后训练场景，通过围绕可追溯训练目标组织环境进化，尝试解决递归自我改进（RSI）中观察行为、训练意图、可执行环境与学习结果之间连接频繁丢失的问题。当前材料为截断版本，未提供完整基准测试结果或实现细节，实际效果待验证。影响对象主要为 agent 训练 pipeline 工程师与工具使用 agent 开发者。
 
 rss · Hugging Face Daily Papers · Dec 2, 00:00
 
-**「为什么重要」** 该工作提供了可操作的 dual-consistency reward 设计，对构建需要长期视觉稳定性的 embodied agent 与 coding agent 仿真环境有参考价值。
+**「为什么重要」** 该工作直接针对工具使用 agent 递归自我改进的核心瓶颈，提供了一种将环境演化与训练目标绑定的设计思路。但材料未给出量化基准对比或消融实验，框架的实际改进幅度与泛化能力尚未证实。
 
-**「可关注」** 可关注：CohereWorld 的 cross-action 与 long-horizon 双奖励机制，或可迁移至 agent 仿真中的视觉一致性评估。
+**「可关注」** 可关注：EnvOpt 将环境进化锚定在可追溯训练目标上，这种设计可能为工具使用 agent 的后训练数据生成提供更清晰的因果链路，便于定位环境实现与训练意图的偏差。
 
-**Tags**: `#eval`, `#coding-agent`, `#orchestration`
+**Tags**: `#coding-agent`, `#orchestration`
+
+---
+
+<a id="item-agent-engineer-8"></a>
+### [Sage-Med-Harness 医疗 Agent 框架提出](https://huggingface.co/papers/2612.02356) ⭐️ 7.0/10
+
+2026 年 12 月 2 日，Hugging Face Daily Papers 发布论文介绍 Sage-Med-Harness，一个面向生物医学研究与临床护理的开源医疗智能体框架，通过标准化超 10,000 个医疗组件生态与协同进化 Harness 编排器，自动化解决领域特定智能体手动配置 Harness 的痛点。该生态审计每个组件的可运行性与安全性，并在关系图中链接依赖、兼容性与替代方案，但源内容在解释编排器组装逻辑前截断。论文未提供性能基准或生产环境部署验证，框架在真实场景中的可靠性尚未证实。
+
+rss · Hugging Face Daily Papers · Dec 2, 00:00
+
+**「为什么重要」** 该框架为领域特定智能体的 Harness 自动编排提供了可参考的架构方案，直接关联 Harness 与编排工具链设计。不过其实际价值受限于缺少性能数据与生产验证，目前更偏向架构参考而非落地方案。
+
+**「可关注」** 可关注：标准化组件生态加关系图查询的编排模式，可能降低医疗等领域特定 Agent 的手动 Harness 配置成本，但需等待完整论文确认安全审计与依赖解析的实际覆盖范围。
+
+**Tags**: `#harness`, `#orchestration`, `#medical-agent`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [Claude 上线 AWS AI Factories 本地部署方案](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories) ⭐️ 8.8/10
+### [Claude 本地部署上线 AWS](https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories) ⭐️ 8.8/10
 
-Claude 官方博客宣布与 AWS 合作推出 AWS AI Factories 本地部署服务，允许企业在自有数据中心运行 Claude 系列模型，推理全流程在本地完成以满足监管及数据主权要求。该服务由 AWS 负责部署与运营，客户仅需提供数据中心空间、电力与制冷，部署标准与 AWS 区域一致，通过 Amazon Bedrock 提供服务，输入输出均留在客户本地环境。目前该服务仅在获批地区可用，Claude Fable 模型的访问权限因地区而异，新模型会随 AWS 区域上线同步推送，同时提供公测中的 Anthropic 企业前沿安全保护，已有土耳其 Akbank、巴西 Forlex 等客户计划使用该服务满足本地合规要求。
+Anthropic 通过 AWS AI Factories 推出 Claude 本地部署方案，允许企业在自有数据中心运行 Claude 模型。AWS 负责在客户数据中心内建设并运营专用 AI 基础设施，推理过程完全在本地完成，输入输出均不出域。服务通过 Amazon Bedrock 提供，支持 Claude Opus、Sonnet、Haiku 模型，Fable 模型按地区开放，并附带公测中的企业级前沿安全防护。目前仅在批准的地理区域可用，需联系 Anthropic 账户团队开通。
 
 rss · Claude Blog · Dec 2, 00:00
 
-**「为什么重要」** 该服务填补了受监管行业、有严格数据驻留要求的企业本地运行前沿大模型的落地空白，此前企业自建对应 AI 基础设施需要专门技术积累、长期投入且运营复杂度高，现在可通过 AWS 运营的专属部署满足合规要求。
+**「为什么重要」** 该方案让受监管和主权工作负载无需将数据传出本地即可使用前沿模型，解决了金融、法律、政府等行业的数据驻留合规痛点。客户由 AWS 负责基础设施运营，降低了自建 AI 集群的专业知识和成本门槛。
 
-**「可关注」** 可关注：AWS AI Factories 部署模式下，客户仅需提供数据中心空间、电力与制冷，其余部署运营由 AWS 承担，且支持对接现有 AWS 服务、工具与数据管道。
+**「可关注」** 可关注：AWS AI Factories 采用客户提供场地、电力和冷却、AWS 负责建设运营的共建模式；推理通过 Amazon Bedrock 提供，可沿用现有 Bedrock 能力与 API。
 
-**Tags**: `#model`, `#lab`, `#product`, `#industry`, `#policy`
+**Tags**: `#model`, `#lab`, `#industry`, `#product`
 
 ---
 
 <a id="item-ai-daily-2"></a>
-### [Anthropic 发布 Claude AWS 托管与本地部署](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws) ⭐️ 8.8/10
+### [Claude 新增两项 AWS 集成能力](https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws) ⭐️ 8.8/10
 
-本周在 AWS re:Invent 上，Anthropic 发布两项 Claude 与 AWS 集成的新选项。Claude Managed Agents for Amazon Bedrock 进入公开预览，支持 AWS 托管的长时运行 agent 工作流（可达数小时），并兼容 IAM 与 CloudTrail 治理。Claude via AWS AI Factories 支持将 Claude 模型（Opus、Sonnet、Haiku，Fable 因地区而异）部署至客户自有数据中心，推理与数据默认留在本地。配套的 Enterprise Frontier Safeguards 目前处于公开测试阶段，但暂不覆盖 Claude Managed Agents 会话。
+Anthropic 于 2026 年 12 月 2 日在 re:Invent 大会宣布两项 Claude 的 AWS 新集成能力：一是 Claude Managed Agents for Amazon Bedrock，目前处于公开预览阶段，支持运行数小时的长时间代理工作负载，由 AWS 负责运营服务并处理数据，可对接现有 AWS IAM、CloudTrail 等管控能力；二是 Claude via AWS AI Factories，首次将 Claude 模型部署至客户本地数据中心，由 AWS 部署并运营基础设施，支持 Claude Opus、Sonnet、Haiku 模型，部分地区可访问 Fable 模型，推理数据默认留存本地。此外面向符合条件的企业客户的 Enterprise Frontier Safeguards（EFS）进入公开测试阶段，提供 AI 滥用检测能力，支持零数据留存，目前暂不覆盖 Claude Managed Agents 的会话数据。
 
 rss · Claude Blog · Dec 2, 00:00
 
-**「为什么重要」** 这两项扩展让受监管行业客户能在满足数据驻留要求的前提下使用 Claude，同时将长时 agent 运维负担转移给 AWS。对需要运行跨系统复杂工作流的团队而言，Bedrock 上的托管代理减少了自建任务持久化与调度环境的需求。
+**「为什么重要」** 两项新集成分别解决了长时间代理的运维成本、以及金融、医疗等受监管行业的数据驻留合规需求，配套的安全管控方案进一步补全了相关场景的应用条件，拓展了 Claude 在企业级 AWS 生态中的可用范围。
 
-**「可关注」** 可关注：Claude Managed Agents 暂未被 Enterprise Frontier Safeguards 覆盖，需自行补齐安全监控。
+**「可关注」** 可关注：Claude Managed Agents 当前处于公开预览阶段，且 Enterprise Frontier Safeguards 暂不覆盖其会话数据。
 
 **Tags**: `#model`, `#lab`, `#industry`, `#product`
 
 ---
 
 <a id="item-ai-daily-3"></a>
-### [Ironwood TPU7x MoE 基准](https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/) ⭐️ 8.3/10
+### [Ironwood TPU7x DeepSeek-V3 基准发布](https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/) ⭐️ 8.8/10
 
-Google 开发者博客发布 Ironwood（TPU7x）上 DeepSeek-V3 671B MoE 预训练的第二部分基准结果，披露了 2048、4096、8192 芯片规模下的单芯片吞吐与有效模型 FLOPs 利用率（EMFU）数据。测试显示随着芯片规模扩大，单设备每步处理的序列数减少，TensorCore 常因 ICI 通信空闲，单芯片吞吐从 4997 tokens/sec/chip 降至 3689 tokens/sec/chip，EMFU 从 57% 降至 45%。为消除该瓶颈，Google 推出 batch-split 调度等优化方案，通过将 MoE 层的两个独立微批次交错执行隐藏通信开销，同时优化 MoE 激活缓冲区大小减少 HBM 浪费、消除无用 HBM 访问，还将数据移动与量化融合到分组矩阵乘法（GMM）和 attention 内核提升计算效率。
+Google Cloud 发布 Ironwood（TPU7x）上 DeepSeek-V3 671B 的 MoE 预训练基准，覆盖 2,048、4,096 和 8,192 芯片规模。实测吞吐分别为 4,997、4,790 和 3,689 tokens/sec/chip，有效模型 FLOPs 利用率（EMFU）从 57% 降至 45%。芯片规模扩大后，单设备 per-device batch size 缩小，TensorCore 在 ICI 通信期间空转，吞吐下降。文章提出 batch-split 调度将 token 通信隐藏在计算之下，并通过优化 HBM 访问与融合自定义 kernel 提升效率。
 
 rss · Google Developers AI · Dec 2, 00:00
 
-**「为什么重要」** 该基准公开了 8192 芯片规模下 MoE 训练的实际性能数据与可落地的通信隐藏优化方案，为大规模 MoE 模型在 TPU 上的预训练提供可核对的技术参考。
+**「为什么重要」** 文章披露了 DeepSeek-V3 在第七代 TPU 上的可复现性能数据，并公开了 batch-split 调度这一解决大规模 MoE 训练通信瓶颈的工程实现，对预训练大型混合专家模型具有直接参考价值。
 
-**「可关注」** 可关注：batch-split 调度通过拆分微批次交错执行隐藏 ICI 通信，配合 HBM 访问优化与内核融合，解决大规模 MoE 训练的 TensorCore 空闲问题。
+**「可关注」** 可关注：batch-split 调度将单条序列拆分为两个 microbatch 并交错执行，使 token dispatch 与 combine 的通信隐藏在 attention 与 expert 计算之下，在 8,192 芯片规模下消除 TensorCore 空转。
 
-**Tags**: `#model`, `#lab`, `#eval`, `#product`
+**Tags**: `#lab`, `#product`, `#industry`, `#model`
 
 ---
 
 <a id="item-ai-daily-4"></a>
-### [Claude托管代理登陆Bedrock公测](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock) ⭐️ 7.8/10
+### [Bedrock 公测 Claude 托管服务](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock) ⭐️ 7.8/10
 
-Claude官方宣布Claude Managed Agents for Amazon Bedrock正式进入公开预览阶段，AWS客户可依托现有Bedrock管控体系构建、部署自主Claude代理。该服务无额外收费，仅收取Bedrock的Claude模型调用费及代理所用AWS资源的常规费用。代理的提示词、输出、记忆与会话历史均留存于AWS，工具及代码运行环境部署在用户自有AWS账号，支持静态加密、IAM策略、CloudTrail审计等Bedrock既有治理能力。早期客户测试中，有案例实现41%的模型成本下降，同时保持原有代理精度。
+Claude Managed Agents for Amazon Bedrock 开启公测。AWS 客户可在 Bedrock 既有治理与基础设施上构建自主 Agent。提示词、输出、记忆及会话历史留存于 AWS，工具在客户账户的 AgentCore Runtime 沙箱运行，支持 IAM、CloudTrail 与静态加密。无额外服务费，仅按现有 Bedrock 模型定价及 AWS 资源用量计费。早期客户 Above Security 报告模型成本降低 41%，且支持需人工审批的异步工作流。
 
 rss · Claude Blog · Dec 2, 00:00
 
-**「为什么重要」** 这是Claude代理能力在AWS生态的核心落地，让AWS企业客户无需调整现有治理、合规体系即可部署自主Claude代理，满足数据驻留、推理地域等强监管要求。同时它补全了Claude在AWS上的部署选项矩阵，为不同数据管控需求的企业提供分层选择。
+**「为什么重要」** 企业客户无需自建编排层即可在 AWS 环境内运行 Claude 自主 Agent，数据驻留与合规控制沿用现有 Bedrock 策略，降低采用门槛。
 
-**「可关注」** 可关注：Bedrock上的Claude托管代理将工具运行在用户自有AWS账号的AgentCore Runtime沙箱，每会话分配独立容器，支持挂载S3文件、通过持有凭证的AgentCore Gateway访问MCP工具与内部系统；若需最新Claude功能，可选择Anthropic运营的Claude Platform on AWS版本。
+**「可关注」** 可关注：Agent 工具在客户 AWS 账户的 AgentCore Runtime 沙箱中运行，每会话一个容器，通过 AgentCore Gateway 管理凭证并应用 IAM 角色。
 
 **Tags**: `#model`, `#lab`, `#product`, `#industry`
-
----
-
-<a id="item-ai-daily-5"></a>
-### [OpenAI Dots 向全球 ChatGPT Plus 用户开放](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt) ⭐️ 6.8/10
-
-OpenAI 宣布其 ChatGPT 的 Dots 主动助手功能即日起面向全球 ChatGPT Plus 订阅用户开放。该功能可处理日常任务、跨应用协同工作，覆盖居家与办公两类场景。目前仅 ChatGPT Plus 订阅用户可使用该功能。
-
-rss · OpenAI Blog · Dec 2, 00:00
-
-**「为什么重要」** 这是 OpenAI 将主动式 AI 助手能力向全球付费用户普及的动作，进一步拓展了 ChatGPT 在跨场景任务处理中的覆盖范围。
-
-**「可关注」** 可关注：Dots 功能的跨应用任务处理逻辑与用户权限边界设计。
-
-**Tags**: `#product`, `#lab`
 
 ---
 
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [椒图AI 新用户赠35张生图额度](https://www.appinn.com/jiaotuai-61258/) ⭐️ 7.0/10
+### [椒图AI 新用户35张生图福利](https://www.appinn.com/jiaotuai-61258/) ⭐️ 7.0/10
 
-你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/jiaotuai-61258/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;椒图AI生图平台推出新用户福利，新用户注册即可获得35张免费生图额度，每日签到额外赠送15张额度，使用MiniMax H3 Image模型生成图片仅需1积分/次，积分套餐长期有效无过期限制。
+你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/jiaotuai-61258/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;椒图AI（官网 www.jiaotuai.cn）推出生图福利，新用户注册可领取35张免费生图额度，每日签到可再领15张额度，支持MiniMax H3 Image模型，该模型1积分即可生成1张图片，平台所有积分套餐长期有效、不过期。
 
 rss · 小众软件 · Dec 2, 10:04
 
-**「为什么重要」** 该福利可满足轻度生图用户的免费使用需求，积分不过期规则降低了长期使用成本，国内访问无卡顿的特性适配本地用户使用习惯。
+**「为什么重要」** 材料未提及该福利截止时间，轻度生图用户可零成本使用，且平台国内访问无卡顿，积分不过期特性适合低频使用场景。
 
-**「可关注」** 可关注：新用户注册及每日签到可领取免费生图额度，MiniMax H3 Image模型生成成本为1积分/次，积分长期有效无过期限制。
+**「可关注」** 可关注：新用户注册及每日签到领取的免费额度可用于MiniMax H3 Image模型生图，积分无过期限制，适合低频轻度生图需求。
 
-**Tags**: `#credits`, `#promo`, `#limited-free`, `#free-tier`
+**Tags**: `#credits`, `#free-tier`, `#promo`, `#limited-free`
 
 ---
 
 <a id="item-ai-deals-2"></a>
-### [POK 多平台模拟器 PRO 终身限免](https://www.appinn.com/pok-emulator/) ⭐️ 7.0/10
+### [POK 模拟器终身 PRO 限免](https://www.appinn.com/pok-emulator/) ⭐️ 6.0/10
 
-你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/pok-emulator/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;POK 是支持 PS2、3DS、Wii 等 22 种游戏系统的 iPhone/iPad 模拟器，12 月 2 日核查时，国区、美区 App Store 的 Pok PRO Lifetime、Pok PRO Lifetime Offer 两项终身内购均显示为 0 元限免，可免费获取终身会员权益。领取方式为下载 POK 后进入设置页的「解锁 Pok PRO」，选择买断项，需在苹果购买确认弹窗确认金额为 0 再完成付款；游戏文件需用户自行导入，活动统一截止时间尚未确认。
+你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/pok-emulator/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;POK 是支持 PS2、3DS、Wii 等 22 种游戏系统的 iPhone/iPad 游戏模拟器。12 月 2 日查看时，国区、美区 App Store 的 Pok PRO 终身内购均显示为 0 元可领取。领取方式为下载后进入设置选择「解锁 Pok PRO」-「买断」，在苹果购买确认弹窗显示金额为 0 时确认即可，需自行导入游戏文件，活动截止时间未公开，实际价格以购买确认弹窗为准。
 
 rss · 小众软件 · Dec 2, 09:47
 
-**「为什么重要」** 12 月 2 日核查时该限免仍处于有效状态，终身会员可解锁即时存档、金手指、外接手柄、自定义皮肤等全部 PRO 功能，若限免结束可能恢复原价收费。
+**「为什么重要」** 该限免活动未标注有效期，随时可能恢复收费。当前核实仍可 0 元领取终身 PRO，错过后续买断需付费。
 
-**「可关注」** 可关注：仅终身买断内购项限免，月付订阅仍正常收费（国区 ¥15/月、美区 US$1.99/月），领取时务必核对购买确认弹窗的实际金额为 0 再确认。
+**「可关注」** 可关注：领取时务必选择「买断」选项，确认弹窗显示金额为 0 再确认，月付选项仍正常收费，不要误选。
 
-**Tags**: `#limited-free`, `#promo`, `#app`
+**Tags**: `#limited-free`, `#promo`
 
 ---
 
 <a id="item-ai-deals-3"></a>
-### [AWS Context GA 免费创建上下文图](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation) ⭐️ 6.0/10
+### [AWS Context GA 免费图创建上线](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation) ⭐️ 6.0/10
 
-Amazon officially announced that AWS Context is now generally available, with free context graph creation offered. Specific benefit rules, quotas, eligibility conditions, and deadline have not been disclosed yet.
+AWS Context 现已普遍可用，官方提供免费图创建功能。材料未详述免费层具体配额、区域限制或有效期，也未给出截止时间。
 
 rss · HN Free API / Credits · Dec 2, 17:53
 
-**「为什么重要」** As a developer-focused context management tool from AWS, its general availability and free graph creation feature can reduce the initial cost for developers building knowledge graphs.
+**「为什么重要」** GA 状态意味着该服务可用于生产环境，免费图创建降低了开发者构建上下文图的成本。
 
-**「可关注」** Keep an eye on: Follow AWS official announcements later to obtain the specific quotas and usage restrictions for free context graph creation.
+**「可关注」** 可关注：免费图创建的具体使用配额、区域限制及超出后的计费策略尚未公布。
 
-**Tags**: `#free-tier`, `#api`, `#promo`
+**Tags**: `#free-tier`, `#api`, `#aws`
 
 ---
