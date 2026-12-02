@@ -112,6 +112,15 @@ rules, and block tool permissions.
 
 Configure which AI model analyzes and enriches your content.
 
+Set `ai.languages` to `["ru"]` for Russian Markdown digests or `["en", "ru"]`
+to produce both English and Russian digests. The same language setting applies
+to the overview and individual articles in multipart Markdown webhooks, webhook
+message titles, Feishu/Lark collapsible cards, and WeChat delivery notes.
+
+Fixed interface text (headings, labels, dates, message titles) is built in for
+`en`, `zh`, and `ru`. Other language tags still get AI-generated content in that
+language, but the fixed interface text falls back to English.
+
 For eligible ChatGPT subscribers, [Sign in with ChatGPT](chatgpt.md) provides an
 optional `openai-chatgpt` provider using the official ChatGPT plan-usage flow.
 Run `uv run horizon-chatgpt login`, then select a model with
@@ -143,6 +152,7 @@ Common API key variable names:
 | Aliyun DashScope | `DASHSCOPE_API_KEY` |
 | Doubao | `DOUBAO_API_KEY` |
 | DeepSeek | `DEEPSEEK_API_KEY` |
+| Atlas Cloud | `ATLASCLOUD_API_KEY` |
 
 **Anthropic Claude**:
 
@@ -276,6 +286,21 @@ request:
 ```
 
 Use the [DashScope compatible-mode](https://help.aliyun.com/zh/dashscope/developer-reference/use-dashscope-by-calling-openai-api) endpoint. Set `DASHSCOPE_API_KEY` in your `.env`. Optional: set `base_url` to override the default `https://dashscope.aliyuncs.com/compatible-mode/v1`.
+
+**Atlas Cloud** (OpenAI-compatible gateway):
+
+```json
+{
+  "ai": {
+    "provider": "atlascloud",
+    "model": "deepseek-ai/deepseek-v4-flash",
+    "api_key_env": "ATLASCLOUD_API_KEY",
+    "throttle_sec": 0
+  }
+}
+```
+
+Create a key in the [Atlas Cloud console](https://console.atlascloud.ai/api-keys) and set `ATLASCLOUD_API_KEY` in your `.env`. The default `base_url` is `https://api.atlascloud.ai/v1`. Model ids use the `vendor/model` form; list the current ones with `GET https://api.atlascloud.ai/v1/models`.
 
 **Ollama**:
 
@@ -592,34 +617,9 @@ uv pip install --only-binary=:all: openbb openbb-benzinga
 
 OpenBB provider credentials are handled by the OpenBB SDK itself, using its own environment variables or user settings. Horizon does not pass those secrets through the active config file.
 
-### OSS Insight (Trending GitHub Repos)
+### OSS Insight (Removed)
 
-Pulls top star-gain repositories from the [OSS Insight](https://ossinsight.io) public API, which aggregates GitHub WatchEvents. Useful for surfacing repos that are gaining stars right now without needing to scrape GitHub Trending or query BigQuery.
-
-```json
-{
-  "sources": {
-    "ossinsight": {
-      "enabled": true,
-      "period": "past_24_hours",
-      "languages": ["All", "Python", "TypeScript"],
-      "keywords": [],
-      "min_stars": 10,
-      "max_items": 30,
-      "category": "oss-trending"
-    }
-  }
-}
-```
-
-- `period` — time window for star-gain ranking. Supported: `past_24_hours`, `past_28_days`. (`past_7_days` is currently broken upstream.)
-- `languages` — primary language buckets to query. Use `"All"` for the full ranking, or any GitHub language label such as `"Python"`, `"TypeScript"`, `"Rust"`, `"Jupyter Notebook"`. The scraper fans out one request per language and merges results.
-- `keywords` — optional case-insensitive substrings matched against `description`, `collection_names`, and `repo_name`. Only repos containing at least one keyword pass through. Leave empty to ingest everything trending.
-- `min_stars` — drop repos with fewer than this many stars gained in the period.
-- `max_items` — final cap after merging and sorting by `stars_gained` descending.
-- `category` — optional tag for balanced digest grouping (e.g., `"oss-trending"`)
-
-No API key is required.
+OSS Insight [shut down on December 4, 2026](https://ossinsight.io/blog/ossinsight-is-shutting-down), and `api.ossinsight.io` now returns `410 Gone`. The OSS Insight source has been removed. Existing configs that still contain a `sources.ossinsight` section continue to load, but the section is ignored; if it is enabled, Horizon prints a warning on each run. Remove the section from your config to silence it.
 
 ## Filtering
 
@@ -695,7 +695,7 @@ All source types support a `category` field: `sources.rss[].category`,
 `sources.github[].category`, `sources.hackernews.category`,
 `sources.reddit.subreddits[].category`, `sources.reddit.users[].category`,
 `sources.telegram.channels[].category`, `sources.twitter.category`,
-`sources.openbb.watchlists[].category`, `sources.ossinsight.category`,
+`sources.openbb.watchlists[].category`,
 `sources.gdelt.category`, and `sources.google_news.category`.
 Sources without a category set enter the default group.
 
