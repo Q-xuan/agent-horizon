@@ -11,27 +11,29 @@ import sys
 
 IMPORT_NEEDLE = """from datetime import datetime, timedelta, timezone
 """
-IMPORT_PATCH = """from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
-"""
 
 DATE_NEEDLE = 'datetime.now(timezone.utc).strftime("%Y-%m-%d")'
-DATE_PATCH = 'datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d")'
+OLD_SHANGHAI_DATE = 'datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d")'
+DATE_PATCH = f'(getenv("HORIZON_DIGEST_DATE") or {OLD_SHANGHAI_DATE})'
 
 
 def main() -> None:
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "src/orchestrator.py")
     text = path.read_text()
-    if 'ZoneInfo("Asia/Shanghai")' in text:
+    if DATE_PATCH in text:
         print(f"already patched: {path}")
         return
+    target = OLD_SHANGHAI_DATE if OLD_SHANGHAI_DATE in text else DATE_NEEDLE
     if IMPORT_NEEDLE not in text:
         raise SystemExit(f"import patch target not found in {path}")
-    if DATE_NEEDLE not in text:
+    if target not in text:
         raise SystemExit(f"date patch target not found in {path}")
-    count = text.count(DATE_NEEDLE)
-    text = text.replace(IMPORT_NEEDLE, IMPORT_PATCH, 1)
-    text = text.replace(DATE_NEEDLE, DATE_PATCH)
+    count = text.count(target)
+    imports = IMPORT_NEEDLE + "from os import getenv\n"
+    if target == DATE_NEEDLE:
+        imports += "from zoneinfo import ZoneInfo\n"
+    text = text.replace(IMPORT_NEEDLE, imports, 1)
+    text = text.replace(target, DATE_PATCH)
     path.write_text(text)
     print(f"patched {path} digest dates to Asia/Shanghai ({count} occurrence(s))")
 
