@@ -36,10 +36,15 @@ jobs:
         with:
           path: overlay
 
+      - name: Read Horizon pin
+        id: pin
+        run: cat overlay/data/horizon.lock >> "$GITHUB_OUTPUT"
+
       - name: Checkout Horizon engine
         uses: actions/checkout@v5
         with:
-          repository: Thysrael/Horizon
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.ref }}
           path: horizon
 
       - name: Overlay config and profiles
@@ -54,13 +59,10 @@ jobs:
           cat overlay/profiles/STYLE.md >> horizon/profiles/harness-arch/enrichment.md
           cat overlay/profiles/STYLE.md >> horizon/profiles/ai-daily/enrichment.md
           cat overlay/profiles/STYLE.md >> horizon/profiles/ai-deals/enrichment.md
-          cp overlay/data/source_tiers.json horizon/data/source_tiers.json
-          cp overlay/scripts/apply_source_tiers.py horizon/src/apply_source_tiers.py
           # Actions uses step-3.7-flash on StepFun (api.stepfun.com/step_plan/v1).
           # STEPFUN_API_KEY env is fed from secrets.STEPFUN_API_KEY.
           # grok_reasoning_effort.py is local-only (config.json still grok-4.6).
           python3 overlay/patches/shanghai_digest_date.py horizon/src/orchestrator.py
-          python3 overlay/patches/apply_source_tiers.py horizon/src/orchestrator.py
 
       - name: Set up Python
         uses: actions/setup-python@v5

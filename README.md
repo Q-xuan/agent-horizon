@@ -20,14 +20,13 @@
 
 ```bash
 # 1. 拉 Horizon 引擎
-git clone --depth 1 https://github.com/Thysrael/Horizon.git /tmp/horizon
+REPO=$PWD
+git clone https://github.com/Thysrael/Horizon.git /tmp/horizon
+git -C /tmp/horizon checkout "$(sed -n 's/^ref=//p' data/horizon.lock)"
 cp -R data profiles /tmp/horizon/
 cp data/config.json /tmp/horizon/data/config.json
-cp data/source_tiers.json /tmp/horizon/data/source_tiers.json
-cp scripts/apply_source_tiers.py /tmp/horizon/src/apply_source_tiers.py
 python3 patches/grok_reasoning_effort.py /tmp/horizon/src/ai/client.py
 python3 patches/shanghai_digest_date.py /tmp/horizon/src/orchestrator.py
-python3 patches/apply_source_tiers.py /tmp/horizon/src/orchestrator.py
 
 # 1b. 无官方 RSS 的源（Cursor changelog / Cognition / GitHub·HF·X 热点）
 mkdir -p /tmp/scraped-feeds
@@ -42,7 +41,8 @@ cp .env.example /tmp/horizon/.env
 # 3. 跑
 cd /tmp/horizon
 uv sync
-uv run horizon --hours 24
+export HORIZON_DIGEST_DATE=$(TZ=Asia/Shanghai date +%F) BASIC_DIGEST_DIR=/tmp/basic-digest GITHUB_OUTPUT=/dev/null
+uv run python "$REPO/scripts/daily_digest.py" --hours 24
 ```
 
 日报写在 Horizon 的 `data/summaries/`，并复制到 `docs/`。
@@ -55,9 +55,20 @@ uv run horizon --hours 24
 bash scripts/run_tests.sh
 ```
 
-首次会把 Horizon clone 到 `/tmp/horizon`（已有 checkout 时设 `HORIZON=` 指向它）。用 pytest 收集 `scripts/` 和 `wechat/scripts/` 下全部测试；不要用 `python -m unittest`，会漏掉函数风格的用例。
+未设置 `HORIZON` 时，会把 `/tmp/horizon` 按 `data/horizon.lock` 里的 commit checkout（没有就 clone，已有旧 checkout 会切过去）。CI 和每周 canary 会设置 `HORIZON=`，指向已经准备好的树，脚本不会改它。用 pytest 收集 `scripts/` 和 `wechat/scripts/` 下全部测试；不要用 `python -m unittest`，会漏掉函数风格的用例。
 
 推送到 main 或打开 PR 时，GitHub Actions 会跑同一条命令，再加上 ruff 和 actionlint（见 `.github/workflows/ci.yml`）。
+
+## 上游 Horizon 版本
+
+`data/horizon.lock` 钉住上游 Horizon 的 commit，每日任务和 CI 都按它 checkout。每周一的 `horizon-canary` 会拿上游最新代码跑一遍补丁和测试，失败时开（或更新）一条 issue。成功不会自动改锁；确认后手动升级：
+
+```bash
+bash scripts/bump_horizon.sh            # 锁到上游最新
+bash scripts/bump_horizon.sh <commit>   # 或指定 commit
+```
+
+升级后先跑 `bash scripts/run_tests.sh`（不要设 `HORIZON=`，这样会测到新锁里的版本），再开 PR。
 
 ## GitHub 上每天跑
 

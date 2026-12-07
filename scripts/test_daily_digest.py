@@ -4,7 +4,6 @@ import io
 import json
 import os
 import runpy
-import shutil
 import sys
 import tempfile
 import unittest
@@ -225,7 +224,6 @@ class WorkflowEntryTests(unittest.TestCase):
         config = json.loads((ROOT / "data/config.github.json").read_text())
         config["processing"]["profiles_dir"] = str(ROOT / "profiles")
         (data / "config.json").write_text(json.dumps(config))
-        shutil.copy(ROOT / "data/source_tiers.json", data)
         self.day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         log = io.StringIO()
         self.calls = []
@@ -289,6 +287,23 @@ class WorkflowEntryTests(unittest.TestCase):
         self.assertEqual(evaluate(log, self.work / "docs/_posts" / f"{self.day}-summary-zh.md"), [])
         self.assertFalse((self.work / "output").exists())
         self.assertEqual(len(self.calls), 4)
+
+    def test_secondary_source_without_primary_link_is_dropped_before_selection(self):
+        def respond(payload):
+            system = payload["messages"][0]["content"]
+            if "# Block contract" in system:
+                return completion(json.dumps({"title": "T", "blocks": [
+                    {"id": "summary", "title": "T", "content": "c", "source_refs": []}]}))
+            return completion('{"score":9,"reason":"r","summary":"s","tags":[]}')
+
+        now = datetime.now(timezone.utc)
+        release = item().model_copy(update={"published_at": now})
+        blurb = ContentItem(id="news:1", source_type=SourceType.GOOGLE_NEWS, title="Blurb",
+                            url="https://example.net/blurb", published_at=now, profile="harness-arch")
+        status, log = self.run_entry(respond, [release, blurb])
+        self.assertEqual(status, 0, log)
+        self.assertRegex(log, r"source_tiers: boost=1 cap=0 drop=1")
+        self.assertEqual(len(self.calls), 5)
 
     def test_total_enrichment_failure_keeps_bilingual_basic_candidate(self):
         def respond(payload):

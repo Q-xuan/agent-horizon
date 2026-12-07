@@ -2,7 +2,7 @@
 
 日报要看起来像官方新闻（公司博客 / GitHub Release），而不是 Reddit、Google News 或微信科技媒体的二手噪音。
 
-Horizon 的 `data/config.json` 禁止未知字段（`extra=forbid`），所以旋钮不写进主配置，而在 [`data/source_tiers.json`](../data/source_tiers.json)。分析提示会偏向官方源；**真正卡线的是分析之后的确定性调分**（`scripts/apply_source_tiers.py`，Actions 里由 `patches/apply_source_tiers.py` 挂到 Horizon）。
+Horizon 的 `data/config.json` 禁止未知字段（`extra=forbid`），所以旋钮不写进主配置，而在 [`data/source_tiers.json`](../data/source_tiers.json)。分析提示会偏向官方源；**真正卡线的是分析之后的确定性调分**（`scripts/apply_source_tiers.py`，由 `scripts/daily_digest.py` 的 `DailyDigest.select_digest_items` 在筛选前调用）。
 
 ## 分层
 
@@ -41,7 +41,7 @@ python3 scripts/apply_source_tiers.py --policy data/source_tiers.json
 python3 scripts/scrape_no_rss.py --out /tmp/scraped-feeds --print-items
 ```
 
-Actions 在 `daily.yml` 里把 `source_tiers.json` 和脚本拷进 Horizon，再打 orchestrator 补丁。本地跑也要同样做一遍，见仓库 README。
+每日任务和本地都通过 `scripts/daily_digest.py` 调用它，见仓库 README。
 
 ## Release 折叠（`release_policy`）
 
