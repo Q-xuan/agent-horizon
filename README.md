@@ -74,7 +74,7 @@ bash scripts/bump_horizon.sh <commit>   # 或指定 commit
 
 仓库里的 `.github/workflows/daily.yml` 会 checkout 本仓库 + Horizon，套上这份配置后跑，再把 `docs/` 推到 `gh-pages`。
 
-在仓库 Settings → Secrets 中设置 `STEPFUN_API_KEY`。Actions 的模型和接口以 `data/config.github.json` 为准，当前使用 StepFun Step Plan 的 `step-3.7-flash`。
+在仓库 Settings → Secrets 中设置 `MAGPIE_API_KEY`。Actions 的模型和接口以 `data/config.github.json` 为准，当前使用 magpie 网关（https://magpie.yuseus.io/v1）上 opencode 渠道的 `opencode-go/deepseek-v4.1-flash`。
 
 然后：
 
