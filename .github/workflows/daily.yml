@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pages: write
     steps:
       - name: Checkout overlay
         uses: actions/checkout@v5
@@ -108,6 +109,7 @@ jobs:
           curl -sf http://127.0.0.1:8766/lobsters.xml >/dev/null
 
       - name: Run Horizon
+        id: horizon
         working-directory: horizon
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -117,13 +119,24 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOKBACK_HOURS: ${{ github.event.inputs.hours || '24' }}
+          BASIC_DIGEST_DIR: ${{ runner.temp }}/basic-digest
         run: |
           set -o pipefail
+          HORIZON_DIGEST_DATE=$(TZ=Asia/Shanghai date +%F)
+          export HORIZON_DIGEST_DATE
+          echo "DATE=$HORIZON_DIGEST_DATE" >> "$GITHUB_ENV"
           # Redact token= query params before tee: Horizon httpx errors embed
           # the Apify URL and the Actions logger wraps mid-token.
-          uv run horizon --hours ${{ github.event.inputs.hours || '24' }} 2>&1 \
+          uv run python "$GITHUB_WORKSPACE/overlay/scripts/daily_digest.py" --hours "$LOOKBACK_HOURS" 2>&1 \
             | python3 "$GITHUB_WORKSPACE/overlay/scripts/redact_secrets.py" \
             | tee "$GITHUB_WORKSPACE/horizon-run.log"
+
+      - name: Publish official releases when AI is unavailable
+        id: basic
+        if: ${{ failure() && steps.horizon.outcome == 'failure' && steps.horizon.outputs.basic_ready == 'true' }}
+        working-directory: overlay
+        run: bash scripts/publish_basic_digest.sh "$RUNNER_TEMP/basic-digest" "$DATE"
 
       - name: Patch Pages baseurl and homepage
         run: |
@@ -133,9 +146,6 @@ jobs:
           cp overlay/pages/assets/css/horizon.css horizon/docs/assets/css/horizon.css
           cp overlay/pages/_includes/head-custom.html horizon/docs/_includes/head-custom.html
           cp overlay/pages/assets/js/theme.js horizon/docs/assets/js/theme.js
-
-      - name: Set current date
-        run: echo "DATE=$(TZ=Asia/Shanghai date +'%Y-%m-%d')" >> "$GITHUB_ENV"
 
       - name: Add section TOC to Chinese digest
         run: |
@@ -169,6 +179,7 @@ jobs:
             --zh "horizon/docs/_posts/${DATE}-summary-zh.md"
 
       - name: Deploy to GitHub Pages
+        id: full
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -177,3 +188,16 @@ jobs:
           commit_message: "Daily digest ${{ env.DATE }}"
           publish_branch: gh-pages
           enable_jekyll: true
+
+      - name: Ensure Pages builds the published edition
+        if: ${{ !cancelled() && (steps.basic.outcome == 'success' || steps.full.outcome == 'success') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha)
+          builds="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest=$(gh api "$builds/latest" --jq '[.commit, .status] | join(" ")' || true)
+          case "$latest" in
+            "$head built"|"$head building"|"$head queued") echo "Pages already has $head." ;;
+            *) gh api --method POST "$builds" --silent ;;
+          esac

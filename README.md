@@ -51,11 +51,7 @@ uv run horizon --hours 24
 
 仓库里的 `.github/workflows/daily.yml` 会 checkout 本仓库 + Horizon，套上这份配置后跑，再把 `docs/` 推到 `gh-pages`。
 
-需要在仓库 Settings → Secrets 里加 **一个** 模型密钥，和 `data/config.github.json` 里的 `api_key_env` 对上。Actions 当前用 OpenAI 兼容网关 + `gemini-3.8-flash-high`：
-
-- `CPA_API_KEY`（Actions 注入为环境变量 `OPENAI_API_KEY`，与 config 的 `api_key_env` 对齐）
-
-接口地址在 `ai.base_url`，默认 `https://cpa.yuseus.io/v1`（Oracle CPA）。Actions 用 secret `CPA_API_KEY` 注入为 `OPENAI_API_KEY` 环境变量；仓库里的 `OPENAI_API_KEY` secret（StepFun）保持不动。
+在仓库 Settings → Secrets 中设置 `STEPFUN_API_KEY`。Actions 的模型和接口以 `data/config.github.json` 为准，当前使用 StepFun Step Plan 的 `step-3.7-flash`。
 
 然后：
 
@@ -63,7 +59,7 @@ uv run horizon --hours 24
 2. Actions 里手动跑一次 **Daily Agent Digest**，确认通了
 3. 之后每天 UTC 23:00（北京时间次日 7:00）自动出报；23:30 再试一次（GitHub 可能因 main 空闲跳过定时，gh-pages 提交保不了 main）
 
-抓到条目后如果 AI 打分挂了，或 `Selected 0` / 中文日报是空的，workflow 会失败（默认靠 GitHub Actions 失败邮件通知仓库主人）。个别 RSS 429 不会单独让任务失败。
+采集到候选后，Actions 先用一条短稿检查评分接口。预检失败、评分全部无效或至少 5 条评分失败、全部入选项扩写失败时，任务会告警。如果当天尚无日报，且抓到了关注仓库的正式 Release，Pages 会在当天原地址展示中英「基础版 · AI 分析待补」。失败重跑会保留已有稿件，同一天的成功重跑会在原地址发布正式版。
 
 ## 改源
 
