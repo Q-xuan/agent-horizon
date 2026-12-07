@@ -15,6 +15,7 @@ from src.ai.prompting.analysis import analysis_system_prompt, analysis_user_prom
 from src.models import ContentItem, SourceType
 from src.orchestrator import HorizonOrchestrator
 
+from apply_source_tiers import apply_source_tiers
 from check_digest_health import DEFAULT_MIN_AI_ERRORS
 from redact_secrets import redact
 
@@ -134,6 +135,10 @@ class DailyDigest(HorizonOrchestrator):
             await self._probe_scoring()
             raise AIProviderUnavailableError(f"AI scoring failed for {len(scored) - usable}/{len(scored)} items")
         return scored
+
+    async def select_digest_items(self, items, **kwargs):
+        items = apply_source_tiers(items, printer=self.console.print)
+        return await super().select_digest_items(items, **kwargs)
 
     async def enrich_items(self, items):
         result = await super().enrich_items(items)

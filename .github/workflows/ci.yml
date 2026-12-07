@@ -48,10 +48,15 @@ jobs:
         with:
           path: overlay
 
+      - name: Read Horizon pin
+        id: pin
+        run: cat overlay/data/horizon.lock >> "$GITHUB_OUTPUT"
+
       - name: Checkout Horizon engine
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          repository: Thysrael/Horizon
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.ref }}
           path: horizon
 
       - name: Set up Python

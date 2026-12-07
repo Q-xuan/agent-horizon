@@ -1,0 +1,65 @@
+name: Horizon canary
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout overlay
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          path: overlay
+
+      - name: Checkout latest upstream Horizon
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: Thysrael/Horizon
+          path: horizon
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.26"
+
+      - name: Apply overlay patches
+        run: python3 overlay/patches/shanghai_digest_date.py horizon/src/orchestrator.py
+
+      - name: Run tests
+        env:
+          HORIZON: ${{ github.workspace }}/horizon
+        run: bash overlay/scripts/run_tests.sh
+
+  report:
+    needs: canary
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the canary issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Horizon canary failing: upstream HEAD breaks the overlay"
+          body="The latest upstream Thysrael/Horizon no longer works with this overlay: ${RUN_URL}. Daily runs stay on data/horizon.lock until it is bumped (bash scripts/bump_horizon.sh)."
+          number=$(gh issue list --state open --search "\"${title}\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "Still failing: ${RUN_URL}"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
