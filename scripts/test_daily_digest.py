@@ -1,4 +1,4 @@
-"""Run using Horizon's Python environment: python scripts/test_daily_digest.py."""
+"""Run via bash scripts/run_tests.sh from the repository root."""
 import asyncio
 import io
 import json

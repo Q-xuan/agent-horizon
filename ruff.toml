@@ -1,0 +1,7 @@
+# Rules the current tree already satisfies. Import sorting (I), line length
+# (E501), and bugbear (B) are left off until a dedicated pass.
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

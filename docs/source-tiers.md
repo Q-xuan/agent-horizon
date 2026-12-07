@@ -36,8 +36,7 @@ Horizon 的 `data/config.json` 禁止未知字段（`extra=forbid`），所以�
 分析之后、按 profile 阈值筛选之前执行。分数被降到 0 的条目过不了现有阈值（`harness-arch` 5.0、`agent-engineer` 5.5、`ai-daily` 5.0、`ai-deals` 4.5）。
 
 ```bash
-python3 scripts/test_source_tiers.py
-python3 scripts/test_scrape_hot.py
+bash scripts/run_tests.sh
 python3 scripts/apply_source_tiers.py --policy data/source_tiers.json
 python3 scripts/scrape_no_rss.py --out /tmp/scraped-feeds --print-items
 ```

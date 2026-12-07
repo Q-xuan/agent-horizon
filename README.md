@@ -47,6 +47,18 @@ uv run horizon --hours 24
 
 日报写在 Horizon 的 `data/summaries/`，并复制到 `docs/`。
 
+## 测试
+
+日报脚本依赖 Horizon 引擎。在本仓库根目录执行：
+
+```bash
+bash scripts/run_tests.sh
+```
+
+首次会把 Horizon clone 到 `/tmp/horizon`（已有 checkout 时设 `HORIZON=` 指向它）。用 pytest 收集 `scripts/` 和 `wechat/scripts/` 下全部测试；不要用 `python -m unittest`，会漏掉函数风格的用例。
+
+推送到 main 或打开 PR 时，GitHub Actions 会跑同一条命令，再加上 ruff 和 actionlint（见 `.github/workflows/ci.yml`）。
+
 ## GitHub 上每天跑
 
 仓库里的 `.github/workflows/daily.yml` 会 checkout 本仓库 + Horizon，套上这份配置后跑，再把 `docs/` 推到 `gh-pages`。
