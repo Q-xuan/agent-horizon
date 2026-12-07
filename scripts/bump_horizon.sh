@@ -18,4 +18,4 @@ if [[ ! $ref =~ ^[0-9a-f]{40}$ ]]; then
 fi
 
 printf 'repository=%s\nref=%s\n' "$repository" "$ref" > "$lock"
-echo "Pinned ${repository} at ${ref}. Run: bash scripts/run_tests.sh"
+echo "Pinned ${repository} at ${ref}. Run: bash scripts/run_tests.sh  (no HORIZON=; it checks out this pin)"

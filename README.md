@@ -55,7 +55,7 @@ uv run python "$REPO/scripts/daily_digest.py" --hours 24
 bash scripts/run_tests.sh
 ```
 
-首次会把 Horizon clone 到 `/tmp/horizon`（已有 checkout 时设 `HORIZON=` 指向它）。用 pytest 收集 `scripts/` 和 `wechat/scripts/` 下全部测试；不要用 `python -m unittest`，会漏掉函数风格的用例。
+未设置 `HORIZON` 时，会把 `/tmp/horizon` 按 `data/horizon.lock` 里的 commit checkout（没有就 clone，已有旧 checkout 会切过去）。CI 和每周 canary 会设置 `HORIZON=`，指向已经准备好的树，脚本不会改它。用 pytest 收集 `scripts/` 和 `wechat/scripts/` 下全部测试；不要用 `python -m unittest`，会漏掉函数风格的用例。
 
 推送到 main 或打开 PR 时，GitHub Actions 会跑同一条命令，再加上 ruff 和 actionlint（见 `.github/workflows/ci.yml`）。
 
@@ -68,7 +68,7 @@ bash scripts/bump_horizon.sh            # 锁到上游最新
 bash scripts/bump_horizon.sh <commit>   # 或指定 commit
 ```
 
-升级前先跑 `bash scripts/run_tests.sh`，再开 PR。
+升级后先跑 `bash scripts/run_tests.sh`（不要设 `HORIZON=`，这样会测到新锁里的版本），再开 PR。
 
 ## GitHub 上每天跑
 
