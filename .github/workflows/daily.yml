@@ -59,8 +59,8 @@ jobs:
           cat overlay/profiles/STYLE.md >> horizon/profiles/harness-arch/enrichment.md
           cat overlay/profiles/STYLE.md >> horizon/profiles/ai-daily/enrichment.md
           cat overlay/profiles/STYLE.md >> horizon/profiles/ai-deals/enrichment.md
-          # Actions uses step-3.7-flash on StepFun (api.stepfun.com/step_plan/v1).
-          # STEPFUN_API_KEY env is fed from secrets.STEPFUN_API_KEY.
+          # Actions uses opencode-go/deepseek-v4.1-flash on magpie (magpie.yuseus.io/v1).
+          # MAGPIE_API_KEY env is fed from secrets.MAGPIE_API_KEY.
           # grok_reasoning_effort.py is local-only (config.json still grok-4.6).
           python3 overlay/patches/shanghai_digest_date.py horizon/src/orchestrator.py
 
@@ -114,11 +114,8 @@ jobs:
         id: horizon
         working-directory: horizon
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          STEPFUN_API_KEY: ${{ secrets.STEPFUN_API_KEY }}
+          MAGPIE_API_KEY: ${{ secrets.MAGPIE_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOOKBACK_HOURS: ${{ github.event.inputs.hours || '24' }}

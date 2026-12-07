@@ -1,9 +1,9 @@
 {
   "ai": {
     "provider": "openai",
-    "model": "step-3.7-flash",
-    "base_url": "https://api.stepfun.com/step_plan/v1",
-    "api_key_env": "STEPFUN_API_KEY",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "base_url": "https://magpie.yuseus.io/v1",
+    "api_key_env": "MAGPIE_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 1,

@@ -83,7 +83,7 @@ class ScoringTests(unittest.IsolatedAsyncioTestCase):
         self.path = Path(self.tmp.name)
         self.output = self.path / "output"
         self.env = patch.dict(os.environ, {
-            "STEPFUN_API_KEY": "test-sensitive-secret",
+            "MAGPIE_API_KEY": "test-sensitive-secret",
             "BASIC_DIGEST_DIR": str(self.path / "basic"),
             "HORIZON_DIGEST_DATE": "2026-12-05", "GITHUB_OUTPUT": str(self.output),
         })
@@ -129,7 +129,7 @@ class ScoringTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.requests), 1)
         body = self.requests[0]
         self.assertEqual((body["model"], body["response_format"], body["max_tokens"], body["temperature"]),
-                         ("step-3.7-flash", {"type": "json_object"}, 8192, 0.3))
+                         ("opencode-go/deepseek-v4.1-flash", {"type": "json_object"}, 8192, 0.3))
         batch.assert_not_awaited()
         self.assertIn("basic_ready=true", self.output.read_text())
         for lang in ["zh", "en"]:
@@ -194,8 +194,8 @@ class ScoringTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.output.exists())
 
     async def test_missing_key_diagnosis_names_setting(self):
-        del os.environ["STEPFUN_API_KEY"]
-        with self.assertRaisesRegex(AIProviderUnavailableError, "Missing API key in STEPFUN_API_KEY"):
+        del os.environ["MAGPIE_API_KEY"]
+        with self.assertRaisesRegex(AIProviderUnavailableError, "Missing API key in MAGPIE_API_KEY"):
             await self.runner.analyze_items([item()])
 
     async def test_quiet_day_and_collection_failure_never_stage_fallback(self):
@@ -227,7 +227,7 @@ class WorkflowEntryTests(unittest.TestCase):
         self.day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         log = io.StringIO()
         self.calls = []
-        env = {"STEPFUN_API_KEY": "offline-secret", "HORIZON_DIGEST_DATE": self.day,
+        env = {"MAGPIE_API_KEY": "offline-secret", "HORIZON_DIGEST_DATE": self.day,
                "GITHUB_OUTPUT": str(self.work / "output"), "BASIC_DIGEST_DIR": str(self.work / "basic")}
 
         def respond(request):
