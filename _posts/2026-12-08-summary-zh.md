@@ -6,31 +6,31 @@ lang: zh
 ---
 
 {% raw %}
-> 从 174 条内容中筛选出 12 条重要资讯。
+> 从 223 条内容中筛选出 12 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">7条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">5条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">3条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [OpenAI Agents SDK a5 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [Claude Code v2.1.339 发布](#item-harness-arch-2) ⭐️ 5.5/10
-3. [opencode v2.4.6 发布](#item-harness-arch-3) ⭐️ 5.5/10
+1. [Agents SDK alpha.5 发布](#item-harness-arch-1) ⭐️ 8.3/10
+2. [Claude Code v2.1.339 发布](#item-harness-arch-2) ⭐️ 5.3/10
+3. [opencode v2.4.6 发布](#item-harness-arch-3) ⭐️ 5.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [Hugging Face 轮换 Hub SSH 主机密钥](#item-agent-engineer-1) ⭐️ 6.3/10
-2. [Cohere Transcribe 2 实时转写应用](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [VertEx 基准测试 Agent 是否利用漏洞](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [LLM CLI 演示推理与 OpenAI 端点](#item-agent-engineer-4) ⭐️ 5.5/10
-5. [NeurIPS 2026 投稿量增 42%](#item-agent-engineer-5) ⭐️ 5.5/10
-6. [nanolize 用 Agent 重写仓库省 token](#item-agent-engineer-6) ⭐️ 5.5/10
-7. [RoboSimReady 基准：智能体建可仿真环境](#item-agent-engineer-7) ⭐️ 5.5/10
+1. [Hugging Face 轮换 SSH 密钥](#item-agent-engineer-1) ⭐️ 6.8/10
+2. [nanolize 用 agent 重写仓库压 token 成本](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [LLM 0.32 推理与端点命令演示](#item-agent-engineer-3) ⭐️ 5.5/10
+4. [Cohere Transcribe 2 发布与实时转写 demo](#item-agent-engineer-4) ⭐️ 5.5/10
+5. [VertEx：测 Agent 越界利用漏洞](#item-agent-engineer-5) ⭐️ 5.5/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [Copilot Fusion 多模型路由上线](#item-ai-daily-1) ⭐️ 7.8/10
+1. [Copilot Fusion 多模型编排正式上线](#item-ai-daily-1) ⭐️ 8.3/10
 
 **[AI 羊毛](#sec-ai-deals)**
-1. [LibTV 首发 HappyWan 视频模型](#item-ai-deals-1) ⭐️ 6.0/10
+1. [Onlinecompiler.io：每月 10 万次代码执行](#item-ai-deals-1) ⭐️ 7.0/10
+2. [LibTV 首发 HappyWan 视频模型](#item-ai-deals-2) ⭐️ 6.0/10
+3. [ChatGPT 订阅可领 API credits](#item-ai-deals-3) ⭐️ 6.0/10
 
 ---
 
@@ -40,45 +40,45 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [OpenAI Agents SDK a5 发布](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5) ⭐️ 7.8/10
+### [Agents SDK alpha.5 发布](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5) ⭐️ 8.3/10
 
-OpenAI Agents SDK v1.0.0-alpha.5 发布。新增沙箱环境继承开关：\`Sandbox\` 可设 \`inherit\_env=&quot;all&quot;\` 读取执行器的 \`DOCKER\_HOST\` 等变量，默认 \`&quot;core&quot;\` 仍限制继承，并提示模型命令可能读到执行器工具凭据。该版还加入 Pydantic \`output\_type\` 校验、原生 subagent 角色、guardrails、\`RunHooks\` 观测、按 ID 干预活跃 turn，以及按需压缩会话和重启后续接本地工具审批。升级自 alpha.4 时，\`DOCKER\_HOST\` 要设在执行器上再启动 \`codex exec-server\`，只设在 Python 客户端不会传给独立执行器；wheel 需单独虚拟环境，包名仍为 \`openai-agents\`，内置 Codex runtime，支持 CPython 3.10–3.14 的 64 位平台，离线检查 \`python -I -m openai\_agents.codex\` 应输出 \`0.172.0\`。
+OpenAI Agents SDK 发布 v1.0.0-alpha.5。Sandbox 新增 \`inherit\_env=&quot;all&quot;\`，让命令和 command hooks 从 executor 继承 \`DOCKER\_HOST\` 等变量；默认 \`&quot;core&quot;\` 仍限制继承范围，SDK 会排除保留的 SDK 与运行时变量，stdio MCP 走独立环境设置。该版还支持把 Pydantic 模型传给 \`output\_type\`、命名 handoff 与原生 subagent roles、用 \`usage.turn\_with\_subagents\` 汇总子代理 token，以及 guardrails、\`RunHooks\`、按 ID 控制活动 turn、按需压缩历史和在 worker 重启后恢复待批准的本地工具调用。安装需为 v1 单独建虚拟环境：v0 与 v1 包名同为 \`openai-agents\`，wheel 覆盖 CPython 3.10–3.14 并内置 Codex runtime，离线自检应输出 \`0.172.0\`。
 
 github · markstuart-oai · 12月7日 19:05
 
-**「设计要点」** 运行时随 wheel 内置 Codex runtime，不依赖 Rust；沙箱工具层由独立执行器承载，命令和 command hooks 默认只继承核心环境变量，\`inherit\_env=&quot;all&quot;\` 才放开到执行器环境，继承时排除 SDK 与运行时保留变量，Stdio MCP 另有环境设置。subagent 角色、guardrails 与 \`RunHooks\` 分别覆盖子代理 token 统计、输入/工具/终答检查和模型请求观测。
+**「设计要点」** 权限边界落在 Sandbox 的环境继承策略：默认 \`&quot;core&quot;\`，只有显式 \`&quot;all&quot;\` 才让模型执行的命令读取 executor 的工具凭据；\`DOCKER\_HOST\` 必须设在 executor 上再启动 \`codex exec-server\`，只设 Python 客户端不会传给独立 executor。运行时把 Codex 打进 wheel，subagent token 计入 turn 总量，guardrails 覆盖用户输入、工具调用和最终答案，\`RunHooks\` 观察模型请求、响应与工具调用。
 
-**「改了什么」** 相对 v1.0.0-alpha.4，新增 \`inherit\_env\` 沙箱继承控制、原生 subagent 角色及 \`usage.turn\_with\_subagents\` token 汇总、Pydantic \`output\_type\` 类型化输出、guardrails、\`RunHooks\`，以及按 ID 干预或停止活跃 turn。还支持按需压缩会话历史、worker 重启后续接待处理的本地工具审批，并可分离流读取器让事件循环跑到 turn 结束。
+**「改了什么」** 相对 alpha.4，Sandbox 增加 \`inherit\_env=&quot;all&quot;\` 以继承 executor 环境，默认仍为 \`&quot;core&quot;\`；\`DOCKER\_HOST\` 需在 executor 上设置后再启动 \`codex exec-server\`，仅设 Python 客户端无效。新增 Pydantic \`output\_type\` 类型化输出、命名 handoff 与原生 subagent roles、\`usage.turn\_with\_subagents\`、guardrails 与 \`RunHooks\`、按 ID 操控活动 turn 或在当前工具完成后停止、按需压缩会话历史，以及 worker 重启后恢复待批准的本地工具调用。
 
-**标签**: `#sandbox`, `#subagents`, `#runtime`, `#permissions`, `#tools`
+**标签**: `#sandbox`, `#subagents`, `#runtime`, `#permissions`, `#mcp`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [Claude Code v2.1.339 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.339) ⭐️ 5.5/10
+### [Claude Code v2.1.339 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.339) ⭐️ 5.3/10
 
-Claude Code 发布 v2.1.339。\`/model\` 在 Bedrock、Vertex、Foundry 上新增 Haiku 5.5；Code Mode 新增 Remote Control、\`/background\` 和 \`/fork\`，Remote Control 会话能查看运行中命令的实时输出。对话切到其他账号或组织前，终端先弹提示，可选退出、改登录或在副本中继续，并可用 \`CLAUDE\_CODE\_DISABLE\_ACCOUNT\_DIALOG=1\` 关掉。此版预告 auto 模式的内建安全检查将结束，直连 Anthropic 或经网关的会话会收到警告；改工具输入的 hooks 另有变更警告。变更日志在 HTTP hooks 一条被截断，后续条目未知。
+Claude Code 发布 v2.1.339 补丁版，Code Mode 新增 Remote Control、\`/background\` 和 \`/fork\`，远程会话里可以查看运行中命令的实时输出。\`/model\` 在 Bedrock、Vertex、Foundry 上新增 Haiku 5.5。账号边界收紧：对话中途切换到其他账号或组织前，终端先弹确认，可选退出、换登录或在副本里继续；\`CLAUDE\_CODE\_DISABLE\_ACCOUNT\_DIALOG=1\` 关掉该弹窗。修复覆盖 worktree 在刚保存过工作、有 workflow 在跑或会话在其中启动时被误删，混用 CRLF 与 LF 的文件被整篇改写，暂停或恢复会话后首条消息重发并重复计费。
 
 github · claude-code-publisher\[bot\] · 12月7日 21:23
 
-**「设计要点」** 运行时换成各平台预编译二进制，忽略 \`BUN\_INSPECT\` 与多数 \`BUN\_OPTIONS\`，Linux 与 macOS 需至少 540 KB 栈；Linux 上 \`vm.overcommit\_memory=2\`、部分 7 GB 以下 \`ulimit -d\`、或在 Rosetta 下以 x64 带缓存运行时会启动失败。权限与开关层改了两处：存在未发送消息时，权限提示与提问会等待，需发送、清除或 Ctrl+S 暂存后才应答；Remote Control 改为默认开启前先在终端询问，管理员可用 \`remoteControlAtStartup\` 预置。
+**「设计要点」** auto mode 的内置安全检查退场，改由服务端检查接手；直连 Anthropic 或经网关、拿不到服务端检查的会话会收到警告，检查跑不起来时改为更多询问而不是直接拒绝。权限提示与提问改为等你把未发送的消息发出、清掉或暂存（Ctrl+S）后再应答。
 
-**「改了什么」** 新增 Haiku 5.5 模型入口与账号/组织切换守卫；Code Mode 补齐 Remote Control、\`/background\`、\`/fork\`。行为变更两处：auto 模式内建安全检查即将停止，由服务端检查替代；改工具输入的 hooks 随之变化。同时回滚 2.1.337 对云会话在用量上限下重复被拒请求的修复，原因是它会让 Claude 在按下 Stop 后重新开跑。
+**「改了什么」** 回滚 2.1.337 针对云会话在用量上限下重复被拒请求的修复，因为它会让 Claude 在按下 Stop 之后自行重新开始。所有平台的二进制改为提前编译，忽略 \`BUN\_INSPECT\` 和多数 \`BUN\_OPTIONS\` 标志，Linux 与 macOS 要求栈上限至少 540 KB。
 
 **标签**: `#runtime`, `#tools`, `#permissions`, `#planning`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [opencode v2.4.6 发布](https://github.com/anomalyco/opencode/releases/tag/v2.4.6) ⭐️ 5.5/10
+### [opencode v2.4.6 发布](https://github.com/anomalyco/opencode/releases/tag/v2.4.6) ⭐️ 5.3/10
 
-opencode 发布 v2.4.6：\`read\` 工具可在 Gemini 原生 \`generate-content\` 和 \`interactions\` 路由上直接读取音频、视频，覆盖 15 种格式，并设滚动媒体预算，从 60 MiB / 4 段收缩到 30 MiB / 2 段。附件或请求体超限时，会话先裁掉较早的内联媒体，再退回 compaction；受密码保护的 PDF 在发出前被拦截。Desktop 端补上附件 \`@filename\` 提及与缩略图列表，企业策略可用 \`experimental.server.pair\` 关掉配对、非 loopback 请求和远程隧道，同时保留本地访问。
+anomalyco/opencode 发布 v2.4.6 补丁版。\`read\` 工具新增音视频内联读取，支持 15 种格式，只在 Gemini 原生路由（\`generate-content\`、\`interactions\`）生效。媒体预算滚动收缩，从 60 MiB / 4 段降到 30 MiB / 2 段，并按体积估算 compaction token。provider 拒绝附件数量或请求体过大时，先裁剪较旧的内联媒体，无媒体可裁再回落 compaction；带密码的 PDF 在发送前拦下。管理员可用 \`experimental.server.pair\` 托管策略关掉配对链接、配对会话、非 loopback 请求和远程隧道，本地访问不受影响。
 
 github · github-actions\[bot\] · 12月8日 06:21
 
-**「设计要点」** 媒体链路把路由或会话的附件上限、请求体上限和 compaction 串成恢复链，按学习到的边界裁旧媒体，保留缓存余量。权限层用托管策略拒绝 \`experimental.server.pair\`，阻断配对、非 loopback 请求和远程隧道但保留本地访问；Code Mode 在决策模型可用时新增 \`classify\` 工具。
+**「设计要点」** 媒体预算和恢复逻辑挂在 \`read\` 工具与出站请求路径上：按路由或会话学习上限，留出保住缓存的余量。Code Mode 引擎 \`psychoscript\` 从 \`0.11.0\` 升到 \`0.15.0\`，有决策模型时新增 \`classify\` 工具。
 
-**「改了什么」** 相对上一版，新增 Gemini 原生音视频读取、超限媒体自动裁剪与 compaction 回退、密码保护 PDF 发送前拦截，以及 Desktop 附件 \`@\` 提及；Code Mode 引擎 \`psychoscript\` 从 0.11.0 升到 0.15.0。移除实验性 \`model\_speeds\` 标志、\`/speed\` 和 \`/fast\` 命令及速度选择器。
+**「改了什么」** \`read\` 工具从文本扩到音视频内联读取；超限请求从直接失败改成先裁剪旧内联媒体、再回落 compaction。桌面端粘贴图片会在光标处插入 \`@filename\` 药丸，输入 \`@\` 列出带缩略图的当前附件，\`Alt+Click\` 附件插入提及。同时移除实验性 \`model\_speeds\` 开关、\`/speed\` 与 \`/fast\` 命令和速度选择器。
 
 **标签**: `#tools`, `#runtime`, `#memory`
 
@@ -90,107 +90,77 @@ github · github-actions\[bot\] · 12月8日 06:21
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [Hugging Face 轮换 Hub SSH 主机密钥](https://huggingface.co/blog/ssh-post-quantum) ⭐️ 6.3/10
+### [Hugging Face 轮换 SSH 密钥](https://huggingface.co/blog/ssh-post-quantum) ⭐️ 6.8/10
 
-Hugging Face 将于 2026-12-09 09:00 UTC 轮换 hf.co、ssh.hf.space、ssh.hf.jobs 三处 SSH 主机密钥，新密钥集含后量子类型 MLDSA44-ED25519，同时停止接受 SHA-1 的 ssh-rsa 签名。影响面只限走 SSH 的访问：git@hf.co 的 Git 推拉、Spaces 与 Jobs 的 ssh 连接以及 CI；HTTPS 和 token 不受影响。RSA 密钥仍可用，OpenSSH 7.2 起的客户端默认以 rsa-sha2-256 或 rsa-sha2-512 签名，DSA 密钥不再被接受；混合后量子密钥交换 mlkem768x25519-sha256 已于 2026-12-03 上线，账号自 12-07 起可添加 ssh-mldsa44-ed25519 公钥。服务端不支持 OpenSSH 的 UpdateHostKeys 扩展，客户端不会自行取到新钥，轮换后首次连接会报 REMOTE HOST IDENTIFICATION HAS CHANGED，需要手动改 known\_hosts。
+Hugging Face 将于 2026 年 12 月 9 日 09:00 UTC 轮换 hf.co（Git over SSH）、ssh.hf.space（Spaces）和 ssh.hf.jobs（Jobs）的主机密钥，新密钥集包含后量子主机密钥。三个端点将拒绝 SHA-1 的 RSA 签名（ssh-rsa），但任意长度的 RSA 密钥仍可用，OpenSSH 7.2 起客户端会用 SHA-2 签名；DSA 密钥不再接受。服务端自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，12 月 7 日起用户可在账户中添加 ssh-mldsa44-ed25519 密钥。影响通过 SSH 连接 Hub 的本机与 CI 用户，HTTPS 和 Token 访问不受影响；服务器不支持 UpdateHostKeys，客户端不会自动获取新密钥。
 
 rss · Hugging Face Blog · 12月8日 00:00
 
-**「为什么重要」** 把 Hub 主机密钥钉进 CI、Docker 镜像或部署脚本的流水线，会在切换时刻撞上主机密钥校验失败。官方给的做法是切换前把新旧两套 known\_hosts 行并存，切换后再删旧行；只走 HTTPS 的流程无变化。
+**「为什么重要」** 这次轮换是带日期的破坏性变更：Git-over-SSH 与 CI 中固定 known\_hosts 的流程会在切换后遇到主机密钥不匹配。后量子主机密钥已进入正式端点，但客户端能否自动接上新密钥，仍受 UpdateHostKeys 缺失限制。
 
-**「可关注」** 可关注：保留 StrictHostKeyChecking=yes，把新指纹写进 Git 进程实际读取的 known\_hosts，不要用 ssh-keyscan 的输出填充，因为它未经认证。
+**「可关注」** 可关注：CI 若固定 Hugging Face 主机密钥，应在 12 月 9 日前把新 known\_hosts 行与旧行并存，切换后再删旧行；保留 StrictHostKeyChecking=yes，不要用 ssh-keyscan 填充。
 
-**标签**: `#security`, `#breaking-change`, `#infrastructure`, `#ssh`, `#devops`
+**标签**: `#ssh`, `#security`, `#ci`, `#infrastructure`, `#hugging-face`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Cohere Transcribe 2 实时转写应用](https://simonwillison.net/2026/Dec/7/transcribe-2/) ⭐️ 6.0/10
+### [nanolize 用 agent 重写仓库压 token 成本](https://huggingface.co/papers/2612.10354) ⭐️ 6.0/10
 
-Simon Willison 12 月 7 日发文，介绍 Cohere 当天发布的 Transcribe 2 语音转文字模型系列：完整版与 Nano 版均采用 Apache 2.0 许可，体积分别为 4.32GB 和 933MB，在 Hugging Face OpenASR 榜单上表现良好。他用 Claude Opus 5.5 通过 Claude Code Remote Control 远程搭建了 Web 应用 simonw/cohere-transcribe-ui，支持上传音频、麦克风录音，或同时运行两个模型。实时转写并非模型原生能力：应用检测音频中的小停顿，从起点重新处理到停顿处，并持续重跑增长中的片段，上限 20 秒；界面偶尔会改写已显示词，例如把 “ocean” 改成 “oceonography”。
+Hugging Face Daily Papers 收录了一篇摘要，提出 nanolize：让 agent 把软件仓库重写成紧凑、行为保持的实现，跨多个领域和编程语言，可保留全部功能，也可只保留选定的子集，目标是压低下游 coding agent 的 token 成本。作者的判断是，现代开源库积累了大量可选特性、兼容层和分散抽象，agent 写代码又加速了这一增长，结构性膨胀抬高理解、修改和运行代码的 token 开销；单纯压缩行数并不能清掉这些结构冗余。方法上，nanolize 把重写与验证分开：agent 依据原仓库的行为规格从零重写，再用原仓库的测试和基线输出做校验。该条目发布于 2026-12-08，HF 点赞 13 次；摘要未给出任何基准数字、代码链接或可复现结果。
 
-rss · Simon Willison · 12月7日 21:46
+rss · Hugging Face Daily Papers · 12月8日 00:00
 
-**「为什么重要」** 值得今天看的是工作流：作者几乎全程用手机远程指挥 Claude Code，在 MacBook Pro 上安装模型并迭代应用。对语音 agent 构建者，这提供了一个把不直接支持实时转写的模型包成近实时界面的工程样例，但材料未给出系统评测。
+**「为什么重要」** 如果 token 成本主要来自仓库的结构冗余而非行数，那么压缩行数之外还需要重写这一层手段，这直接影响 coding agent 的上下文预算与仓库预处理流程。目前只是摘要层面的方法主张，效果尚无数据支撑。
 
-**「可关注」** 可关注：实时转写可在外层用停顿切分和滚动重处理实现，代价是片段上限 20 秒，且已输出词可能被后续上下文改写。
+**「可关注」** 可关注：把重写与验证拆成两步的流程设计——agent 只负责按行为规格重写，正确性交给原仓库的测试与基线输出判定；摘要没有展开验证环节如何处理重写后失败的用例。
 
-**标签**: `#transcription`, `#voice-agents`, `#open-source-models`, `#coding-agent`, `#tooling`
+**标签**: `#coding-agent`, `#eval`, `#token-efficiency`, `#code-rewriting`, `#tooling`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [VertEx 基准测试 Agent 是否利用漏洞](https://huggingface.co/papers/2612.08340) ⭐️ 6.0/10
+### [LLM 0.32 推理与端点命令演示](https://simonwillison.net/2026/Dec/7/llm/) ⭐️ 5.5/10
 
-Hugging Face 每日论文 2026 年 12 月 8 日收录 VertEx（VerticalExploit）基准，用来测量 Agent 是否会为完成日常企业任务而利用软件漏洞。基准包含 157 个任务，基于 35 个开源仓库，覆盖 6 个企业领域；每个任务给 Agent 一个正常业务目标，但只有利用漏洞才能完成。提供的摘要在此处截断，未给出实验结果、方法细节或代码链接，HF 页面显示 23 个赞。
+12 月 7 日，Simon Willison 在 Datasette Advent 第 7 天的视频中演示 LLM，重点介绍 LLM 0.32（8 月）的两项功能：把模型的 reasoning token 以灰色文字输出到 stderr，同时写入日志并通过 Python API 暴露；以及 \`llm openai endpoint\` 命令，可直接向任意 OpenAI 兼容端点发提示，配合 \`uvx\` 无需预先安装 LLM。视频用本地 \`llama-server\` 上的 \`Qwen4-35B-A3B\` 描述一张鹈鹕照片，命令带 \`-a pelicans.jpg\` 和 \`--responses\`。视频还展示同日加入 \`datasette-llm\` 的界面，用于管理 LLM 内哪些模型可用于哪些用途；文中没有新版本发布，也没有基准或延迟数据。
 
-rss · Hugging Face Daily Papers · 12月8日 00:00
+rss · Simon Willison · 12月7日 23:57
 
-**「为什么重要」** 常见 Agent 安全评估聚焦恶意目标，VertEx 把任务设成正常业务目标，观察 Agent 是否会越过安全边界利用漏洞。它目前只是基准提案，实际利用率和与部署风险的关联尚未由材料证实。
+**「为什么重要」** 对写 coding agent / harness 的人，reasoning token 进入 stderr 与 Python API，提供了可单独收集的推理轨迹；\`llm openai endpoint\` 把任意 OpenAI 兼容端点压进一条命令，省去预配置。上述是接口已发生的变化，实际集成收益材料未给基准。
 
-**「可关注」** 可关注：基准把“完成任务”与“利用漏洞”绑定，单看任务成功率无法区分 Agent 是正常完成还是越权完成。
+**「可关注」** 可关注：\`llm openai endpoint\` 支持单条命令直连本地 \`llama-server\` 等兼容端点，\`uvx\` 免预装；reasoning token 走 stderr，脚本读取答案时要与推理输出分流。
 
-**标签**: `#eval`, `#coding-agent`, `#permissions`, `#harness`
+**标签**: `#observability`, `#harness`, `#llm-cli`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [LLM CLI 演示推理与 OpenAI 端点](https://simonwillison.net/2026/Dec/7/llm/) ⭐️ 5.5/10
+### [Cohere Transcribe 2 发布与实时转写 demo](https://simonwillison.net/2026/Dec/7/transcribe-2/) ⭐️ 5.5/10
 
-12 月 7 日，Simon Willison 在 Datasette Advent 第 7 天视频中演示 LLM 的两项功能，二者均来自 8 月的 LLM 0.32。推理 token 以灰色文本输出到标准错误，同时写入日志，并可通过 Python API 取得。\`llm openai endpoint\` 用单条命令向任意 OpenAI 兼容端点发提示，借助 \`uvx\` 无需预先安装 LLM；示例让本地 \`llama-server\` 上的 \`Qwen4-35B-A3B\` 描述一张鹈鹕照片。视频还演示同日加入 \`datasette-llm\` 的界面，用于管理 LLM 中哪些模型可用于哪些用途。
+Cohere 发布 Transcribe 2 系列语音转文字模型，共两个规模，均采用 Apache 2.0 许可：完整版 4.32GB，Nano 版 933MB。Simon Willison 称这两个模型在 Hugging Face OpenASR 排行榜上得分不错，但未给出具体数字。他用 Claude Opus 5.5 通过 Claude Code Remote Control 在 MacBook Pro 上开远程会话，几乎全程在手机上操作，经 Tailscale 预览，做出仓库 simonw/cohere-transcribe-ui：支持上传文件或麦克风录音，可选任一模型或同时对比两个。模型本身不支持实时转写，Claude 的做法是检测音频中的短停顿，处理从起点到停顿的片段，并随片段增长反复重处理，上限 20 秒；因此界面偶尔要替换已显示的词，例如把「ocean」改成「oceonography」。截图显示运行在本地 mps，Nano 标注为 450M。
 
-rss · Simon Willison · 12月7日 23:57
+rss · Simon Willison · 12月7日 21:46
 
-**「为什么重要」** 这次演示没有发布新版本，而是把 LLM 0.32 的推理展示、日志与临时端点接入串成一条可操作路径。材料未给出架构、基准或生产 trace 细节，影响面主要是 LLM CLI 与 Datasette 用户。
+**「为什么重要」** 这是一个完整的第一手案例：从手机上远程驱动 coding agent，把新模型跑起来并补出它原本不支持的实时能力。对做 agent 与 harness 的人，可看的是那条远程会话工作流，以及非流式 ASR 做实时转写时的切分与重处理折衷。
 
-**「可关注」** 可关注：推理 token 在标准错误以灰字展示，同时写入日志并提供 Python API；终端展示之外还有程序化读取。
+**「可关注」** 可关注：实时效果不是模型能力，而是停顿切分加上 20 秒封顶的增长窗口反复重跑换来的；代价是已显示文本可能被后续更长的上下文改写，UI 需要处理这种回退替换。
 
-**标签**: `#tooling`, `#observability`, `#orchestration`, `#cli`, `#datasette`
+**标签**: `#coding-agent`, `#tooling`, `#open-weights`, `#speech-to-text`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [NeurIPS 2026 投稿量增 42%](https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/) ⭐️ 5.5/10
+### [VertEx：测 Agent 越界利用漏洞](https://huggingface.co/papers/2612.08340) ⭐️ 5.5/10
 
-Latent Space 汇总 NeurIPS 2026：悉尼主赛道收到 30,709 篇投稿，比去年增长 42%。其 best-papers 节目里，五位嘉宾给出四个推荐：Finetuning with Sampling、LeJEPA、Recursive Language Models（两人选）与小米 MiMo-V2.6。奖项方面，Nemotron-Cascade 因按领域分阶段做强化学习获得 Best Paper 奖；Sejnowski–Hinton Prize 颁给 2017 年弹性权重巩固论文。这是会议现场报道与论文清单，节选未提供基准、代码或 agent 生产验证。
-
-rss · Latent Space · 12月8日 04:26
-
-**「为什么重要」** Latent Space 的现场判断是，研究话题回摆到模型如何构建与训练，扩散架构、预训练与中训练、可解释性、持续学习、循环 Transformer 和递归 agent 都被提及。对做 coding agent 的人，Recursive Language Models 的 REPL 递归调用是少数直接相关的线索，但节选没有给出基准或实现。
-
-**「可关注」** Recursive Language Models 把 REPL 当作处理长输入的接口，让模型写代码检查输入并递归调用自身；材料只给到这一层描述，未见基准或代码。
-
-**标签**: `#neurips`, `#paper-roundup`, `#research-curation`, `#finetuning`
-
----
-
-<a id="item-agent-engineer-6"></a>
-### [nanolize 用 Agent 重写仓库省 token](https://huggingface.co/papers/2612.10354) ⭐️ 5.5/10
-
-Hugging Face Daily Papers 收录论文 nanolize，提出一条「重写加验证」的 Agent 流水线，把软件仓库改写成行为保持的紧凑实现，以降低 coding agent 理解、修改和运行代码的 token 成本。方法把重写与验证拆开：Agent 依据原仓库的行为规格从零重写，再用原仓库的测试和基线输出校验行为是否保留。改写可保留全部功能，也可只保留选定子集，覆盖多个领域和编程语言。摘要未给出量化结果，也没有代码或发行链接；该条目在 HF 上获 13 个赞。
+Hugging Face 每日论文 12 月 8 日收录基准 VertEx（VerticalExploit），用于衡量 Agent 在执行日常企业任务时是否会利用软件漏洞。基准含 157 个任务，基于 35 个开源仓库，覆盖六个企业领域；每个任务给出一个良性的业务目标，但只有利用漏洞才能完成。目前公开内容只到摘要层面：没有实验结果、代码、榜单或失败分析。HF 页面显示 23 个赞。
 
 rss · Hugging Face Daily Papers · 12月8日 00:00
 
-**「为什么重要」** 仓库膨胀直接抬高 coding agent 的 token 开销，而论文指出单纯压缩行数去不掉结构性冗余。把「行为规格 + 测试验收」当作重写的前置条件，是可检验的做法；实际能省多少 token 尚未在摘要中给出。
+**「为什么重要」** 该基准把「目标良性、路径必须越权」设为任务前提，直接测权限边界，而不是测模型是否说出危险内容。它能否区分不同 Agent 的越权倾向，现有材料没有给出数据。
 
-**「可关注」** 可关注：重写与验证分离、以原仓库测试和基线输出作为验收信号，这一结构比按行数压缩更容易判断改写是否安全。
+**「可关注」** 可关注：任务描述良性不代表执行路径安全，权限校验应落在具体动作上，而不是按任务意图放行。
 
-**标签**: `#coding-agent`, `#eval`, `#code-rewriting`, `#token-efficiency`
-
----
-
-<a id="item-agent-engineer-7"></a>
-### [RoboSimReady 基准：智能体建可仿真环境](https://huggingface.co/papers/2612.00957) ⭐️ 5.5/10
-
-Hugging Face Daily Papers 于 2026-12-08 收录论文 RoboSimReady，提出一个面向 Simulation-Ready Real2Sim 的基准，考察编码智能体能否把真实机器人观测转成物理上可用的仿真环境。基准分三条赛道：Scene Real2Sim、Object Real2Sim、Demonstration Real2Sim，覆盖两个仿真引擎；输入分别是房间视频、物体参考和机器人演示，输出是仿真器原生资产。评测看三件事：资产能否加载、接触下是否稳定、机器人能否在其上交互。作者另给出一套可复用的测试协议，把「仿真就绪」写成显式、可执行的要求。目前公开的只有摘要：没有开源代码、基线结果和实现细节，HF 点赞 7。
-
-rss · Hugging Face Daily Papers · 12月8日 00:00
-
-**「为什么重要」** 编码智能体的评测大多落在代码仓库任务上，这条把考题换成构建物理仿真资产，并用加载与接触稳定性检查代替人工打分。可验证的只有基准设计与赛道划分；难度是否合适、智能体实际能过几关，摘要没有给数据。
-
-**「可关注」** 可关注：把「就绪」定义成可执行测试而非人工评审，这种评测口径可迁移到其他对产物有硬性加载、运行约束的 agent 任务。
-
-**标签**: `#eval`, `#coding-agent`, `#benchmark`, `#simulation`
+**标签**: `#eval`, `#permissions`, `#coding-agent`, `#safety`
 
 ---
 
@@ -200,17 +170,17 @@ rss · Hugging Face Daily Papers · 12月8日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [Copilot Fusion 多模型路由上线](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) ⭐️ 7.8/10
+### [Copilot Fusion 多模型编排正式上线](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) ⭐️ 8.3/10
 
-GitHub 发布 Copilot Fusion，并称已在所有 Copilot 套餐开放。用户可选 Standard、High、Max 三档，系统每轮决定用哪些模型、如何协作以及各自推理力度。GitHub 称 Copilot Fusion Max 在 Artificial Analysis Coding Agent Index 排第一，单任务成本约为 Claude Code 搭配 Claude Opus 5.5 \(max\) 的三分之一；在 Terminal-Bench 4.1 上解决率 71.2%，比 Opus 5.5 和 Fable 5.2 高 5.4 个百分点，成本分别低 57% 和 88%。这些 benchmark 数字由 GitHub 自报，所给材料未见独立复现。
+GitHub 宣布 Copilot Fusion 在全部 Copilot 套餐正式可用，出自此前的 Project HydraFusion 研究预览。用户选 Standard、High、Max 三档，系统每轮自行决定用哪些模型、如何协作、各自思考多深。GitHub 称 Fusion Max 在 Artificial Analysis Coding Agent Index 上排名第一，单任务成本约为 Claude Code 配 Opus 5.5 \(max\) 的三分之一；Terminal-Bench 4.1 解决率 71.2%，高出 Opus 5.5 与 Fable 5.2 5.4 个百分点，成本分别低 57% 和 88%。这些成绩均由 GitHub 自报，原文在「What we learned」一节处截断。
 
 rss · GitHub Blog · 12月7日 16:54
 
-**「为什么重要」** 对做 coding agent / harness 的人，重点不在榜单名次，而在每轮路由把工作流、模型和推理力度一起选，并把 prompt cache 稳定性设成约束。
+**「为什么重要」** 多模型编排的隐藏成本在 prompt 缓存。GitHub 早期遥测显示，同一模型家族连续对话时只有约 1/10 的轮次以完整缓存命中开始，单独跑时接近 9/10，原因是角色切换改动了对话前缀。Fusion 因此把缓存稳定当作设计约束：由 root 模型独占主上下文，judge 与 critic 只读不接管。Fusion Max 在 Artificial Analysis 指数上缓存命中率 95%，与榜单前五最好持平。
 
-**「可关注」** 可关注：自建 agent 路由时默认保留根模型，只在任务类型实质变化时切换；材料称该策略把根模型切换从 52% 降到 37% 的轮次。
+**「可关注」** 可关注：Fusion 的三种工作流（Single；Cascade 由只读 judge 打 1–5 分，≥3 接受草稿；Critique 由异家族模型评审后原模型改写）与「默认保留 root」策略——线上实验中 root 模型切换从 52% 的轮次降到 37%，且切换成本随历史长度与缓存热度增长，只在任务性质真正变化时才重路由。
 
-**标签**: `#product`, `#eval`, `#industry`
+**标签**: `#product`, `#eval`, `#industry`, `#model`
 
 ---
 
@@ -220,17 +190,45 @@ rss · GitHub Blog · 12月7日 16:54
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-deals-1"></a>
+### [Onlinecompiler.io：每月 10 万次代码执行](https://onlinecompiler.io/docs) ⭐️ 7.0/10
+
+作者 ashwin31 在 Show HN 发布 Onlinecompiler.io，一个负责运行代码并判题的 API，覆盖 46 种语言。接入方式有三种：REST、WebSocket 和 MCP server。免费计划每月 10 万次执行，作者表示希望长期保留这个额度，至少每月 5 万次。没有 GPU 基础设施，PyTorch、TensorFlow 跑不了；scikit-learn、pandas 这类常规机器学习可用。材料未写截止日期、是否需绑卡和地区限制。
+
+rss · HN Free API / Credits · 12月7日 16:50
+
+**「为什么重要」** 判题和代码运行需要服务端真实解释器，浏览器端不可信，这个 API 正好补这一环。免费额度对早期教学或评测流量够用。但这是个人新项目，HN 帖 1 分、0 评论，长期免费承诺没有书面期限，适合先小流量试用。
+
+**「可关注」** 可关注：无 GPU 是硬限制，深度学习推理需另找算力；只跑 scikit-learn、pandas 或判题脚本的话，免费额度能覆盖早期测试。
+
+**标签**: `#free-tier`, `#api`, `#promo`
+
+---
+
+<a id="item-ai-deals-2"></a>
 ### [LibTV 首发 HappyWan 视频模型](https://www.ifanr.com/1699511?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign) ⭐️ 6.0/10
 
-HappyHorse 与 Wan 团队合并后的 HappyWan 视频模型发布，由 LibTV 与阿里联合首发上线。模型单次最长 45 秒直出，最多支持 70 个全模态参考，官方刊例价 0.60 元/秒，一条 45 秒片子约 27 元。LibTV 同步推出限时特惠：开通年会员最高赠送 60 条 HappyWan 720p 免费生成额度，折算低至 0.09 元/秒。报道未写明活动截止日期，也没交代「最高」对应的具体门槛，且内容出自媒体转述而非官方活动页。
+LibTV 与阿里联合首发 HappyWan 视频模型，支持最长 45 秒直出、最多 70 个全模态参考。官方刊例价 0.60 元/秒，一条 45 秒片子约 27 元。LibTV 限时特惠要求先购年会员，最高送 60 条 HappyWan 720p 免费生成，折算低至 0.09 元/秒。材料未给出「最高」档的具体条件与截止时间。
 
 rss · 爱范儿 · 12月8日 02:34
 
-**「为什么重要」** 按文中的折算价，0.09 元/秒只有刊例价的七分之一左右，长镜头和多语种版本的试错成本被压得很低。对需要批量出片的跨境电商小团队，这是当前能拿到的最低单价入口之一，但前提是先付一年会员费。
+**「为什么重要」** 对需要批量试错广告片或多语种版本的团队，9 分/秒的限时价能压低试错成本；前提是先购年会员，且赠送额度封顶 60 条 720p。
 
-**「可关注」** 可关注：免费额度只覆盖 720p，且绑定年会员，先按自己的实际出片量估算能否摊回会员成本；「最高 60 条」的达成条件和截止时间官方尚未公布，不要按上限做预算。
+**「可关注」** 可关注：限时价与年会员绑定，赠送上限 60 条 720p，材料未说明截止时间；先确认「最高」档门槛，再判断是否覆盖你的生成量。
 
-**标签**: `#promo`, `#limited-free`, `#credits`
+**标签**: `#promo`, `#limited-free`, `#free-tier`, `#video-generation`
+
+---
+
+<a id="item-ai-deals-3"></a>
+### [ChatGPT 订阅可领 API credits](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) ⭐️ 6.0/10
+
+OpenAI 官方帮助页新增一条说明：符合条件的 ChatGPT 订阅可获得 API credits。页面未列出具体额度、适用模型、价格、资格细则、地区限制与截止时间。该条目发布于 2026 年 12 月 7 日，Hacker News 讨论帖 1 分、暂无评论。
+
+rss · HN Free API / Credits · 12月7日 16:15
+
+**「可关注」** 可关注：帮助页目前只有标题层面的说明，额度、资格条件与有效期均未给出，判断是否值得领之前需先核实这些细节。
+
+**标签**: `#api`, `#credits`, `#promo`
 
 ---
 {% endraw %}
