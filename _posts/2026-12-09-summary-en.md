@@ -6,300 +6,264 @@ lang: en
 ---
 
 {% raw %}
-> From 226 items, 18 important content pieces were selected
+> From 206 items, 16 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [OpenAI Agents SDK v1.0.0-alpha.6](#item-harness-arch-1) ⭐️ 8.3/10
-2. [Agent Framework 1.27.0 发布](#item-harness-arch-2) ⭐️ 8.3/10
-3. [Codex rust-v0.175.0](#item-harness-arch-3) ⭐️ 7.8/10
+1. [openai-agents-python v1.0.0-alpha.6](#item-harness-arch-1) ⭐️ 8.3/10
+2. [Microsoft Agent Framework Python 1.27.0 发布](#item-harness-arch-2) ⭐️ 8.3/10
+3. [Codex rust-v0.175.0 发布](#item-harness-arch-3) ⭐️ 7.8/10
 
 **AI Agent Engineer**
-1. [SPECTER3 科学嵌入模型与基准发布](#item-agent-engineer-1) ⭐️ 7.3/10
-2. [RSI-Exam 1.0 基准发布](#item-agent-engineer-2) ⭐️ 6.5/10
-3. [Anthropic 收紧密码分析类使用政策](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [OSCP turns successful RL rollouts into ordered state-change targets](#item-agent-engineer-4) ⭐️ 6.0/10
-5. [Datasette 1.0a48 新增 trust-query 权限](#item-agent-engineer-5) ⭐️ 5.8/10
-6. [Google 发布 Nano Banana 3](#item-agent-engineer-6) ⭐️ 5.5/10
-7. [Cloudflare CLI 1.0 正式发布](#item-agent-engineer-7) ⭐️ 5.5/10
-8. [Earshot 把语音模型压到 290MB 跑进浏览器](#item-agent-engineer-8) ⭐️ 5.5/10
-9. [Apify CEO: agents paying for MCP tools](#item-agent-engineer-9) ⭐️ 5.5/10
-10. [时点网页检索进入模型后训练](#item-agent-engineer-10) ⭐️ 5.5/10
-11. [HF paper: Sophon-Realtime v2 splits anchor and producer](#item-agent-engineer-11) ⭐️ 5.5/10
+1. [AllenAI releases SPECTER3 retrieval embeddings](#item-agent-engineer-1) ⭐️ 7.8/10
+2. [RSI-Exam 1.0 自改进泛化基准](#item-agent-engineer-2) ⭐️ 7.0/10
+3. [Google Anneal lowers Rust to Lean 4 for proofs](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [Cloudflare CLI 1.0 正式可用](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [四家推历史网页检索，服务模型后训练](#item-agent-engineer-5) ⭐️ 6.0/10
+6. [Google announces Nano Banana 3 image model](#item-agent-engineer-6) ⭐️ 5.5/10
+7. [dbshare.town 发布 SQLite 数据库](#item-agent-engineer-7) ⭐️ 5.5/10
+8. [Earshot: ONNX 4-bit STT in Mobile Safari](#item-agent-engineer-8) ⭐️ 5.5/10
+9. [HF 论文：全双工语音模型分离说话与推理](#item-agent-engineer-9) ⭐️ 5.5/10
+10. [ZGCM-1.5-27B study: benchmaxxing gains stay unverified](#item-agent-engineer-10) ⭐️ 5.5/10
 
 **AI Daily**
-1. [OpenAI uses Codex for vulnerability response](#item-ai-daily-1) ⭐️ 6.8/10
-2. [OpenAI customer story: Perplexity uses GPT-6 Astra, Sol and Codex](#item-ai-daily-2) ⭐️ 5.8/10
-3. [GitHub Security Lab ships gh secure CLI extension](#item-ai-daily-3) ⭐️ 5.8/10
+1. [OpenAI describes Codex-assisted vulnerability response](#item-ai-daily-1) ⭐️ 6.8/10
+2. [gh secure 检查五项仓库安全设置](#item-ai-daily-2) ⭐️ 5.8/10
 
 **AI Deals**
-1. [Themby 上架国区送 5 个 Pro 码](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Themby 播放器上架国区，发 5 个 Pro 兑换码](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [OpenAI Agents SDK v1.0.0-alpha.6](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6) ⭐️ 8.3/10
+### [openai-agents-python v1.0.0-alpha.6](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6) ⭐️ 8.3/10
 
-OpenAI released openai-agents-python v1.0.0-alpha.6 with per-agent model providers, local ChatGPT sign-in, server-managed Responses conversation history, Classic SQLite conversation import, and handoff scoping of visible messages and trusted runtime guidance. The release removes the alpha.5 default cap of 10 model calls per run: \`max\_turns\` now defaults to \`None\`, while Classic still defaults to 10. Callers must pass \`max\_turns=10\` to keep the old bound, and the SDK raises \`MaxTurnsExceeded\` with code \`max\_turns\_exceeded\` before the 11th call. Other behavior changes include Guardian review for MCP-discovered tools, 401 errors ending runs without \`RunRetrying\`, and stricter local-workspace cache checks.
+openai/openai-agents-python shipped v1.0.0-alpha.6. The alpha adds per-agent model providers, local ChatGPT sign-in through the bundled Codex CLI, server-managed conversation history on the Responses API or import from Classic SQLite, and scoped handoff history. The breaking change: the alpha.5 default \`max\_turns=10\` is gone \(\`max\_turns=None\`\), so tool and handoff loops can run without a call cap; Classic still defaults to 10.
 
 github · markstuart-oai · Dec 9, 05:58
 
-**「Design notes」** Provider selection is per agent: \`Agent.provider\` overrides the run or session default, a handoff receiver uses its own provider or the session default, and ChatGPT mode requires the provider on the session for handoffs. Conversation state can live on the Responses API via \`store\_response=True\` and \`previous\_response\_id\`, while saved sessions carry versioned settings that older workers may reject.
+**「设计要点」** \`Agent.provider\` overrides the provider passed to \`run\(\)\`, \`stream\(\)\`, or \`session\(\)\`; a handoff receiver uses its own provider or the session default, and a model name alone does not select one. Server history is off by default \(\`store\_response=False\`\), continuing via \`previous\_response\_id\`; \`ChatGPTProvider\` requires local CLI credentials and never falls back to an API key.
 
-**「What changed」** Since alpha.5: added \`Agent.provider\` plus \`ResponsesProvider\`, \`ChatCompletionsProvider\`, \`CallbackProvider\`, and \`ChatGPTProvider\`; added local ChatGPT sign-in; added Responses history and Classic SQLite import; scoped handoff context to visible messages and trusted runtime guidance. Removed the default 10-call cap \(\`max\_turns=None\`\), a breaking change.
+**「改了什么」** Relative to alpha.5, each agent can select a provider, local ChatGPT accounts can authenticate without an API key, and handoffs can carry only visible messages plus trusted runtime guidance. The default call cap is removed, Guardian reviews every \`mcp\_tools\(\)\` call including read-only tools, fixed-key 401s terminate without \`RunRetrying\`, and \`ModelRequest\` now includes tool schemas and settings that may hold secrets.
 
-**Tags**: `#runtime`, `#memory`, `#subagents`, `#permissions`, `#tools`
+**Tags**: `#runtime`, `#memory`, `#subagents`, `#permissions`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [Agent Framework 1.27.0 发布](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0) ⭐️ 8.3/10
+### [Microsoft Agent Framework Python 1.27.0 发布](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0) ⭐️ 8.3/10
 
-Microsoft agent-framework shipped Python 1.27.0. The release preserves MCP server information-flow labels on generated tool results and keeps those restrictions through retries, persistence, and replay, and adds a Freehand-inspired harness sample. It also introduces breaking changes: FileCheckpointStorage rejects absolute, rooted, and drive-prefixed IDs before path resolution, while configured shells and Docker runtimes require full paths and reject relative PATH entries. Monty guest code now runs in worker processes under a 30-second default execution limit; calls sharing writable mounts are serialized.
+Microsoft released Agent Framework Python 1.27.0 on 2026-12-08. The release preserves MCP server information-flow labels on generated tool results and keeps those restrictions through retries, persistence, and replay across core, Hyperlight, and Monty. It also lands several breaking changes: FileCheckpointStorage rejects absolute, rooted, and drive-prefixed IDs before path resolution; shell and Docker tools require full binary paths and reject relative PATH entries; injected Cosmos and Azure AI Search clients become caller-owned. Monty runs guest code in worker processes with a default 30-second limit, serializing calls that share writable mounts.
 
 github · eavanvalkenburg · Dec 8, 15:16
 
-**「设计要点」** MCP information-flow labels travel with generated tool results and survive persistence and replay, so restrictions stay attached to tool output state. Checkpoints are forced to relative IDs, shell and Docker tools resolve only absolute binaries, and Monty isolates guest execution in worker processes with a default 30 s limit, overlapping independent calls and serializing calls that share writable mounts.
+**「设计要点」** MCP tool metadata is now treated as a permission-bearing artifact: labels ride on generated tool results and survive retries, persistence, and replay. Tool runtimes resolve shells and Docker binaries only through full paths, while Monty isolates guest execution in workers and serializes shared writable mounts.
 
-**「改了什么」** The release adds MCP information-flow label preservation across retries, persistence, and replay, plus a Freehand-inspired harness sample. It tightens checkpoint IDs and tool-runtime path handling and moves Monty guest execution onto worker processes with a 30 s default limit; several client-ownership and hosting defaults also change in breaking fashion.
+**「改了什么」** Relative to the previous Python release, MCP information-flow labels persist across retry, persistence, and replay; checkpoint IDs must be relative; shell and Docker tools reject relative PATH entries and rename \`confine\_workdir\`; injected Cosmos and Azure AI Search clients are no longer owned by the framework. Declarative runs checkpointed by older versions while waiting for external input cannot resume.
 
-**Tags**: `#mcp`, `#tools`, `#sandbox`, `#permissions`, `#runtime`
+**Tags**: `#mcp`, `#tools`, `#permissions`, `#sandbox`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [Codex rust-v0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0) ⭐️ 7.8/10
+### [Codex rust-v0.175.0 发布](https://github.com/openai/codex/releases/tag/rust-v0.175.0) ⭐️ 7.8/10
 
-openai/codex released rust-v0.175.0. The release adds scriptable Cloud task execution through \`codex exec --cloud\`, including resuming existing Cloud threads and streaming results as JSON; \`/diff\` now covers staged, unstaged, and untracked changes across the whole worktree, including from a subdirectory. Agent Plugins can declare hooks in \`plugin.json\` using the existing hook approval flow, and the TUI gains Unicode keybindings, a configurable \`tui.max\_conversation\_width\`, and fixes for image preview and clipboard paste responsiveness. The release removes \`codex cloud\` and \`codex apply\`, and deprecates \`-c\`/\`--config\` outside legacy configuration keys.
+openai/codex shipped rust-v0.175.0, adding scriptable Cloud task execution through \`codex exec --cloud\`, with resume for existing Cloud threads and JSON streaming. \`/diff\` now shows staged, unstaged, and untracked changes across the whole worktree, including from a subdirectory, and Agent Plugins can declare hooks in \`plugin.json\` through the existing hook approval flow. The release also adds \`tui.max\_conversation\_width\`, Unicode keybindings, and custom-provider rate limits in \`/status\`. It removes \`codex cloud\` and \`codex apply\`, and deprecates \`-c\`/\`--config\` outside legacy configuration keys; the notes do not detail implementation or breaking changes beyond those removals and deprecations.
 
 github · github-actions\[bot\] · Dec 9, 01:53
 
-**「Design notes」** The runtime boundary moves toward scripted Cloud runs: \`codex exec --cloud\` handles non-interactive Cloud tasks with JSON output, while the older Cloud commands are removed. Plugin hooks remain inside the existing approval flow, and \`/diff\` now reads worktree-wide Git state rather than only the current directory.
+**「设计要点」** Cloud execution now runs through the non-interactive \`codex exec\` path with JSON streaming and resumable Cloud threads; Agent Plugin hooks use the existing hook approval flow. The permission model also stops \`--approve-for-me\` from carrying into later conversations opened with \`/new\` or \`/resume\`.
 
-**「What changed」** Versus rust-v0.174.0, non-interactive Cloud execution moves to \`codex exec --cloud\`; \`codex cloud\` and \`codex apply\` are removed. \`-c\` and \`--config\` are deprecated and restricted to legacy configuration keys, with dedicated flags or \`config.toml\` for other settings.
+**「改了什么」** Relative to rust-v0.174.0, v0.175.0 adds \`codex exec --cloud\` with JSON streaming and Cloud thread resume, makes \`/diff\` worktree-wide with staged and untracked changes, and lets Agent Plugins declare hooks. It removes \`codex cloud\` and \`codex apply\`, and restricts \`-c\`/\`--config\` to legacy keys.
 
-**Tags**: `#runtime`, `#tools`, `#permissions`, `#plugins`
+**Tags**: `#runtime`, `#tools`, `#permissions`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [SPECTER3 科学嵌入模型与基准发布](https://huggingface.co/blog/allenai/specter3) ⭐️ 7.3/10
+### [AllenAI releases SPECTER3 retrieval embeddings](https://huggingface.co/blog/allenai/specter3) ⭐️ 7.8/10
 
-AllenAI 发布 SPECTER3 科学论文与专利嵌入模型家族，含四个模型，并开放训练数据、评测代码与技术报告。SPECTER3-small/base 基于 Microsoft Harrier 270M/0.6B，large 基于 Octen-Embedding-4B，late 基于 Perplexity pplx-embed-v2-late-0.6b。上下文从 SPECTER2 的 512 token 扩到 32,000 token，改用任务指令，训练加入 Asta 真实查询、引用/点击/引用段落信号和专利数据。SPECTER-Bench 的检索任务数为上一代两倍，覆盖专利、最新论文、RAG 查询和长上下文，并用 LLM 过滤假负例；材料未给出相对 SPECTER2 或通用嵌入模型的具体性能数字。
+AllenAI released SPECTER3, a family of four embedding models for scientific-paper and patent retrieval, together with SPECTER-Bench, a suite of datasets and tasks for training and evaluating scientific search. The models span 270M to 4B parameters: SPECTER3-small and SPECTER3-base are fine-tuned from Microsoft&\#x27;s 270M and 0.6B Harrier models, SPECTER3-large from Octen-Embedding-4B, and SPECTER3-late from Perplexity&\#x27;s pplx-embed-v2-late-0.6b using late interaction. The release raises input length from SPECTER2&\#x27;s 512 tokens to 32,000, replaces task-specific adapters with per-task instructions, and adds training signal from opt-in Asta query logs plus patents newly added to the Semantic Scholar corpus. Models, data, code, a tech report, and experimental results are linked, but the supplied excerpt carries no retrieval scores, so the size of any gain over SPECTER2 or over off-the-shelf LLM embedders is not verifiable from the material here.
 
 rss · Hugging Face Blog · Dec 8, 20:06
 
-**「为什么重要」** 对做科研检索或 RAG agent 的工程师，这次发布把训练信号从引用关系扩到真实查询和专利，并提供可复现的评测集；不过材料没有性能表，实际检索收益仍要等报告或独立评测确认。
+**「Why it matters」** SPECTER2, released in 2023, has passed 12 million Hugging Face downloads and is offered by OpenReview as an option for matching submissions to reviewers, so a successor aimed at full-text papers and patents reaches an already deployed retrieval stack. SPECTER-Bench is the concrete artifact for anyone building retrieval tools or eval harnesses for research agents: it claims 2x the retrieval tasks of SciRepEval, adds patents and recent papers, includes Asta-log queries from RAG agents, and supports long-context retrieval benchmarking.
 
-**「可关注」** 可关注：SPECTER3 把任务指令放在查询侧、文档只嵌入一次；检索管线要同时维护查询指令模板和单一文档索引，并验证 32,000 token 长文本与压缩选项的取舍。
+**「Watch for」** Watch for the benchmark&\#x27;s false-negative handling — BM25-mined hard negatives, cross-encoder filtering against LLM labels, and a released ModernBERT filter — since the same pipeline is reusable when building retrieval eval sets outside the science domain.
 
-**Tags**: `#eval`, `#retrieval`, `#embeddings`, `#scientific-search`, `#rag`
+**Tags**: `#eval`, `#retrieval`, `#embeddings`, `#rag`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [RSI-Exam 1.0 基准发布](https://huggingface.co/papers/2612.12838) ⭐️ 6.5/10
+### [RSI-Exam 1.0 自改进泛化基准](https://huggingface.co/papers/2612.12838) ⭐️ 7.0/10
 
-Hugging Face 日榜收录 RSI-Exam 1.0，一个含 80 项可执行研究任务的基准，覆盖 6 个领域，其中 35 项公开、45 项私有，单任务最长给 12 小时。Agent 先在可见输入上自检，改进一个已经能跑的方法；随后由独立 verifier 执行验证，看增益能否落在未见输入上。目前公开内容只有被截断的摘要：没有实验结果、没有基线数字，也没有代码或数据链接，日榜点赞 27。
+Hugging Face Daily Papers 收录 arXiv 基准 RSI-Exam 1.0：80 个研究任务，分属六个领域，35 个公开、45 个私有。每个任务给 agent 最多 12 小时改进一个已能运行的方法；自检只看可见输入，摘要随后写到独立 verifier 执行验证，但句子在此截断。它测的是自改进收益能否泛化到未见输入，而不只是 agent 能否按规格完成任务。当前材料只有截断摘要，没有基线数值、通过率或确认的代码与数据链接；HF 页面显示 30 个赞。
 
 rss · Hugging Face Daily Papers · Dec 9, 00:00
 
-**「为什么重要」** 现有评测多问「能否按规格完成任务」，很少问「能否把已能跑的方法改得更好，且增益在未见输入上仍然成立」。作者把自检与判分拆开，针对的正是 agent 提高可见指标、方法却在新输入上失效的情形；这一判断来自论文自述，尚无公开数据佐证。
+**「为什么重要」** 它把可见输入上的自检与 held-out 验证拆开，针对“循环能跑”和“循环带来可泛化改进”之间的评测缺口。这个区分对长程 agent 的基准设计有直接参考价值，但任务与 verifier 是否足够稳健，材料尚未给出数据。
 
-**「可关注」** 可关注：让 agent 只看可见输入自检、判分交给独立 verifier，这个拆分可以直接搬进 agent eval harness；不过还没有公开结果说明它能否把真实改进和指标投机区分开。
+**「可关注」** 可关注：给自改进 loop 设评测时，把自检输入与 held-out 输入分开；否则指标上涨可能只发生在 agent 看得见的那部分输入上。
 
 **Tags**: `#eval`, `#coding-agent`, `#orchestration`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Anthropic 收紧密码分析类使用政策](https://claude.com/changelog/cyber-safeguards-cryptanalysis) ⭐️ 6.0/10
+### [Google Anneal lowers Rust to Lean 4 for proofs](https://github.com/google/anneal) ⭐️ 6.0/10
 
-Anthropic 在 changelog 发布使用政策（Usage Policy）更新，并配套针对密码分析的 cyber safeguards，限制相关模型用途，条目日期为 2026-12-08。公告没有说明判定机制、分类器细节，也没有给出任何评估数据。受影响的是一批安全、密码学与红队工作负载的 agent 和 harness：这类请求可能被拒答，或触发账号层面的处置。
+Google&\#x27;s \`google/anneal\` repository is an alpha-stage tool that lowers Rust programs into Lean 4 so properties can be stated and proved in Lean. In this alpha, specifications live out-of-line in Lean modules, and the Rust-syntax lowering tool in \`tools/anneal-spec/\` is explicitly described as untrusted; first-class inline Rust specification syntax is listed as roadmap work. The release ships no benchmarks, traces, or evaluation data. On Hacker News the thread \(submitted by droidjj\) centered on the missing definition of the inline spec language and on how Anneal compares with Aeneas.
 
-hackernews · meetpateltech · Dec 8, 17:19 · [Discussion](https://news.ycombinator.com/item?id=50811208)
+hackernews · droidjj · Dec 9, 03:30 · [Discussion](https://news.ycombinator.com/item?id=50818064)
 
-**「为什么重要」** 这是已经发生的政策变化，不是传闻：限制写进了官方使用政策，执行层面还挂了额外防护。对日常编码 agent 影响很窄，但如果 harness 会接触密码学、协议或安全研究类请求，拒答路径从此需要显式处理。
+**「Why it matters」** A lowering from Rust into Lean 4 gives an agent loop something it usually lacks: a machine-checkable objective, so an edit-then-prove cycle can reject wrong programs rather than argue about them. Commenters describe exactly this shape for game decompilation and for verified stateful applications. What is not yet established is the authoring cost — with specs out-of-line and the lowering tool untrusted, the amount of Lean a programmer or agent must write is still undefined.
 
-**「可关注」** 可关注：公告没有交代拦截的触发边界，靠外部推测无法确定哪些请求会命中，只能在自己的 agent 里补上拒答与降级路径，并把失败原因记进日志。
+**「Watch for」** Watch for: the specification surface. Whether an agent proof loop is tractable depends on what must be written — entry and exit conditions, loop invariants, struct invariants — and that syntax is roadmap, not shipped.
 
-**「评论」** 有评论者称自己逐项试过椭圆曲线秩、类群、同源图、费马数、单向函数等数论与复杂度话题，在 Opus 5.5 上均未被拦截，这只是未经核实的个人实测。另有评论者表示蓝队防护用途可获得访问权限，也有人贴出相关讨论串链接，并认为闭源与开源模型都在收紧这类研究能力。
+**「Comments」** Commenters agree the direction is interesting but split on maturity. Animats quotes the alpha caveat and says he could not find any definition of the inline specification language, calling it a key design issue. gr\_norm asks for a comparison with Aeneas, another Rust-to-Lean verification framework he has tried; brandonpelfrey and neprotivo describe LLM-driven equivalence-proving loops for decompilation and for verified SQL respectively, both extrapolating past what Anneal currently documents.
 
-**Tags**: `#permissions`, `#coding-agent`, `#safety-policy`, `#eval`
+**Tags**: `#coding-agent`, `#formal-verification`, `#lean4`, `#rust`, `#toolchain`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [OSCP turns successful RL rollouts into ordered state-change targets](https://huggingface.co/papers/2612.13675) ⭐️ 6.0/10
+### [Cloudflare CLI 1.0 正式可用](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/) ⭐️ 6.0/10
 
-A paper posted to Hugging Face Daily Papers on 2026-12-09 \(10 upvotes\) proposes OSCP, Ordered State-Change Prediction, an auxiliary prediction method for RL of foundation-model agents. The stated motivation: existing auxiliary environment-prediction methods train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. Each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets spanning multiple interaction steps. The supplied content is abstract-level only — no empirical results, benchmark comparisons, code, or implementation details.
+Cloudflare 官方 changelog 宣布 CLI（cf）1.0 正式可用，日期为 2026-12-08。公告本身没有给出架构、基准或迁移细节。HN 讨论中，Simon Willison 引用产品经理的说法称，CLI 应能覆盖登录 dashboard 可做的全部操作，从而可由 Claude Code 等工具配置所有 Cloudflare 功能；该能力范围尚未在公告文本中得到验证。另有评论指出可用只读 token 让 agent 调试，但 IaC 场景建议用 alchemy.run。
 
-rss · Hugging Face Daily Papers · Dec 9, 00:00
+hackernews · qainsights · Dec 8, 20:39 · [Discussion](https://news.ycombinator.com/item?id=50814250)
 
-**「Why it matters」** Getting more supervision out of a limited number of environment interactions is the stated bottleneck for RL of foundation-model agents, and the target design here differs from next-observation reconstruction. Whether ordered multi-step targets actually yield better agents is not shown in the available material.
+**「为什么重要」** 如果 agent 工具链需要操作 Cloudflare，这类 CLI 可能把配置和调试从浏览器搬到可脚本化命令。当前能确认的只是 1.0 GA 与社区转述的能力范围，实际覆盖度和稳定性仍待验证。
 
-**「Watch for」** Watch for: whether ordered state-change targets beat next-observation reconstruction at a matched interaction budget — the abstract makes the comparison the point, but supplies no numbers.
+**「可关注」** 可关注：为 agent 单独创建 Cloudflare 只读 token，用 CLI 做调试与状态查询；写入操作再按权限边界隔离。
 
-**Tags**: `#reinforcement-learning`, `#agent-training`, `#orchestration`, `#eval`
+**「评论」** 共识是 CLI 对 agent 调试有用，且只读 token 降低了授权成本；分歧在它是否只是公开 API 的封装，IaC 需求是否该转向 alchemy.run。也有评论追问它是否覆盖全部公开 API，未获明确回答。
+
+**Tags**: `#coding-agent`, `#harness`, `#permissions`, `#tooling`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [Datasette 1.0a48 新增 trust-query 权限](https://github.com/simonw/datasette/releases/tag/1.0a48) ⭐️ 5.8/10
+### [四家推历史网页检索，服务模型后训练](https://latent.space/p/time-travel/) ⭐️ 6.0/10
 
-simonw 发布 Datasette 1.0a48，日期为 2026-12-09，仍是 1.0 的 alpha 版本。此次新增 \`trust-query\` 权限：拥有该权限的 actor 可在创建或编辑存储查询时勾选「Trusted」，或在 JSON API 里传 \`&quot;is\_trusted&quot;: true\`，把查询标记为受信任；受信任查询由用户创建后，即使调用方缺少所需权限也会执行。此前受信任存储查询只能在配置文件里定义。同一版本重做了 \`/-/create-token\` 页面，令牌过期可选「Never」或具体分钟、小时、天数，权限按数据库、表、视图、存储查询逐项勾选，并新增「选了 Only what I choose 却没选任何项即报错」的限制。此外，表过滤表单在 \`=\`、\`\!=\`、\`in\`、\`not in\` 下按行数提示列值，\`datasette.yaml\` 新增 \`cors\` 块按来源列表发放 CORS 头，数据库页支持拖放或粘贴 CSV、TSV、JSON 建表，后台任务改为只保留最近 100 条。
+Latent Space 2026 年 12 月 8 日综述四家公司的“web time travel”检索：按日期截断搜索存档网页，让 agent 回答时间受限问题，再由评分器对照后来发生的事实打分，用于后训练提升预测能力。Parallel 本月发布 Parallel for Model Labs 与 Lookback；产品负责人 Ipshita Agarwal 称，这能把网页变成“可验证的 RL 环境”，并抑制 live search 的 reward hacking。Perplexity 推出 Time Machine，Exa 9 月上线 Snapshot，Epochal 发布 Time Portal；Perplexity 的发布材料称，在训练时留出的 Polymarket 问题上，用 Time Machine 训练的模型得分高于用 live search 训练的模型，但摘录未给数字。文章正文被截断，缺少 API 细节、成本与性能对比，也没有可复核的评测。
 
-github · simonw · Dec 9, 05:52
+rss · Latent Space · Dec 8, 15:00
 
-**「为什么重要」** 受信任查询的授权方式从配置文件搬到运行时，权限模型的边界随之变化：\`trust-query\` 实际授予的是「创建可绕过调用方权限检查的 SQL」的能力。已发生的变化是这条路径存在且可被非配置文件的方式写入；至于部署方会不会因此放宽权限分配，材料没有给出证据。
+**「为什么重要」** 如果按日期截断的检索能在生产工具链里复现，预测类 eval 和后训练可共用同一套检索接口，并把未来信息泄漏变成可控变量。现阶段公开证据仍主要是厂商自述，缺少独立复现。
 
-**「可关注」** 可关注：release notes 写明受信任查询可由同时具备 \`update-query\` 和 \`trust-query\` 的 actor 编辑，但删除只要求 \`delete-query\`，没有要求 \`trust-query\`。审查自身权限分配时，这两个动作的准入条件并不对称。
+**「可关注」** 可关注：Exa Snapshot 返回存档页版本，却仍用当前搜索信号定位它们；这种实现会让时间截断的泄漏边界需要单独验证。
 
-**Tags**: `#permissions`, `#sql`, `#data-tooling`, `#release-notes`
+**Tags**: `#eval`, `#memory`, `#retrieval`, `#post-training`, `#forecasting`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [Google 发布 Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) ⭐️ 5.5/10
+### [Google announces Nano Banana 3 image model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) ⭐️ 5.5/10
 
-Google 在官方博客发布 Nano Banana 3 图像生成模型；HN 条目时间为 2026 年 12 月 8 日。材料未给出 API、延迟、成本或工具调用细节，可见讨论集中在图像质量和社区演示。HN 上有人用 30 组随机动物动作提示词搭了 NB3 对 2.1 的 A/B 投票页，并称新模型似乎仍有旧版类似的怪癖。另有 Google 员工展示把透明图生成和网页视差滚动串成 skill 的演示；评论者称拉链式并道示意图变合理，但帆船绳结测试仍失败。
+Google published an announcement for Nano Banana 3, an image-generation model, dated 8 December 2026; the supplied material has no body text, so capabilities, availability and benchmarks are unverified. HN reaction is anecdotal: one commenter says a zipper-merge traffic diagram finally made sense after earlier models drew cars crashing and spinning into ditches, and another built a throwaway head-to-head app using 30 randomly generated animal-and-action prompts and reports the new model keeps quirks seen in the previous generation. A commenter identifying as a Googler linked a colleague&\#x27;s demo that pairs transparent-image generation with parallax scrolling on the web; a separate commenter says the model still fails their sailing-knot test. No harness, protocol or production-trace detail appears in the discussion.
 
 hackernews · ollin · Dec 8, 17:03 · [Discussion](https://news.ycombinator.com/item?id=50810966)
 
-**「为什么重要」** 图像模型迭代不会直接改动 coding agent 的 harness；可验证的变化是社区用 30 条提示词做了新旧模型 A/B 对比。材料没有给出 API、延迟或成本数据，因此对 agent 工具链的影响仍未证实。
+**「Why it matters」** The visible signal is evaluation practice rather than the model: side-by-side prompt sets and single-case failure tests are still how practitioners judge image output. Whether Nano Banana 3 improves on 2.1 in any measured way is not established by the supplied evidence.
 
-**「可关注」** 可关注：用 30 条随机提示词搭轻量 A/B 投票页，能快速暴露新旧图像模型的差异；材料未证明它能替代可复现基准。
+**「What to watch」** Watch: if image generation sits inside an agent toolchain, one commenter&\#x27;s preference for code, SVG or Blender output over raw generated pixels makes reproducibility of assets the concrete trade-off to weigh.
 
-**「评论」** 评论者称拉链式并道示意图明显改善，也有人贴出帆船绳结测试仍失败；A/B 搭建者说新模型似乎延续了上一代的类似怪癖。Google 员工的透明图加网页视差演示属于个人 skill 展示，不是基准结果。
+**「Comments」** Commenters agree the model handles structured scenes better than earlier versions, citing the zipper-merge diagram, but disagree on how much of a step forward it is: the head-to-head tester notes recurring quirks, and a knot-drawing test still fails. A Googler&\#x27;s demo link is promotion, not independent evaluation.
 
-**Tags**: `#eval`, `#multimodal`, `#tool-use`, `#image-generation`, `#model-release`
+**Tags**: `#image-generation`, `#eval`, `#toolchain`, `#multimodal`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [Cloudflare CLI 1.0 正式发布](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/) ⭐️ 5.5/10
+### [dbshare.town 发布 SQLite 数据库](https://simonwillison.net/2026/Dec/9/dbshare-town/) ⭐️ 5.5/10
 
-Cloudflare 发布 CLI（cf）1.0 正式版，官方 changelog 标注日期为 2026-12-08。HN 讨论里，Simon Willison 引用产品经理帖称，cf 应能完成所有通常需登录 Cloudflare dashboard 完成的操作，并据此推断所有 Cloudflare 功能都可由 Claude Code 等 agent 配置；这一覆盖范围未在给定材料中核实。另有评论称 cf 便于 agent 调试，可轻松创建只读 token 限权，但做 IaC 应改用 alchemy.run。条目没有给出 CLI 的 API 覆盖、权限模型或架构细节。
+dbshare.town 上线，可把 SQLite 数据库发布到用户自己的 AT Protocol PDS。公开库写入用户仓库，私有库依赖 12 月 1 日进入公测的 Spaces。Simon Willison 上传了 616.0 KB 的 2018 中央公园松鼠普查库；文件用带 did 和 cid 的 getBlob URL 提供，Bluesky PDS 返回开放 CORS 头，Datasette Lite 能直接打开。应用申请 SQLite 与图片 blob、三个 repo collection，以及 town.dbshare.vault space 的读取、创建、更新、删除和 manage=create 权限。
 
-hackernews · qainsights · Dec 8, 20:39 · [Discussion](https://news.ycombinator.com/item?id=50814250)
+rss · Simon Willison · Dec 9, 04:01
 
-**「为什么重要」** 若 cf 真覆盖 dashboard 的全部配置面，agent 就多了一条调用 Cloudflare 的稳定入口；目前这只是转述的产品经理说法，缺少独立验证。
+**「为什么重要」** dbshare.town 只做工具和聚合，托管与 DMCA 处理由用户选择的 PDS 提供方承担；这给分享类应用提供了不自建存储的路径。滥用与合规成本是否真能随之转移，材料没有给出验证。
 
-**「可关注」** 可关注：给 agent 配 Cloudflare 凭据时，先用只读 token 限权，并核实 cf 实际覆盖的 API；IaC 需求另看 alchemy.run 或 Terraform 模块。
+**「可关注」** 可关注：getBlob URL 用 did 标识身份、cid 作内容哈希，配合 PDS 的开放 CORS，浏览器端可直接拉取 SQLite 文件；但 &amp;name= 参数未出现在 getBlob 文档里，用途和稳定性仍不清楚。
 
-**「评论」** 评论认可 CLI 对 agent 调试的价值，并提到只读 token 便于限权；分歧在于它是否只是公开 API 的包装，以及 IaC 是否该交给 alchemy.run 或 Terraform 模块。覆盖 dashboard 全部功能的说法只来自转述的产品经理帖，讨论中无人给出验证。
-
-**Tags**: `#coding-agent`, `#permissions`, `#orchestration`
+**Tags**: `#sqlite`, `#atproto`, `#data-sharing`, `#developer-tools`
 
 ---
 
 <a id="item-agent-engineer-8"></a>
-### [Earshot 把语音模型压到 290MB 跑进浏览器](https://simonwillison.net/2026/Dec/8/earshot/) ⭐️ 5.5/10
+### [Earshot: ONNX 4-bit STT in Mobile Safari](https://simonwillison.net/2026/Dec/8/earshot/) ⭐️ 5.5/10
 
-Robert Wittams 借助 Opus 5.5 把 Cohere Transcribe 2 Nano 移植到 ONNX，并做 4-bit 量化，模型体积从 933MB 降到约 290MB。他放出 Hugging Face Spaces 上的 Earshot demo；Simon Willison 在 iPhone 的 Mobile Safari 上打开该 demo，实时转写跑通。这是能力演示，不是基准测试：没有公布准确率或 WER，没有延迟测量，也没有量化与 WASM 实现细节或 release notes。
+Robert Wittams ported Cohere Transcribe 2 Nano to ONNX and quantized it to 4 bits, cutting the model from 933MB to roughly 290MB, then got it running real-time transcription in a browser. Simon Willison reports the Hugging Face Spaces demo \(rjwittams/earshot\) loaded and transcribed in real time in Mobile Safari on his iPhone. Willison notes the port was done with help from Opus 5.5, and that the full-precision model he tested on his Mac the day before was still too large to run comfortably in WebAssembly. The post gives no latency, word-error-rate, or memory figures, so transcription quality after 4-bit quantization is unmeasured in the source.
 
 rss · Simon Willison · Dec 8, 22:38
 
-**「为什么重要」** Simon Willison 前一天才在 Mac 上跑通同一个 933MB 模型，认为它太大、不适合放进浏览器 WebAssembly；同一天之内体积被压到约 290MB，并在手机上实测可用。已发生的变化是浏览器内实时转写被独立目击；精度损失与端到端延迟尚未证实。
+**「Why it matters」** The demonstrated change is size and reach: a 933MB speech model now fits a ~290MB browser download and runs on a phone, with no server round trip. Whether the quantized model transcribes accurately enough for real use is not established in the post.
 
-**「可关注」** 可关注：4-bit 量化把 933MB 压到约 290MB，跨过了浏览器内运行的门槛，语音前端可以不离开设备。材料未给 WER 与延迟，若要把这条路径接进 agent 的语音入口，需要自己测这两项。
+**「What to watch」** Worth checking: the recipe is plain ONNX export plus 4-bit quantization, and the claims to verify yourself are WER and latency after quantization — neither is reported, so run the Space against your own audio before wiring it into a voice-input path.
 
-**Tags**: `#speech-to-text`, `#on-device-inference`, `#quantization`, `#onnx`, `#wasm`
+**Tags**: `#speech-to-text`, `#on-device`, `#onnx`, `#quantization`, `#browser`
 
 ---
 
 <a id="item-agent-engineer-9"></a>
-### [Apify CEO: agents paying for MCP tools](https://latent.space/p/apify/) ⭐️ 5.5/10
+### [HF 论文：全双工语音模型分离说话与推理](https://huggingface.co/papers/2612.12517) ⭐️ 5.5/10
 
-At AI Engineer CODE, Latent.Space&\#x27;s swyx interviewed Jan Čurn, cofounder and CEO of Apify, in an episode published 2026-12-08 covering agentic commerce and MCP tool monetization. Apify&\#x27;s own figure: it paid developers over $2 million in October alone, four times the payout a year earlier. The episode includes a recorded demo \(YouTube, 11:21\) of an agent paying for a Luma events scraper, and chapters on x402 and the Machine Payments Protocol, when an agent needs a wallet despite holding an API key, pricing a job whose cost is unknown up front, and building the billing system. The supplied excerpt is podcast framing and chapter titles, not an engineering writeup, so no architecture, evaluation, or reliability detail is available here.
+Hugging Face Daily Papers 于 2026-12-09 收录论文《Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model》，摘要描述 Sophon-Realtime v2：单个 27B 全双工音频-语言模型跑在一块 GPU 上，判断用户是否说完、以「EP」身份私下从音频推理、以「anchor」身份按从句逐步朗读已到达的推理结果。核心问题是口头发言何时可以「承诺」答案，因为话一旦说出只能撤回；其承诺策略允许 anchor 自由讲话，但不允许给出结论或具体数字。页面显示 46 个赞。材料仅有截断摘要，没有代码、评测数据、基准协议或延迟与准确率对比。
 
-rss · Latent Space · Dec 8, 16:00
+rss · Hugging Face Daily Papers · Dec 9, 00:00
 
-**「Why it matters」** The framing question is concrete: if an agent&\#x27;s first purchase is an API call, the buyer cannot know the cost before the call returns, which pushes pricing toward per-result metering rather than per-request. The payout number and the payment-protocol segments are Apify&\#x27;s account and a demo, not independently verified results.
+**「为什么重要」** 它把「首字延迟」与「输出正确性」的冲突写成显式策略：语音流不可回滚，所以需要一条规则决定说到哪一步可以下结论。这条思路与流式 agent 输出的取舍同构，但摘要未给出任何量化证据，实际收益尚未证实。
 
-**「Watch for」** Worth watching: Čurn cites a three-digit invoice number that capped Apify at 1,000 invoices a day, a billing-system ceiling rather than a demand one. Anyone wiring per-call payments into an agent harness inherits that class of limit.
+**「可关注」** 可关注：把「已说出的内容」当作不可撤销的副作用，用独立的承诺闸门区分可自由生成的填充语句与必须准确的结论、数字。
 
-**Tags**: `#mcp`, `#orchestration`, `#permissions`, `#agentic-commerce`
+**Tags**: `#orchestration`, `#eval`, `#full-duplex-voice`, `#streaming-latency`, `#commitment-policy`
 
 ---
 
 <a id="item-agent-engineer-10"></a>
-### [时点网页检索进入模型后训练](https://latent.space/p/time-travel/) ⭐️ 5.5/10
+### [ZGCM-1.5-27B study: benchmaxxing gains stay unverified](https://huggingface.co/papers/2612.09708) ⭐️ 5.5/10
 
-Latent Space 梳理了四家厂商为后训练与预测提供带日期截断的网页检索。估值 20 亿美元的 Parallel 本月发布 Parallel for Model Labs，其中 Lookback API 按过去某个日期与时间返回 Search 和 Extract 结果；Perplexity 在 Search 与 Context API 上线 Time Machine；Exa 早在 9 月推出 Snapshot；新公司 Epochal 在 Perplexity 发布前一天公布 Time Portal。摘要内容没有代码、基准或 harness 细节，只有 Perplexity 给出一张对比图，称用 Time Machine 训练的模型在从训练集留出的 Polymarket 问题上得分高于用实时搜索训练的模型。
-
-rss · Latent Space · Dec 8, 15:00
-
-**「为什么重要」** 把检索截断在某个日期，直接压制奖励作弊：agent 无法上网查到它被要求预测事件的结局。该做法能否普遍提升预测能力，目前仍是厂商说法，除 Perplexity 那张留出集对比图外没有外部验证。
-
-**「可关注」** 可关注：Exa 的 Snapshot 返回的是存档页面版本，但定位这些页面仍用当前搜索信号——如果日期截断只作用于返回文档、而不作用于检索链路，就是一条已知的泄漏路径。
-
-**Tags**: `#eval`, `#retrieval`, `#post-training`, `#web-data`
-
----
-
-<a id="item-agent-engineer-11"></a>
-### [HF paper: Sophon-Realtime v2 splits anchor and producer](https://huggingface.co/papers/2612.12517) ⭐️ 5.5/10
-
-A Hugging Face Daily Papers entry dated 2026-12-09 presents Sophon-Realtime v2, a 27B full-duplex audio-language model running on a single GPU that divides the work in two: an &quot;anchor&quot; that starts speaking clause by clause without dead air, and a private &quot;producer&quot; that reasons over the user&\#x27;s audio and feeds conclusions to the anchor as they arrive. The same model also judges when the user has finished speaking. The stated design problem is commitment — speech cannot be un-said, only retracted — so a commitment policy lets the anchor talk freely while barring it from stating a verdict or a number before the reasoning supports it. The supplied content is only the abstract: no repository, no benchmark numbers, no reproducible eval, and the 42 upvotes are not evidence of quality.
+Hugging Face Daily Papers listed a study introducing ZGCM-1.5-27B, described as a fully open 27B agent model built from Qwen3.8-27B, published 2026-12-09 with 46 upvotes. Its method, 
 
 rss · Hugging Face Daily Papers · Dec 9, 00:00
 
-**「Why it matters」** The anchor/producer split names a real tension for anyone building low-latency voice agents: sub-second first response versus multi-second reasoning. The abstract claims a working 27B single-GPU arrangement, but nothing in the supplied material verifies latency, accuracy, or how often the policy misfires.
-
-**「Watch for」** Watch for the commitment policy itself: the paper frames the hard part as deciding which clauses may carry a verdict or a number, and the supplied evidence gives no eval for that boundary.
-
-**Tags**: `#orchestration`, `#eval`, `#voice-agent`, `#inference-latency`
+**Tags**: `#eval`, `#post-training`, `#coding-agent`, `#orchestration`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [OpenAI uses Codex for vulnerability response](https://openai.com/index/vulnerability-response-with-ai) ⭐️ 6.8/10
+### [OpenAI describes Codex-assisted vulnerability response](https://openai.com/index/vulnerability-response-with-ai) ⭐️ 6.8/10
 
-OpenAI published a blog post describing how it uses Codex internally to coordinate vulnerability response, assess risk across software products, and test defenses before patches are available. The post gives only a short use-case description and discloses no model version, process details, metrics, or external validation, so it is a workflow note rather than a new model or policy release.
+OpenAI published a blog post describing how it uses Codex to coordinate vulnerability response, assess risk across its software products, and test defenses before patches are available. The post is a workflow description, not a release: it names no version, metric, latency figure, or specific product scope. Everything it claims is about OpenAI&\#x27;s own internal practice.
 
 rss · OpenAI Blog · Dec 8, 18:00
 
-**「为什么重要」** It is a first-party account of a coding agent placed in a security-response workflow, where coordination and pre-patch testing matter. The post does not provide enough detail to judge how well the workflow performs.
+**「为什么重要」** Vulnerability triage is one of the few security tasks where an agent&\#x27;s output can be checked against a patch, which makes it a plausible early target for coding-agent deployment. The post shows a lab publishing its own internal practice, but supplies no evidence on whether response time or coverage actually changed.
 
-**「可关注」** Watch: how Codex is positioned for vulnerability response and pre-patch defense testing; the post does not describe access controls, evaluation methods, or outcome data.
+**「可关注」** 可关注：the post&\#x27;s framing of testing defenses before patches exist — that ordering puts agent-generated probes upstream of the fix, and the post gives no detail on how those probes are validated or what error rate they carry.
 
-**Tags**: `#product`, `#lab`, `#industry`, `#security`
+**Tags**: `#product`, `#lab`, `#policy`
 
 ---
 
 <a id="item-ai-daily-2"></a>
-### [OpenAI customer story: Perplexity uses GPT-6 Astra, Sol and Codex](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex) ⭐️ 5.8/10
+### [gh secure 检查五项仓库安全设置](https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/) ⭐️ 5.8/10
 
-OpenAI published a customer story saying Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while Perplexity engineers build software with Codex and Daybreak. The published text is a single-sentence overview: it gives no deployment date, no benchmark or latency numbers, and no description of how the two GPT-6 variants differ. No details on how Daybreak is wired into Perplexity&\#x27;s engineering workflow were disclosed.
-
-rss · OpenAI Blog · Dec 8, 08:00
-
-**「为什么重要」** The post ties Codex to a named production engineering organization rather than a demo, and it introduces two separately named GPT-6 variants. Neither claim is backed with capability, cost, or adoption figures in the source.
-
-**「可关注」** Worth watching: OpenAI names GPT-6 Astra and GPT-6 Sol as distinct models but publishes no split in capability, context, latency, or price — the difference is unverified until more detail appears.
-
-**Tags**: `#product`, `#lab`, `#industry`
-
----
-
-<a id="item-ai-daily-3"></a>
-### [GitHub Security Lab ships gh secure CLI extension](https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/) ⭐️ 5.8/10
-
-GitHub Security Lab released \`gh secure\`, a free GitHub CLI extension that inspects a repository&\#x27;s security settings and turns on missing protections. Install with \`gh extension install GitHubSecurityLab/gh-secure\` and run \`gh secure --yes\`. It covers five features: branch protection, private vulnerability reporting, secret scanning with push protection, Dependabot alerts and security updates, and code scanning with CodeQL. The extension needs admin access to a public repository, changes only repository settings and never source code, and \`--dry-run\` previews every change before it is applied. Code scanning findings arrive as alerts and do not block merges unless configured separately.
+GitHub Security Lab released \`gh secure\`, a free GitHub CLI extension that checks and configures five baseline repository security settings: branch protection, private vulnerability reporting, secret scanning with push protection, Dependabot alerts and security updates, and CodeQL code scanning. It requires administrator access to a public repository; install with \`gh extension install GitHubSecurityLab/gh-secure\` and run \`gh secure --yes\`. A \`--dry-run\` flag previews changes, and the tool changes repository settings only, not source code. Enabling Dependabot, secret scanning, and code scanning does not alter code without approval.
 
 rss · GitHub Blog · Dec 8, 20:06
 
-**「为什么重要」** The defaults most maintainers skip are the ones that decide whether a leaked credential or a malicious push lands. Automating them into one command lowers the setup cost that the post says keeps maintainers from starting at all.
+**「为什么重要」** Maintainers can apply a defined security baseline through one CLI command instead of navigating repository settings, but code scanning and Dependabot findings still need human review, and code scanning alerts do not block merges unless configured separately.
 
-**「可关注」** 可关注：\`gh secure\` 在仓库已有 active rulesets 时会先警告再启用 legacy branch protection，不会静默叠加规则；自动化只覆盖仓库设置，Dependabot 提的修复 PR 仍需人工 review、测试、合并和部署。
+**「可关注」** 可关注：先在公开仓库运行 \`gh secure --dry-run\`，确认五项设置会改什么，再决定是否执行 \`gh secure --yes\`。
 
 **Tags**: `#product`, `#industry`, `#security`
 
@@ -308,13 +272,15 @@ rss · GitHub Blog · Dec 8, 20:06
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [Themby 上架国区送 5 个 Pro 码](https://www.v2ex.com/t/1263163#reply20) ⭐️ 5.0/10
+### [Themby 播放器上架国区，发 5 个 Pro 兑换码](https://www.v2ex.com/t/1263163#reply20) ⭐️ 5.0/10
 
-Themby 是支持 Emby、Jellyfin、WebDAV 的播放器，iOS 与 macOS 端已上架国区 App Store，另有 Android 端。免费版每月可播 15 次，不限媒体服务器数量；永久 Pro 为 ¥38 一次性买断，iOS / macOS 通用。开发者在 V2EX 帖中放出 5 个永久 Pro 兑换码，先到先得，未写截止时间；兑换路径为 App Store 右上角头像 → 兑换充值卡或代码，未立即生效可在 App 内点「恢复购买」。
+开发者 Chicring 在 V2EX 发帖，Themby 播放器支持 Emby、Jellyfin 与 WebDAV，iOS 与 macOS 版已上架国区 App Store，另有 Android 端。免费版不限媒体服务器数量，每月可播 15 次；永久 Pro 为 ¥38 一次性买断，iOS 与 macOS 通用。帖子放出 5 个永久 Pro 兑换码，先到先得，未写截止时间。兑换路径为 App Store 右上角头像 → 兑换充值卡或代码；若未立即生效，在 App 内点「恢复购买」。
 
 rss · V2EX Hot · Dec 8, 12:32
 
-**「可关注」** 可关注：免费版每月 15 次播放且不限服务器数量，Pro 为 ¥38 买断；5 个公开兑换码先到先得，未说明截止时间。
+**「为什么重要」** 码只有 5 个，先到先得且无截止时间，能不能领到取决于看到帖子的早晚。免费版每月 15 次播放，可以先验证它能否连上自己的媒体库，再决定是否花 ¥38 买断。
+
+**「可关注」** 可关注：赠送名额仅 5 个，且兑换限国区 App Store 账号，非国区账号用不上这批码；免费额度按月重置 15 次，重度播放需要 Pro。
 
 **Tags**: `#promo`, `#coupon`, `#limited-free`, `#free-tier`
 
