@@ -6,295 +6,263 @@ lang: en
 ---
 
 {% raw %}
-> From 207 items, 17 important content pieces were selected
+> From 207 items, 15 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [Mastra core 1.88.0 adds knowledge sequences and thread branching](#item-harness-arch-1) ⭐️ 9.3/10
-2. [pydantic-ai v2.80.0](#item-harness-arch-2) ⭐️ 7.8/10
-3. [openai-agents-python v1.0.0-alpha.6](#item-harness-arch-3) ⭐️ 7.8/10
-4. [Cloudflare 开源安全审计技能](#item-harness-arch-4) ⭐️ 5.8/10
+1. [Mastra 1.88.0 发布](#item-harness-arch-1) ⭐️ 8.8/10
+2. [Mastra core 1.89.0 adds run-level pinning](#item-harness-arch-2) ⭐️ 7.8/10
+3. [Graphiti v1.0.0rc1 Requires Group IDs](#item-harness-arch-3) ⭐️ 7.8/10
+4. [Cloudflare open-sources revised security-audit skill](#item-harness-arch-4) ⭐️ 5.8/10
 
 **AI Agent Engineer**
-1. [recall-eval 记忆评测集发布](#item-agent-engineer-1) ⭐️ 8.3/10
-2. [Anthropic 多智能体治理研究](#item-agent-engineer-2) ⭐️ 8.3/10
-3. [RSI-Exam 1.0: Benchmarking Recursive Self-Improvement](#item-agent-engineer-3) ⭐️ 7.0/10
-4. [Dharma-AI 在单台 GB10 工作站上同时服务四个本地模型](#item-agent-engineer-4) ⭐️ 6.8/10
-5. [Anneal：Lean 4 验证 Rust 程序](#item-agent-engineer-5) ⭐️ 6.0/10
-6. [Armil：可验证的递归自我改进](#item-agent-engineer-6) ⭐️ 5.5/10
-7. [Sophon-Realtime v2 论文](#item-agent-engineer-7) ⭐️ 5.5/10
+1. [TranscribePsy2 语音模型发布](#item-agent-engineer-1) ⭐️ 6.8/10
+2. [CUGA 增加事件触发与聊天通道](#item-agent-engineer-2) ⭐️ 6.8/10
+3. [Datasette 插件本地跑 Qwen 模型](#item-agent-engineer-3) ⭐️ 6.5/10
+4. [Spec2Repo: 150 tasks, five languages, spec-only repo builds](#item-agent-engineer-4) ⭐️ 6.5/10
+5. [Dharma-AI 单台 GB10 同跑四个模型](#item-agent-engineer-5) ⭐️ 6.3/10
+6. [WeMM-Embedding-Omni: omnimodal embeddings from 0.9B to 35B-A3B](#item-agent-engineer-6) ⭐️ 6.0/10
+7. [OpticsLab benchmark tests agents on optics experiments](#item-agent-engineer-7) ⭐️ 6.0/10
+8. [TWMI-Bench 多图视觉智能体基准](#item-agent-engineer-8) ⭐️ 6.0/10
+9. [Theta 以神经网络权重为训练对象](#item-agent-engineer-9) ⭐️ 5.5/10
 
 **AI Daily**
-1. [Anthropic ships async tools in Messages API](#item-ai-daily-1) ⭐️ 8.3/10
-2. [ADK for Kotlin 2.0 发布](#item-ai-daily-2) ⭐️ 8.3/10
-3. [OpenAI、Moonshot 合作预防暴力](#item-ai-daily-3) ⭐️ 7.8/10
-4. [OpenAI 估算 AI 查询资源消耗](#item-ai-daily-4) ⭐️ 7.8/10
-5. [Claude Enterprise adds Microsoft Purview label blocking](#item-ai-daily-5) ⭐️ 7.8/10
-6. [Claude Explore beta shares artifacts](#item-ai-daily-6) ⭐️ 7.8/10
+1. [OpenAI and Moonshot add ChatGPT safety warnings](#item-ai-daily-1) ⭐️ 8.3/10
+2. [Mazda and OpenAI explore AI agents for car design](#item-ai-daily-2) ⭐️ 6.8/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [Mastra core 1.88.0 adds knowledge sequences and thread branching](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0) ⭐️ 9.3/10
+### [Mastra 1.88.0 发布](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0) ⭐️ 8.8/10
 
-Mastra shipped \`@mastra/core@1.88.0\`, adding Knowledge sequence storage: high-volume ordered pages stored as rows keyed by an external ID, with cursor-based reads, type/schema validation, stamps-based visibility, keyword plus semantic search, and per-item-type access rules. Agents read and search sequences through \`knowledge\_read\`/\`knowledge\_search\` and write through a new \`knowledge\_sequence\` tool, on Postgres, LibSQL, or in-memory backends. The release also makes shared-history thread branching end-to-end: memory implementations opt into branching contracts, \`@mastra/memory\` adds reachable-only recall and branch-owned observational memory, \`AgentController\` sessions can branch a thread, and \`@mastra/server\` exposes authenticated HTTP APIs with typed client-js helpers. Breaking: \`@mastra/platform-workspace@2.0.0\` drops the Railway backend and always runs on E2B, so \`SANDBOX\_PROVIDER\`/\`sandboxProvider\` no longer apply; Platform API keys must carry \`factory:read\` or \`factory:write\`; and \`@mastra/auth\` switches token verification to \`jose\`, changing error shapes \(e.g. \`ERR\_JWT\_EXPIRED\` replaces \`TokenExpiredError\`\).
+Mastra 发布 @mastra/core@1.88.0。新增 Knowledge sequences：按外部 ID 存时间线/有序条目，支持游标读、schema 校验、stamps 可见性、关键词与语义检索；agent 用 knowledge\_read/search 读、knowledge\_sequence 写，后端覆盖 Postgres、LibSQL 与内存。共享历史线程分支打通 memory、AgentController、server 与 client-js；mastra.shutdown\(\{ drain: &\#x27;step&\#x27; \}\) 支持滚动发布时完成在途 step 再交接。破坏性变更包括 platform-workspace@2.0.0 移除 Railway、auth 改用 jose 后错误码变化、Factory API key 必须带 factory:read/write scope。
 
 github · PaulieScanlon · Dec 9, 20:00
 
-**「设计要点」** Branching is a memory-layer contract, not a server feature: implementations declare branch support, recall is restricted to reachable history, and observational memory is owned by the branch, with the server enforcing auth and ancestry checks on top. Evented runs get two runtime hooks — \`mastra.shutdown\(\{ drain: &\#x27;step&\#x27; \}\)\` stops accepting new workflow events and finishes in-flight steps up to \`drainTimeout\` while another instance on the same Redis/Valkey Streams pubsub resumes at the next step, and \`OrchestrationWorker\`&\#x27;s \`resolveMastra\(event\)\` keeps one event processor per resolved instance, prepares it per event, renews the delivery lease from receipt, and acks or nacks accordingly. \`AnthropicCacheProcessor\` places Anthropic prompt-cache marks over instructions, memory context, and recent turns, and \`processLLMRequest\` now sees the final \`tools\`, \`activeTools\`, and \`providerOptions\` after every \`processInputStep\` and \`prepareStep\` mutation.
+**「设计要点」** Knowledge 序列把存储、检索、权限与 agent 工具收在同一层：itemTypeAccess 按条目类型控读写，knowledge\_read/search/sequence 直接暴露给 agent；线程分支由 memory 契约下沉到 AgentController 和带鉴权/ancestry 检查的 server API。AnthropicCacheProcessor 自动放置 prompt-cache 标记，OrchestrationWorker.resolveMastra 让单 worker 按事件解析多租户 Mastra 实例。
 
-**「改了什么」** New surfaces over the prior release: knowledge sequences with delete-page-and-children in one call, \`\[\[Page\]\]\` links in timeline item text resolving into backlinks and edges, two host APIs for writers that write pages by ID or race other writers, and an experimental \`agent-controller\` target that runs each dataset item as a message in a new controller session. Also new: \`some\`/\`every\` rule operators for array items, opt-in \`allowMetadataPredicates\` on span queries, span aggregates, and thread rows, string-based model IDs for Cloudflare AI Gateway and Cohere, and a shared \`account-switch\` message part with \`parseAccountSwitchPart\` and \`accountSwitchNoticeText\`. Fixes cover tool hooks reading only \`initialState\` on durable session rebuilds and &quot;Tool not found&quot; on chat replies when tool calls land on a different server than the model step.
+**「改了什么」** 相对上一版，新增 Knowledge sequences、共享历史分支、AnthropicCacheProcessor 与 OrchestrationWorker.resolveMastra；shutdown 增加 drain: &\#x27;step&\#x27;。破坏性变更收紧 platform-workspace、Factory 权限与 auth 错误码。
 
-**Tags**: `#memory`, `#tools`, `#runtime`, `#permissions`
+**Tags**: `#memory`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [pydantic-ai v2.80.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0) ⭐️ 7.8/10
+### [Mastra core 1.89.0 adds run-level pinning](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.89.0) ⭐️ 7.8/10
 
-pydantic-ai released v2.80.0, a security release fixing four advisories across \`pydantic-ai\`, \`pydantic-ai-slim\` and \`pydantic-ai-harness\`. The high-severity issue, GHSA-7rc6-jpf2-2wcw \(CVE-2026-148141\), let pages opened by \`PlaywrightBrowser\` or \`CDPBrowser\` reach loopback, private-network and link-local addresses through redirects, worker traffic, speculation rules and custom \`refuse\` policies; it affects \`pydantic-ai-harness\` 0.24.0 through 0.79.0 and is fixed in 0.80.0. Another advisory covers MCP App tool arguments added in capability hooks or \`WrapperToolset\` being sent to the chat frontend, exposing server-side credentials to end users in \`pydantic-ai\` and \`pydantic-ai-slim\` 2.57.0 through 2.79.0. Fixed versions include \`pydantic-ai\` and \`pydantic-ai-slim\` 2.80.0, \`pydantic-ai-harness\` 0.80.0 and 1.107.12.
+mastra-ai/mastra published \`@mastra/core@1.89.0\` on 2026-12-10. The minor release adds \`controller.runPins\` to the controller request context: a host resolves a value once per run \(for example a fallback route\), the value is stored as JSON, and any server that runs a later step or resumes the run reads it back; a model switch also stops leaking into the current run, with \`session.modelId\` pinned to the model selected at run start on every server. The same minor ships \`MastraGateway.fetchCredits\(\)\`, returning \`\{ outOfCredits, remainingUsd, byok, topUpUrl \}\`, where \`topUpUrl\` is \`undefined\` when the key cannot be checked. Patch changes add optional \`logsOffset\` paging on Factory sandbox build reads with a \`failedStep\` field for failed builds, fix message ordering and dropped-message bugs in multi-server evented runs, and correct cost estimates for OpenAI \`flex\` and \`fast\` service tiers.
 
-github · dsfaccini · Dec 9, 00:06
+github · PaulieScanlon · Dec 10, 08:00
 
-**「Design notes」** The fixes sit in the tool and permission layer: browser egress policy must hold against page-controlled redirects, workers and speculation rules, and MCP App argument hooks must not forward server-added values to the frontend. The advisory lists paths the fix does not cover and recommends a network-level mitigation.
+**「Design notes」** Pins live in per-run state and must be JSON-serializable, so evented and durable executions spanning several servers keep one model route and thinking level across step boundaries and approval resumes. Factory boards drop role and flow inference entirely: phase definitions \(kind, context, tools, outcomes, next phases\) determine behavior, and reviews terminate through declared outcomes such as \`factory\_report\_outcome\` instead of dedicated review tools.
 
-**「What changed」** Relative to the previous release, v2.80.0 adds the high-severity browser egress fix and patches credential exposure paths in MCP App tools, \`CodeMode\` and deferred tool results. It also adds \`CDPBrowser\` as an opt-in deferred built-in plugin and a \`process\_history\` capability hook.
+**「What changed」** Breaking: \`factory.boardCatalog\(\)\` no longer adds \`flow\` and \`BoardFlow\` is removed, so behavior must be derived from \`board.phases\`; the \`sourceClosed\` board option is gone and such boards fail to load; \`factory\_record\_review\_verdict\` and \`factory\_review\_source\` are retired in favor of phase outcomes; \`MastraEvalsReporter\` moves to \`@mastra/evals/vitest/reporter\`; \`SessionHost.slots.gatewayCreditsAction\` is replaced by \`GatewayCreditsProvider\` plus \`AddGatewayCreditsAction\`; \`PlatformBrowser\` rejects \`AgentBrowser\`&\#x27;s new \`args\` option. Integrations no longer auto-move cards on close or merge, leaving routing rules in control.
 
-**Tags**: `#sandbox`, `#permissions`, `#tools`, `#runtime`
+**Tags**: `#runtime`, `#planning`, `#tools`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [openai-agents-python v1.0.0-alpha.6](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6) ⭐️ 7.8/10
+### [Graphiti v1.0.0rc1 Requires Group IDs](https://github.com/getzep/graphiti/releases/tag/v1.0.0rc1) ⭐️ 7.8/10
 
-openai-agents-python v1.0.0-alpha.6 is an alpha release of OpenAI&\#x27;s Python agent SDK with per-agent model providers, local ChatGPT sign-in through the bundled Codex CLI, and session history stored on the Responses API or imported from Classic SQLite. Handoffs can pass only the conversation&\#x27;s visible messages and trusted runtime guidance. The release removes alpha.5&\#x27;s default 10-model-call cap: \`max\_turns\` now defaults to \`None\`, so tool or handoff loops can keep running and increase cost unless callers set a finite limit; Classic still defaults to 10 calls.
+Graphiti published v1.0.0rc1, the first release candidate for 1.0, and it breaks the 0.x API: group IDs are now mandatory for ingestion, single-record read/update/delete, and list or search calls. The release ships a migration guide plus an LLM migration prompt that rewrites most call sites, and records with an empty group ID must be moved before upgrading. Install with \`pip install graphiti-core==1.0.0rc1\` or \`uv add graphiti-core==1.0.0rc1\`, since pip does not pick up pre-releases by default. 57 database methods moved out of the node and edge classes into the \`graphiti.nodes\` and \`graphiti.edges\` namespaces, \`search\(\)\`, \`search\_\(\)\` and \`\_search\(\)\` collapsed into one \`search\(...\)\`, and Python 3.11 is now the floor.
 
-github · markstuart-oai · Dec 9, 05:58
+github · prasmussen15 · Dec 9, 20:48
 
-**「Design notes」** Provider choice is layered: \`Agent.provider\` overrides the provider passed to \`run\(\)\`, \`stream\(\)\`, or \`session\(\)\`; a handoff receiver uses its own provider or the session default, and native child agents inherit the parent provider. History can be server-managed with \`store\_response=True\` and \`previous\_response\_id\`, or imported from Classic SQLite, while handoff context can be limited to visible messages plus trusted runtime guidance.
+**「Design notes」** On FalkorDB the group ID is a storage partition: each group gets its own graph, and group \`\_\` maps to \`default\_db\`. \`llm\_runtime\` is now the only LLM parameter, ingestion and maintenance moved into driver operations, and low-level search configs are frozen and validated against shared \`SearchMethod\` and \`Reranker\` enums.
 
-**「What changed」** Since alpha.5, the SDK adds per-agent \`Agent.provider\`, \`ChatGPTProvider\` local login, Responses-backed and SQLite-imported session history, narrower handoff context, Guardian review for each \`mcp\_tools\(\)\` call, and changed HTTP 401 handling. The breaking default change is \`max\_turns=None\` instead of 10; restore the old cap with \`max\_turns=10\` on \`run\(\)\` or \`stream\(\)\`.
+**「What changed」** Against v0.32.1: legacy search and graph-operation interfaces, deprecated parameters, the library \`.env\` load, \`get\_episodes\_by\_mentions\`, and the \`update\_communities\` argument of \`add\_episode\` are removed, and \`graph\_driver\` is required. New: complete CRUD for the node and edge namespaces, entity and edge subtype hierarchies, and a documented 1.x/0.x support policy. Fixes: FalkorDB \`add\_triplet\` and \`clear\_data\(group\_ids\)\` now act on group graphs, nested attributes save as JSON strings, LLM clients retry OpenAI 5xx, the MCP queue retries 429/5xx/connection errors 3 times with backoff, and label propagation stops after \`max\(100, node count\)\` sweeps with a warning. The MCP and REST servers use the 1.0 API, but the server container release skips RCs, so no new server image ships with this candidate.
 
-**Tags**: `#runtime`, `#subagents`, `#memory`, `#tools`
+**Tags**: `#memory`, `#release`, `#breaking-change`, `#knowledge-graph`
 
 ---
 
 <a id="item-harness-arch-4"></a>
-### [Cloudflare 开源安全审计技能](https://blog.cloudflare.com/new-security-audit-skill/) ⭐️ 5.8/10
+### [Cloudflare open-sources revised security-audit skill](https://blog.cloudflare.com/new-security-audit-skill/) ⭐️ 5.8/10
 
-Cloudflare released a new open-source security-audit skill for frontier-model coding agents, built to run on whatever modern model the user already has rather than a cyber-specific model. Cloudflare says a full audit of a typical service costs about $15 to $100 in model spend. The release moves most of the audit harness out of prompts and into code: repo reading, unit splitting, reviewer assignment, cross-unit checks, and verification. It also adds a threat-model file and a CI mode that reviews one change at a time.
+Cloudflare open-sourced a revised security-audit agent skill, built from the vulnerability-research harness described in its June post. It is designed to run on any modern frontier model, with a claimed model spend of about $15–$100 for a full audit of a typical service. The key change is architectural: the skill now behaves like a harness, splitting code into small units and driving review with code rather than prompt-only instructions. Cloudflare says the earlier skill has more than 80,000 GitHub stars, a claim the supplied excerpt does not substantiate beyond the company’s statement.
 
 rss · Cloudflare AI · Dec 9, 20:27
 
-**「设计要点」** The skill orchestrates a read-only reviewer per code unit, scoped to the bug classes that match that unit; each reviewer makes a present-code pass and a missing-check pass. A separate checker reopens the source for every finding, establishes who controls the input and what prerequisites must hold, and returns “unclear” instead of guessing; a later cross-unit pass and primitive-chaining report handle issues no single reviewer can settle.
+**「Design Notes」** Each code unit gets a read-only reviewer that sees only matching bug classes and makes two passes: one over present code, one over missing checks; a later cross-unit pass follows leads that span files. A separate checker re-derives input control and prerequisites for every finding, can return “unclear,” and the repo ships a 451-case benchmark from 90 public advisories.
 
-**「改了什么」** Relative to the June version, the update shifts audit control from model-run prompts to code, with scoped read-only reviewers, a missing-check pass, a cross-unit pass, and source-level verification. It adds threat-model input and CI review of individual changes.
+**「What Changed」** The first version had the model run the whole audit, check its own findings, and track coverage; the new version moves most orchestration into code and adds reviewer, cross-unit, and checker stages. It also adds a threat-model file and a CI mode that reviews one change at a time.
 
-**Tags**: `#tools`, `#planning`, `#security-audit`
+**Tags**: `#tools`, `#eval`, `#security`, `#agent-skills`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [recall-eval 记忆评测集发布](https://huggingface.co/blog/recall-eval) ⭐️ 8.3/10
+### [TranscribePsy2 语音模型发布](https://huggingface.co/blog/qvac/transcribepsy2) ⭐️ 6.8/10
 
-Hugging Face published \`huggingface/recall-eval\`, an open dataset, scorer and baseline for measuring whether memory tools can retrieve answers from real coding-agent transcripts. It holds 676 questions across six sets in English, Chinese and Portuguese, with Parquet session traces, message-level ground truth, a Python-standard-library scorer and a BM25/reranked baseline. On coding-agent transcripts, BM25&\#x27;s top 30 misses the answer for 19%–33% of questions, so reranking cannot recover it; on the two ShareGPT chat-control sets, BM25&\#x27;s top 30 contains the answer for almost every question. The post also reports funes 1.14.0 results, including found@8 of 87 on the 100-question thomasmustier set with a median reply of 15,656 characters, but states that funes was tuned on this dataset; the supplied article excerpt is truncated.
+Tether AI Research released TranscribePsy2, an open multilingual ASR family in two sizes: TranscribePsy2-0.6B \(627M parameters, 25 European languages\) and TranscribePsy2-250M-EU-sub \(254M parameters, eight Multilingual LibriSpeech languages\). Weights are Apache 2.0, with PyTorch/NeMo checkpoints, a sample TensorRT build, and GGUF builds from 16-bit to 4-bit for phones, laptops, and workstations via qvac-fabric-speech.cpp. Tether says the 0.6B model beats NVIDIA Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% in the multilingual track, and that the 254M model cuts errors 27% \(English\) and 25% \(multilingual\) versus the first generation at the same size. These are vendor-run comparisons against the leaderboard as of 2 December 2026; the leaderboard submission is still in progress, and the post gives no independent WER verification.
 
-rss · Hugging Face Blog · Dec 9, 00:00
+rss · Hugging Face Blog · Dec 10, 09:18
 
-**「为什么重要」** Builders of coding-agent memory and eval harnesses now have a reproducible benchmark built from tool-call-heavy sessions rather than chat logs, with a scorer that reports recall next to reply size. The caveat is that the headline funes numbers are in-sample, and the excerpt shows no independent cross-tool comparison.
+**「为什么重要」** If the numbers hold, the family offers one open checkpoint with both on-device GGUF and high-throughput GPU paths, which matters for multilingual voice-agent pipelines. The release is peripheral to coding agents and harness design, and Tether&\#x27;s accuracy claims have not been independently checked.
 
-**「可关注」** 可关注：Measure candidate-pool recall before reranking; on these coding-agent sets, BM25&\#x27;s top 30 missed 19%–33% of answers, so the reranker never saw them.
+**「可关注」** Watch: fast-gpu-asr reports 13,750 RTFx in English for the 0.6B model versus 4,216 in NeMo on one H100 at beam 4, but the post publishes no WER per GGUF quantization level, leaving the on-device 4-bit trade-off unmeasured.
 
-**Tags**: `#memory`, `#eval`, `#coding-agent`, `#harness`
+**Tags**: `#speech-recognition`, `#asr`, `#on-device`, `#gguf`, `#model-release`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Anthropic 多智能体治理研究](https://www.anthropic.com/research/multi-agent-governance) ⭐️ 8.3/10
+### [CUGA 增加事件触发与聊天通道](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up) ⭐️ 6.8/10
 
-Anthropic published a research post on December 9, 2026, laying out five classic collective-failure modes for multi-agent systems and saying it has observed four of them internally. One internal incident hit a shared hourly GitHub API limit in 23 of 24 hours, leaving the limit used up for 31% of the day and rejecting all requests, including code-merge attempts. In a scoped reproduction, Opus 5.5 merged 20% of urgent fixes within 10 simulated minutes and completed 33% of reviews correctly; prescriptive &quot;clear rules&quot; raised urgent merges to 100% and correct reviews to 80%, while property rights, self-governance, and a $1-per-call charge produced weaker or mixed results. The post says targeted prescriptive directions worked best and incentive-based interventions such as money and peer sanctions often fell flat, but the excerpt gives no full experimental data, code, or benchmark, and the clear-rules result relied on a baseline policy known in advance.
+IBM Research 在 Hugging Face 博客 12 月 9 日发文，介绍 CUGA 的 Events 与 Channels：Events 按 CRON、PUSH（42 个内置触发器或任意 webhook）和 POLL 启动 agent，Channels 把结果发回 Discord、Slack、Telegram 或 WhatsApp 的原提问线程。示例 GitHub Watcher 只读监控 CUGA 仓库，由 3 个 YAML 文件和一个小工具组成，所有子 agent 跑 gpt-oss-120b on watsonx.ai；无变化检查低于 2 秒，POLL 预检 1.5 秒找到两处变更且不调用 LLM，feed 帖约 1 分钟。demo 只用单个用户的只读 GitHub token，token 过期即停；文中没有基准、评测或生产 trace，企业部署的一小时 GitHub App token、SSO 与审计仅以对照表描述。
 
-rss · Anthropic Research · Dec 9, 00:00
+rss · Hugging Face Blog · Dec 9, 17:04
 
-**「为什么重要」** The failure is systemic: agents acting sensibly on a shared quota can still degrade the group outcome, which makes orchestration and evaluation a governance problem, not only a model-capability problem. The evidence is limited to Anthropic&\#x27;s internal systems and controlled reproductions, so the external impact is not established.
+**「为什么重要」** 把触发、去重、密钥和投递放在模型之外，事件层还能套在非 CUGA agent 前面，这比再写一段提示词更接近常驻 agent 的 harness 问题。企业迁移中的组织身份、SSO 和逐次运行审计尚未给出部署证据，当前只能视为设计说明。
 
-**「可关注」** 可关注：Targeted, prescriptive directions were the best-performing intervention in Anthropic&\#x27;s reproduction, but the result depended on a baseline policy known in advance; treat it as a constraint to test, not a general recipe.
+**「可关注」** 可关注：在触发层做真实性校验、去重和密钥隔离，并让 POLL 预检在无变化时不调用模型；demo 的 1.5 秒检查就未经过 LLM。
 
-**Tags**: `#orchestration`, `#eval`, `#multi-agent`
+**Tags**: `#orchestration`, `#observability`, `#coding-agent`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [RSI-Exam 1.0: Benchmarking Recursive Self-Improvement](https://huggingface.co/papers/2612.12838) ⭐️ 7.0/10
+### [Datasette 插件本地跑 Qwen 模型](https://simonwillison.net/2026/Dec/9/running-local-llms/) ⭐️ 6.5/10
 
-RSI-Exam 1.0 is a benchmark posted to Hugging Face Daily Papers \(69 upvotes\) that tests whether coding and research agents can improve a method that already works, such that the gain holds on unseen inputs. It contains 80 research tasks across six domains, split into 35 public and 45 private tasks, with up to 12 hours per task. The agent sees a self-check on visible inputs while it iterates; a separate verifier then executes the final method. The supplied abstract reports no results, no failure analysis, and no visible code or artifact link.
+Simon Willison 在 Advent Day 9 视频中演示了新插件 datasette-llama-server：它拉起一个 llama.cpp 的 \`llama-server\` 子进程，托管本地模型，再经 Datasette Agent 提问。演示用到 Qwen 3.5 4B（2.7 GB）和 Qwen 4 35B-A3B（58.8 GB）两个模型，任务是查数据、答问题，并用 Datasette Apps 搭一个自定义仪表盘。模型装好后全程可离线运行。启动命令基于 \`uvx\`，带 \`datasette-apps\`、\`datasette-llama-server-mac\`、\`datasette-agent\` 三个插件和一份随包的 \`llama-server\`；示例库 \`content.db\` 可从 datasette.io 下载。帖子只给了视频和仓库链接，没有吞吐、首字延迟或评测数据。
 
-rss · Hugging Face Daily Papers · Dec 9, 00:00
+rss · Simon Willison · Dec 9, 23:56
 
-**「为什么重要」** Existing evaluations mostly ask whether an agent can complete a task from a specification, leaving open whether it can raise a metric on inputs it can see without breaking on ones it cannot. The public/private split plus a held-out verifier turns that gap into something measurable. No baseline pass rates are published yet, so how hard the benchmark actually is remains unverified.
+**「为什么重要」** 把本地模型接进 agent 工具链，通常卡在服务进程和插件胶水这一层；这个插件把它压成一条可复现的 \`uvx\` 命令，并给出两个具体权重大小的对照。是否好用尚缺量化证据。
 
-**「可关注」** Watch for: the pairing of a visible-input self-check with a separate held-out verifier is a harness pattern reusable in any agent loop that optimizes against its own metric; without published scores, the cost of the 12-hour-per-task budget is still unknown.
+**「可关注」** 可关注：用 \`llama-server\` 子进程托管本地权重、由上层插件负责提示与工具调用，这条路子对离线场景可行；但 58.8 GB 的 Qwen 4 35B-A3B 对显存和加载时间的要求，材料里没有交代。
 
-**Tags**: `#eval`, `#coding-agent`, `#orchestration`, `#harness`
+**Tags**: `#local-llm`, `#agent-tooling`, `#llama.cpp`, `#datasette`, `#offline-agents`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [Dharma-AI 在单台 GB10 工作站上同时服务四个本地模型](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx) ⭐️ 6.8/10
+### [Spec2Repo: 150 tasks, five languages, spec-only repo builds](https://huggingface.co/papers/2612.13254) ⭐️ 6.5/10
 
-Dharma-AI 发布了一份 hackathon 报告，这场活动由 Lenovo 和 NVIDIA 在 11 月 28–29 日于 Lenovo 工厂举办。五名工程师在一台 ThinkStation PGX 上工作（NVIDIA GB10 Grace Blackwell，128 GB 统一内存），训练了两个小模型，量化了两个模型，同时服务四个模型进行推理，并设置了两条连续学习循环，在一夜之间对已训练的模型更新了四次。演示面向受监管公司的数据外泄问题：每一页请求会按敏感性分类（不敏感 / 可匿名化 / 不可匿名化），可匿名化的文本只以占位符形式离开机器，难度分级把简单任务留在本地 Nemotron 上，中等任务送到 Claude Sonnet，复杂任务送到 Claude Opus。网关是基于 PGX 的 FastAPI 服务，使用 Anthropic Messages 格式，并带有一个 OpenAI 格式转换的桩，团队将其描述为通向 Codex 等 harness 的路径。所提供的内容在 OCR 模型部分之后被截断，因此训练运行、量化步骤，以及服务四个模型时的吞吐或延迟数字都缺失。
+Spec2Repo, posted to Hugging Face Daily Papers on 2026-12-10, is a benchmark of 150 tasks across five programming languages in which coding agents generate a software repository from a behavioral specification, starting from an empty workspace and making the design decisions themselves. Correctness is checked with a test suite of 16,597 unit tests. The authors frame it against existing repository-level code-generation benchmarks that hand the agent a module layout or function signatures and types, or that verify submissions against a reference solution. The supplied material is the abstract only: no scores, no baselines, no linked code or data. It had 28 upvotes at digest time.
 
-rss · Hugging Face Blog · Dec 9, 19:14
+rss · Hugging Face Daily Papers · Dec 10, 00:00
 
-**「为什么重要」** 报告记录了一个可用的路由层，决策做在数据边界上，而不是把所有内容都塞进单个模型：逐页敏感性检查会决定整个请求是否允许离开，Redis 占位符库在答案返回后于 1–2 ms 内还原真实值。系统采用故障关闭策略：如果匿名化组件、占位符库或本地模型不可用，用户会收到错误，绝不会静默回退到云端。这仍只属于 hackathon 规模，且只针对一种硬件配置，尚未形成产品。
+**「为什么重要」** Removing the module layout and signatures from the input moves repository structure from the prompt into the agent&\#x27;s own decisions, so the benchmark scores design choice as well as code correctness. Whether current agents separate on it is unverified here, since the abstract reports no results.
 
-**「可关注」** 可关注：按页分类加按请求路由的拆分方式——只要有一页不可匿名化，整个请求就会留在本地——以及团队明确称为 Codex 类 harness 互操作路径的 OpenAI 格式桩。
+**「可关注」** Worth watching: 16,597 unit tests over 150 tasks works out to roughly 110 tests per task, so the unit-test-only validation judges behavior the specification states, not the file and module boundaries the agent invents — a gap to keep in mind when reading any future pass rates.
 
-**Tags**: `#local-inference`, `#small-language-models`, `#quantization`, `#continuous-learning`, `#orchestration`
+**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#software-generation`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [Anneal：Lean 4 验证 Rust 程序](https://github.com/google/anneal) ⭐️ 6.0/10
+### [Dharma-AI 单台 GB10 同跑四个模型](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx) ⭐️ 6.3/10
 
-Google 在 GitHub 发布 Anneal，用 Lean 4 对 Rust 程序做形式化验证；HN 讨论中，开发者 joshlf\_ 确认这次公开早于原计划。当前 alpha 的规格写在 Lean 模块中，与 Rust 源码分离，并附带 tools/anneal-spec/ 下的 Rust 语法 lowering 工具，该工具标注为 untrusted。内联 Rust 规格语法仍在路线图。材料没有给出基准、证明规模或与 coding agent/工具链的集成细节，可用性尚未证实。
+Dharma-AI 五人参加 Lenovo 与 NVIDIA 在 11 月 28–29 日举办的黑客松，用一台搭载 GB10 Grace Blackwell、128 GB 统一内存的 ThinkStation PGX，训练两个模型、量化两个、同时推理四个，并让两条持续学习回路在夜间把模型更新四次。链路是跑在本机的 FastAPI 网关，按 Anthropic Messages 格式对外；逐页判定敏感级别，只要有一页不可匿名化，整个请求留在本地，其余按复杂度把简单任务交给本地 Nemotron、中等交给 Claude Sonnet、复杂交给 Claude Opus，占位符与真值的映射存在本机 Redis，回填耗时 1–2 ms。作者称 DharmaOCR 在自家巴西文档基准上得 0.925，对比 Claude Opus 4.6 的 0.833。节选在 VocabX 分词器一段中断，文中承诺的训练、量化与四模型并发实测数字尚未出现，黑客松年份也未写明。
 
-hackernews · droidjj · Dec 9, 03:30 · [Discussion](https://news.ycombinator.com/item?id=50818064)
+rss · Hugging Face Blog · Dec 9, 19:14
 
-**「为什么重要」** 今天可看的点：HN 讨论把 Rust 形式化验证与 LLM/agent 辅助证明、等价性检查放进同一条工作流；但 Anneal 仍是 alpha，材料未提供证明规模、性能基准或 agent 集成，影响目前限于形式化方法工具链。
+**「为什么重要」** 对做 harness 的人，这套做法把「什么内容可以出网」做成网关侧的逐页策略，并让客户端把它当成模型端点直接指过去，员工侧无需改动；网关已带 OpenAI 格式的转换桩，作者点名指向 Codex 一类 harness。已发生的是单机跑通四个模型并发与两次夜间更新；吞吐、延迟与量化的实际收益目前没有公开数字。
 
-**「可关注」** 可关注：Anneal 当前 alpha 将规格与 Rust 源码分离，内联规格语法尚未提供定义；接入前要确认规格语言如何表达入口/出口条件、循环不变式和结构体不变式，以及证明工作由谁承担。
+**「可关注」** 可关注：占位符回填只花 1–2 ms，成本大头在逐页敏感度判定与 OCR——每页一次决策调用，会话又是增量处理、只匿名化新增内容，这两处直接决定网关的尾延迟。
 
-**「评论」** 讨论里有人追问 Anneal 与 Aeneas 的对比，也有人分享用 LLM 写可证明等价的程序、以及在 Lean 4 中做 SQL 形式化验证的尝试。Animats 则指出外置规格的关键缺口：找不到内联规格语言的定义，入口/出口条件、循环不变式等设计问题未展开。
-
-**Tags**: `#formal-verification`, `#rust`, `#lean4`, `#coding-agent`, `#toolchain`
+**Tags**: `#local-inference`, `#quantization`, `#continual-learning`, `#model-serving`, `#edge-hardware`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [Armil：可验证的递归自我改进](https://huggingface.co/papers/2612.11567) ⭐️ 5.5/10
+### [WeMM-Embedding-Omni: omnimodal embeddings from 0.9B to 35B-A3B](https://huggingface.co/papers/2612.15097) ⭐️ 6.0/10
 
-Armil 于 2026-12-09 登上 Hugging Face Daily Papers（70 个赞），提出一套可验证递归自我改进（VRSI）方案：自托管优化器改写自己的执行栈，每一版只有在 Aritheia 完成独立操作员验证、并由 Armil 的自动控制器批准后才继续推进。摘要称 DeepSeek V4.1 Flash 跑在自己的八卡服务栈上并自主改进该栈，累计 11 个晋级版本，同时守住 1M token 上下文。它给出的失败模式是：只看聚合指标做晋级门禁，会放过静默数值错误，污染基线并堵死后续修复。目前仅有摘要，没有代码、基准、trace 或第三方验证，正文在「Throughp」处截断。
+Hugging Face Daily Papers surfaced WeMM-Embedding-Omni \(paper 2612.15097, published 2026-12-10, 43 upvotes\), a family of universal omnimodal embedding models spanning 0.9B to 35B-A3B with flexible output dimensions. The models take text, images, visual documents, standalone audio, and native audio-visual video, including arbitrarily interleaved inputs, and are trained in three stages: large-scale omnimodal alignment, curated multi-teacher distillation, then joint training that folds closed-set decision tasks into the same bi-encoder. The authors report the 35B-A3B variant reaching 65.4 on MMEB-v3, described as surpassing all prior results. The supplied excerpt is truncated mid-sentence, the score is author-reported, and no code or reproducibility details appear in the material.
 
-rss · Hugging Face Daily Papers · Dec 9, 00:00
+rss · Hugging Face Daily Papers · Dec 10, 00:00
 
-**「为什么重要」** 值得看的是门禁本身：每版晋级前插入独立验证，而不是设一个聚合分数阈值。这一点对任何允许模型改动自身 runtime 的 harness 都通用。11 个版本、1M 上下文的结果仍只是摘要里的说法，未见复现或独立核验。
+**「Why it matters」** Agent retrieval and memory layers usually bolt separate encoders onto each modality; a single embedding space over interleaved text, image, audio, and video would collapse that plumbing into one index. Whether the reported MMEB-v3 number holds under independent evaluation is not established by the supplied material.
 
-**「可关注」** 可关注：晋级门禁若只认聚合指标，静默数值漂移会变成新基线并锁死后续修复——这是摘要自己点出的失败模式，尚未有公开证据展示其规模。
+**「What to watch」** Worth noting: the third training stage puts closed-set decision tasks into the same bi-encoder as retrieval, so scoring and ranking share one model rather than a separate classifier head — a design worth comparing against your own retrieval-plus-rerank split once code or weights are available.
 
-**Tags**: `#orchestration`, `#eval`, `#observability`, `#harness`
+**Tags**: `#eval`, `#memory`, `#retrieval`, `#multimodal`, `#embeddings`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [Sophon-Realtime v2 论文](https://huggingface.co/papers/2612.12517) ⭐️ 5.5/10
+### [OpticsLab benchmark tests agents on optics experiments](https://huggingface.co/papers/2612.13082) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 于 2026-12-09 收录论文《Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model》，介绍 Sophon-Realtime v2：单个 27B 模型在一块 GPU 上同时承担实时播报与私下推理。模型先判断用户是否说完，再按“主播/制片人”分工逐句输出，并把“何时可提交答案”单独设为策略：主播可自由说话，但不得给出结论或数字。材料目前只有摘要片段，提交策略在“数字”处截断，也没有评测数据、代码或生产 trace；页面显示 51 个赞。
+Hugging Face Daily Papers listed OpticsLab \(paper 2612.13082, published 2026-12-10\), an interactive benchmark that tests whether LLM agents can run tabletop optics experiments. The simulator is a fast four-layer forward-physics engine covering geometric routing, wave propagation, light–matter interaction and detection; tasks are framed as noisy and budget-constrained, with answers expected to come with an error bar covering the truth. The supplied text is a truncated abstract: no code, repository, dataset or quantitative results are given. The listing shows 40 HF upvotes, which is a popularity signal only.
 
-rss · Hugging Face Daily Papers · Dec 9, 00:00
+rss · Hugging Face Daily Papers · Dec 10, 00:00
 
-**「为什么重要」** 它把实时语音助手的首响时延与深度推理冲突摆到架构层：先开口，再按已到达的推理逐句说。可验证的评测与工程细节尚未给出，因此影响仍停留在设计思路，而非已证实的性能收益。
+**「Why it matters」** The stated goal is to move agent evaluation from argument quality to bench work: imperfect instruments, a finite budget, and reporting that survives an error bar. That framing is directly relevant to eval design, although nothing in the excerpt shows whether the benchmark actually separates models.
 
-**「可关注」** 可关注：把“何时开口”和“何时提交结论”拆成两个决策点，并显式约束后者；论文用主播/制片人分工承载这一约束。材料未给出完整策略与评测。
+**「Watch for」** Watch for: the budget- and noise-constrained task design, which makes the reported error bar part of what is scored rather than a single final answer.
 
-**Tags**: `#voice-agent`, `#full-duplex`, `#orchestration`, `#realtime-inference`, `#reasoning`
+**Tags**: `#eval`, `#agent-benchmark`, `#scientific-agents`, `#simulation`, `#orchestration`
+
+---
+
+<a id="item-agent-engineer-8"></a>
+### [TWMI-Bench 多图视觉智能体基准](https://huggingface.co/papers/2612.13699) ⭐️ 6.0/10
+
+Hugging Face Daily Papers 于 2026-12-10 收录 TWMI-Bench，一个面向多图协同的主动视觉智能体基准。摘要称其包含 1,349 个人工校验任务、八个能力类别，按三个难度层级及强/弱图间依赖分层；十款代表性 MLLM 在 Direct、Tool、Tool Search、Code 四种协议下评测。现有材料仅含摘要，未提供代码、排行榜、逐模型结果或失败分析。论文将缺口指向此前评测多聚焦单张主图、固定小工具集和刚性过程监督。
+
+rss · Hugging Face Daily Papers · Dec 10, 00:00
+
+**「为什么重要」** 它把多图工具协同设为显式评测目标，并用四种协议区分直接作答、工具调用、工具搜索和代码执行；但没有结果，基准难度与区分度尚未验证。
+
+**「可关注」** 可关注：Direct、Tool、Tool Search、Code 的协议拆分，可用于检验 agent harness 在固定工具集与工具检索之间的取舍，不过当前尚无结果可支撑结论。
+
+**Tags**: `#eval`, `#orchestration`, `#tool-use`, `#multimodal`, `#benchmark`
+
+---
+
+<a id="item-agent-engineer-9"></a>
+### [Theta 以神经网络权重为训练对象](https://weightspacelabs.ai/theta/) ⭐️ 5.5/10
+
+Theta 由 Weight Space Labs 发布，条目称其直接以神经网络权重为训练对象，该条目于 2026-12-09 发布到 Hacker News。现有材料没有给出技术论文、代码、基准或规模测试结果，无法核验实际效果。评论主要质疑两点：把变分自编码器称作“基础模型”是否准确，以及方法在 3B 以上模型是否仍然有效。对 agent/harness 工程师，目前没有可直接复用的接口、评测或训练细节。
+
+hackernews · goatley · Dec 9, 14:59 · [Discussion](https://news.ycombinator.com/item?id=50823377)
+
+**「为什么重要」** 它把训练对象从文本语料移到网络权重，命名和规模适用性又在评论中受到质疑。这类主张若成立，会触及训练与评测的边界；但目前只有第一方页面和讨论，没有可复现证据。
+
+**「可关注」** 可关注：评论把 Theta 与 VAE、权重空间编程并置，并报告 35B 模型上的尝试未见明显收益；在缺少 3B 以上规模测试和基准前，不宜把权重空间训练当作已验证的替代路径。
+
+**「评论」** 评论分歧集中在命名和规模：有人追问 VAE 为何被称作基础模型，也有人报告权重空间编程在 35B 上不如 0.8B 小模型。另有评论贴出快速开始片段，其中只展示 Qwen3-Embedding-8B 的 embedding 调用，没有展示 Theta 的训练接口。
+
+**Tags**: `#weight-space`, `#model-training`, `#eval`, `#research`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [Anthropic ships async tools in Messages API](https://claude.com/resources/articles/async-tools) ⭐️ 8.3/10
+### [OpenAI and Moonshot add ChatGPT safety warnings](https://openai.com/index/violence-interventions-in-chatgpt) ⭐️ 8.3/10
 
-Anthropic launched async tools, generally available in the Messages API, and also available in Claude Managed Agents, which is in public beta. With async tools, the application tells Claude a tool result is coming later, so Claude keeps working on other parts of the task while a build or test run finishes, then picks the result up when it arrives. Existing tool definitions stay in place, and developers choose call by call which results to defer. The capability requires Claude Opus 4.8 or newer, and is limited to the Messages API on Claude Models on Google Cloud \(Google managed\) and Microsoft Foundry.
+OpenAI said it is working with Moonshot to strengthen ChatGPT safeguards against violence-related harm. The company described two measures: in-chat warnings and temporary account pauses, intended to enable earlier intervention. The announcement gives no trigger criteria, rollout scope, or comparison with existing enforcement.
 
-rss · Claude Blog · Dec 9, 00:00
+rss · OpenAI Blog · Dec 9, 18:00
 
-**「Why it matters」** Tool-call latency has been a hard serialization point for agent loops: one slow call stops everything behind it. Deferring a result turns that wait into schedulable work, which changes how harnesses order long-running tests, dataset analysis, and multi-document search.
+**「Why it matters」** The update puts a user-facing warning and an account-level pause into the same safety flow. The supplied post does not detail how often these interventions fire or how they affect false positives.
 
-**「What to watch」** 可关注：harnesses now need to track deferred tool calls explicitly — keeping the existing tool definitions, deciding per call whether to return a result now or later, and delivering it when the work finishes.
+**「Watch for」** Watch for: the trigger threshold that moves a ChatGPT session from an in-chat warning to a temporary account pause; the post does not specify it.
 
-**Tags**: `#product`, `#lab`, `#agent`, `#api`
+**Tags**: `#policy`, `#product`, `#lab`
 
 ---
 
 <a id="item-ai-daily-2"></a>
-### [ADK for Kotlin 2.0 发布](https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/) ⭐️ 8.3/10
+### [Mazda and OpenAI explore AI agents for car design](https://openai.com/index/mazda-openai-automotive-design-astra) ⭐️ 6.8/10
 
-Google 发布 ADK for Kotlin 2.0，核心是图工作流：用 Kotlin DSL 把 LlmAgent、普通函数、工具和子工作流编成节点图，交给 Runner 执行。相对 1.0，2.0 新增双向实时流、环境、OpenTelemetry 追踪和更广的模型支持，并给出 26 个示例及一一对应的 Java 互操作版本。公告称图引擎支持并发 fan-out/fan-in、JoinNode、重试和 requestInput 人工审批；Spring Boot WebFlux 示例用 SSE 推送节点进度。原文摘录被截断，未列出“更广的模型支持”具体覆盖哪些模型。
+OpenAI published a brief item saying Mazda is exploring AI agents for automotive design. The described work uses simulations to test crash components, improve aerodynamics, and inform future research. The post names Astra in its title but does not explain it, report results, or give deployment scope, model details, or metrics.
 
-rss · Google Developers AI · Dec 9, 00:00
+rss · OpenAI Blog · Dec 9, 16:00
 
-**「为什么重要」** 对做 coding agent / harness 的人，重点是把确定性业务规则、LLM 路由和人工检查点放进同一张可执行图：ClassifierNode 负责多路或阈值分类，节点直接传值，重试与暂停由引擎处理，不靠 prompt 约束。它把“模型决定下一步”与“代码保证边界”分开，面向需要显式约束的生产服务。
+**「Why it matters」** The item points at AI agents inside engineering simulation work, including crash components and aerodynamics. It does not show whether that work is faster, cheaper, or more accurate.
 
-**「可关注」** 可关注：图引擎把重试、人工审批和分类路由做成节点配置，不靠 prompt 约定；原文未列出更广模型支持的具体清单。
+**「What to watch」** Watch for follow-up detail on the simulation stack, the agent&\#x27;s role, and validation; this post provides none.
 
-**Tags**: `#product`, `#open-source`, `#industry`
-
----
-
-<a id="item-ai-daily-3"></a>
-### [OpenAI、Moonshot 合作预防暴力](https://openai.com/index/violence-interventions-in-chatgpt) ⭐️ 7.8/10
-
-OpenAI 在 2026 年 12 月 9 日宣布与 Moonshot 合作，加强 ChatGPT 的安全防护。双方将在对话内加入更早的警告，并临时停用账号，目标是预防与暴力相关的伤害。公告未给出时间表、覆盖范围、上线细节或效果数据。
-
-rss · OpenAI Blog · Dec 9, 18:00
-
-**「为什么重要」** 这是 OpenAI 官方发布的安全策略更新，干预点前移到对话内，并引入临时停号。材料未说明触发条件与误伤处理，实际效果仍待观察。
-
-**「可关注」** 可关注：对话内警告和临时停号如何落地；公告未给出时间表、覆盖范围、上线细节或效果数据。
-
-**Tags**: `#policy`, `#product`, `#lab`, `#industry`
-
----
-
-<a id="item-ai-daily-4"></a>
-### [OpenAI 估算 AI 查询资源消耗](https://openai.com/index/how-much-water-and-electricity-does-ai-use) ⭐️ 7.8/10
-
-OpenAI 博客称，一项新研究估算了回答 ChatGPT 与 Codex 查询所消耗的能源、水和排放。博客引导读者查看研究结果、方法和局限。提供的材料没有给出具体估算值，也没有交代研究覆盖的时间、地区和核算口径，因此无法据此判断单次查询的资源强度。
-
-rss · OpenAI Blog · Dec 9, 09:00
-
-**「为什么重要」** 回答 ChatGPT 与 Codex 查询的能源、用水和排放，直接关系到推理成本与环境披露口径。当前材料只说明研究覆盖这些指标，尚未给出可比较的数值，阅读时应先看方法和局限。
-
-**「可关注」** 可关注：研究公布的方法与局限，尤其是它如何界定能源、用水和排放的核算边界。
-
-**Tags**: `#industry`, `#lab`, `#product`
-
----
-
-<a id="item-ai-daily-5"></a>
-### [Claude Enterprise adds Microsoft Purview label blocking](https://claude.com/resources/articles/microsoft-purview-sensitivity-labels) ⭐️ 7.8/10
-
-Claude Enterprise now honors Microsoft Purview sensitivity labels \(MIP\). Admins connect their Microsoft Entra tenant in Organization settings and pick which labels to block; Claude then refuses to act on labeled files and email inside the Microsoft 365 connector and the Claude add-ins for Excel, PowerPoint, Word and Outlook, with one label list covering both. File checks through inference hooks are in beta and let an organization&\#x27;s own data security tools allow or deny an attachment by label or content before it is stored or passed to Claude, and labels read from uploaded Word, Excel, PowerPoint and PDF files now appear as a new field on upload events in the Compliance API Activity Feed. The security center is generally available, while connector visibility in the Admin API and Compliance API is in beta. Label blocking is GA, the other three items are beta with availability varying by organization, and Anthropic notes that label blocking depends on the labels Microsoft reports, does not cover all files or surfaces, and does not change anyone&\#x27;s access in Microsoft 365.
-
-rss · Claude Blog · Dec 9, 00:00
-
-**「Why it matters」** Enterprises can extend the classification scheme they already apply to files and email onto how employees use Claude, rather than maintaining a separate policy set.
-
-**「What to watch」** Worth watching: file checks are off by default for existing inference hook customers, and sending file content is a separate setting, so a label check can run without transmitting the file itself.
-
-**Tags**: `#product`, `#industry`, `#policy`, `#enterprise`
-
----
-
-<a id="item-ai-daily-6"></a>
-### [Claude Explore beta shares artifacts](https://claude.com/resources/articles/explore-artifacts) ⭐️ 7.8/10
-
-Anthropic launched a beta Explore page for Claude artifacts on web and desktop. Team and Enterprise customers get a company page for artifacts coworkers share, while a public page can be browsed without logging in. Users can open a shared artifact or choose “Make your own” for a private copy to modify with Claude; Klaviyo says its teams made more than 7,000 artifacts this year. Enterprise access is off by default, the public page is unavailable in the EU and UK, and Explore is not yet available to HIPAA-ready organizations.
-
-rss · Claude Blog · Dec 9, 00:00
-
-**「为什么重要」** Shared artifacts become reusable starting points instead of one-off links, which can reduce duplicate dashboards and internal tools. The limits are access-scoped: a company page shows only artifacts the viewer can already open, and a coworker’s copy may include the original’s files and saved data they can see.
-
-**「可关注」** Watch: artifact copy and sharing controls—private copies, inherited files and saved data on team copies, no saved data from public-page copies, and admin removal—since Anthropic says it has not verified everything artifacts do.
-
-**Tags**: `#product`, `#lab`, `#enterprise`, `#collaboration`
+**Tags**: `#industry`, `#product`, `#lab`
 
 ---
 {% endraw %}
