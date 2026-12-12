@@ -6,201 +6,181 @@ lang: en
 ---
 
 {% raw %}
-> From 188 items, 11 important content pieces were selected
+> From 189 items, 10 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [pydantic-ai v2.81.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [OpenCode cli-rs-v0.1.0-preview.6 preview ships subagent popup](#item-harness-arch-2) ⭐️ 7.3/10
-3. [google/adk-go v1.11.0 发布](#item-harness-arch-3) ⭐️ 5.8/10
-4. [Cloudflare open-sources Infire inference engine](#item-harness-arch-4) ⭐️ 5.8/10
+1. [pydantic-ai v2.81.0 Release](#item-harness-arch-1) ⭐️ 7.3/10
+2. [OpenCode native Rust CLI preview.6 adds subagent popup](#item-harness-arch-2) ⭐️ 6.8/10
+3. [google/adk-go v1.11.0 发布](#item-harness-arch-3) ⭐️ 6.3/10
+4. [Cloudflare open-sources Infire, a Rust inference engine](#item-harness-arch-4) ⭐️ 5.8/10
 
 **AI Agent Engineer**
-1. [Cloudflare open-sources Infire, a Rust inference engine](#item-agent-engineer-1) ⭐️ 6.8/10
-2. [OpenAI 发布 GPT-6.3 Astra](#item-agent-engineer-2) ⭐️ 6.5/10
-3. [SearchEvo 拆七层 harness 做递归自改进](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [Search-Engine Bench：47 项搜索任务评测编程 Agent](#item-agent-engineer-4) ⭐️ 6.0/10
+1. [OpenAI 发布 GPT-6.3 Astra](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [Cloudflare open-sources Infire, a Rust inference engine](#item-agent-engineer-2) ⭐️ 6.8/10
+3. [Search-Engine Bench：47 项任务评测编程智能体](#item-agent-engineer-3) ⭐️ 6.5/10
+4. [SearchEvo 拆七层搜索 harness](#item-agent-engineer-4) ⭐️ 6.0/10
 5. [datasette-graphql 3.2a0 adds Datasette Agent tools](#item-agent-engineer-5) ⭐️ 5.8/10
 
 **AI Daily**
-1. [OpenAI announces GPT-6.3 Astra as flagship](#item-ai-daily-1) ⭐️ 7.8/10
-
-**AI Deals**
-1. [腾讯云双 12：.xyz 域名与 58 元轻量服务器](#item-ai-deals-1) ⭐️ 5.0/10
+1. [MInfoVisQA：24 语种图表题考 25 个模型](#item-ai-daily-1) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [pydantic-ai v2.81.0 发布](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0) ⭐️ 7.8/10
+### [pydantic-ai v2.81.0 Release](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0) ⭐️ 7.3/10
 
-pydantic-ai 发布 v2.81.0（2026-12-11）。新增 \`BedrockAgentCoreSandbox\`，在 Amazon Bedrock AgentCore Code Interpreter 会话中运行 \`Coder\`、\`Shell\`、\`FileSystem\` 等 harness 能力；加入 \`workspace.untrusted\_paths\`，让 vendored 代码和 git submodule 在可信 Pax 目录中不具权限。\`ReportToolErrors\` 把工具异常报告给模型，Pax 公开完整 idle check 供 supervisor 安全重启会话，\`ConversationSearch\` 可接 \`SearchableHistorySource\` 搜索自建索引。版本为常规 minor，release notes 未列 breaking change。
+pydantic-ai v2.81.0 ships harness and runtime changes: \`ReportToolErrors\` reports tool exceptions to the model, Pax publishes an idle check so a supervisor can restart a session safely, and \`ConversationSearch\` accepts a \`SearchableHistorySource\` that queries its own index. The release adds \`workspace.untrusted\_paths\`, which strips authority from vendored code and git submodules inside a trusted Pax folder, and a \`BedrockAgentCoreSandbox\` workspace that runs \`Coder\`, \`Shell\`, \`FileSystem\`, and other harness capabilities inside an Amazon Bedrock AgentCore Code Interpreter session. The release notes do not include a breaking-change section.
 
 github · dsfaccini · Dec 11, 18:51
 
-**「设计要点」** 沙箱后端统一到 \`Workspace\` 抽象，\`BedrockAgentCoreSandbox\` 复用同一套 harness 能力；权限层用 \`untrusted\_paths\` 按路径收回信任，\`protected\_paths\` 则在 \`/permissions full\` 之外要求确认。历史检索从内置索引解耦为 \`SearchableHistorySource\`，\`SqliteIndexedHistorySource\` 通过 FTS5 查询 \`SqliteStepStore\`。
+**「Design Notes」** Harness capabilities can now avoid a separate \`LocalWorkspace\`: \`FileSystem\`, \`Shell\`, and \`Coder\` accept \`working\_dir=\`, while \`BedrockAgentCoreSandbox\` hosts the same capability set in a remote Code Interpreter session. Permissions split trusted project roots from \`workspace.untrusted\_paths\`, and \`protected\_paths\` on harness \`Permissions\` asks before the agent changes Pax&\#x27;s own settings outside \`/permissions full\`.
 
-**「改了什么」** 本版新增 Bedrock AgentCore 沙箱后端、\`untrusted\_paths\` 权限策略、工具异常回传模型、supervisor 可用的 idle check，以及可插拔的会话搜索历史源。\`FileSystem\`、\`Shell\`、\`Coder\` 可直接接收 \`working\_dir=\`，不再强制单独建 \`LocalWorkspace\`；Pax 的 \`/sandbox\` 改名为 \`/workspace\`。
+**「What Changed」** v2.81.0 adds model-visible tool-error reporting, a published idle-check hook for supervisor-driven session restarts, index-backed conversation search, an untrusted-path permission boundary, and a Bedrock AgentCore sandbox workspace. It also adds \`SqliteIndexedHistorySource\` over an FTS5 index, a disabled Playwright-backed \`browser\` built-in, and \`session\_scope=&\#x27;agent&\#x27;\` for reusing one \`CDPBrowser\` Chrome across runs.
 
 **Tags**: `#sandbox`, `#permissions`, `#tools`, `#runtime`, `#memory`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [OpenCode cli-rs-v0.1.0-preview.6 preview ships subagent popup](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.6) ⭐️ 7.3/10
+### [OpenCode native Rust CLI preview.6 adds subagent popup](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.6) ⭐️ 6.8/10
 
-anomalyco/opencode released cli-rs-v0.1.0-preview.6, a preview of \`opencode-native\` — a Rust terminal client that reuses the \`opencode\` TUI layout and talks to the same server, bundled here at \`opencode 2.5.1\` \(unchanged from preview.5\). The release replaces the inline subagent bottom drawer with a floating 4-tab popup \(\`Subagents\`, \`Shell\`, \`Scripts\`, \`Terminals\`\), adds live type-to-filter, \`space\` fold and a two-press \`ctrl+d\` deepest-first stop, and hoists permission prompts and forms from nested subagents at any depth. Only Linux x64 was tested; macOS, Windows and Linux arm64 artifacts are built the same way but untested, and there is no musl/Alpine build. Upgrades from preview.1–preview.4 need one manual unpack to get the built-in updater.
+\`opencode-native\` is a Rust terminal client for OpenCode that mimics the existing TUI and runs against the same bundled server \(\`opencode 2.5.1\`, unchanged from \`0.1.0-preview.5\`\). Preview.6 replaces the inline bottom drawer with a floating four-tab popup \(\`Subagents\`, \`Shell\`, \`Scripts\`, \`Terminals\`\) with arrow/Tab switching, space-to-fold, live type-to-filter, \`ctrl+f\` failed / \`ctrl+a\` all views, and two-press \`ctrl+d\` deepest-first stop. Child sessions now swap the prompt for a \`Parent › Title\` \(\`k/N\`\) breadcrumb plus a half-cell padded status/model bar, and permission prompts and forms hoist requests out of nested subagents at any depth. It is a preview: only Linux x64 was actually run, macOS/Windows/arm64 builds are signed but untested, and there is no musl/Alpine build. Upgrade in place with \`opencode-native update\`.
 
 github · github-actions\[bot\] · Dec 11, 19:49
 
-**「设计要点」** The client shares sessions, settings and a background server with the standard \`opencode\`, so both front ends can run against one process; version mismatch makes each restart the server with its own build, and an in-flight step may repeat. Script plugins now sit on upstream \`psychoscript 0.6.0\` with no forks, an idle Bun plugin host shuts down after 10 seconds, \`malloc\_trim\` runs off the UI thread, and \`Mount::draw\` no longer clones unchanged frames. Shutdown waits the full 11.5-second deadline before \`SIGKILL\`.
+**「Design notes」** The client keeps a single server shared with the classic TUI, so both can be used on the same sessions and settings; version skew between the two binaries makes each restart the server on start, which can replay the step a session was on. Nested subagent activity is surfaced by hoisting permission requests upward rather than rendering them in place, and the footer collapses background work into one priority pill.
 
-**「改了什么」** Versus 0.1.0-preview.5: the subagent drawer becomes a floating 4-tab popup with keyboard tab switching, folding, filtering \(\`ctrl+f\` failed, \`ctrl+a\` all\) and deepest-first stop; child sessions drop the prompt for a \`Parent › Title\` \(\`k/N\`\) breadcrumb plus a padded status/model bar, and the footer folds background work into one priority pill. Scroll and throughput fixes move footers to the terminal&\#x27;s last row, kill phantom blank bottom rows and \`tok/s\` spikes on burst delivery or hidden reasoning, and add a \`ctrl+b\` hint for running Code Mode script jobs. \`/connect\` now shows \`Connected &lt;name&gt; as &lt;label&gt;\` and unsupported CPUs get an explanation instead of a bare \`Illegal instruction\`.
+**「What changed」** Since preview.5: the subagent drawer became a unified floating popup with tab switching, filtering, and deepest-first stop; child sessions gained breadcrumb and status-bar chrome; script plugins moved to upstream \`psychoscript 0.6.0\` with no forks; an idle Bun plugin host shuts down after 10 seconds; \`malloc\_trim\` moved off the UI thread; shutdown now waits the full 11.5-second deadline before \`SIGKILL\`; unsupported CPUs report an explanation instead of a bare \`Illegal instruction\`.
 
-**Tags**: `#subagents`, `#permissions`, `#runtime`, `#tools`
+**Tags**: `#subagents`, `#permissions`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [google/adk-go v1.11.0 发布](https://github.com/google/adk-go/releases/tag/v1.11.0) ⭐️ 5.8/10
+### [google/adk-go v1.11.0 发布](https://github.com/google/adk-go/releases/tag/v1.11.0) ⭐️ 6.3/10
 
-google/adk-go v1.11.0 shipped on 2026-12-11 against v1.10.0, mostly backports with one feature: a \`remoteagent\` backport of \`DisallowEscalate\` \(\#2925\). Fixes include checking file URIs in A2A parts against a \`FileURIPolicy\` \(\#2903\), REST create-session event validation \(\#2482\), content-less event streaming on Agent Engine \(\#2870\), and a required \`user\_id\` on Agent Engine session and query methods \(\#2872\). \`parallelagent\` now stops sibling branches when a sub-agent escalates \(\#2858\), and the server checks caller file URIs on both REST and Agent Engine \(\#2924\). Toolchain moves to Go 1.26.11, and \`mcptoolset\` backports 401/403 response bodies on go-sdk v1.6.0.
+google/adk-go v1.11.0 was released on 2026-12-11. The release backports remoteagent DisallowEscalate and adds A2A file URI checks against a FileURIPolicy. It also validates REST create-session events, requires user\_id on Agent Engine session and query methods, and fixes content-less event streaming. Much of the release is backports and bug fixes rather than new architecture.
 
 github · adk-go-bot · Dec 11, 14:48
 
-**「设计要点」** File URI checks now sit on two entry points, the A2A part parser and the REST/Agent Engine server, both gated by a \`FileURIPolicy\`. Escalation is constrained per agent type: \`remoteagent\` can be told to disallow it, while \`parallelagent\` cancels sibling branches once a sub-agent escalates. Telemetry only emits tool content when capture is enabled.
+**「设计要点」** Remote-agent escalation is now bounded: DisallowEscalate is backported, and parallelagent stops sibling branches when a sub-agent escalates. Caller file URIs are checked against FileURIPolicy in A2A parts, REST, and Agent Engine.
 
-**「改了什么」** Relative to v1.10.0: remote agents gain the \`DisallowEscalate\` restriction, A2A parts and server-side caller URIs are validated against a \`FileURIPolicy\`, and Agent Engine session/query calls now require \`user\_id\`. The module also pins Go 1.26.11 and pulls \`mcptoolset\` onto go-sdk v1.6.0.
+**「改了什么」** Against v1.10.0, remoteagent gains the DisallowEscalate backport; A2A parts and REST/Agent Engine paths now check file URIs against FileURIPolicy. Agent Engine session and query methods require user\_id, and content-less event streaming is backported.
 
-**Tags**: `#runtime`, `#permissions`, `#a2a`
+**Tags**: `#permissions`, `#a2a`, `#runtime`, `#validation`
 
 ---
 
 <a id="item-harness-arch-4"></a>
-### [Cloudflare open-sources Infire inference engine](https://blog.cloudflare.com/open-sourcing-infire/) ⭐️ 5.8/10
+### [Cloudflare open-sources Infire, a Rust inference engine](https://blog.cloudflare.com/open-sourcing-infire/) ⭐️ 5.8/10
 
-Cloudflare open-sourced Infire, the Rust inference engine it built last year to raise throughput per GPU and cut the number of GPUs needed for the same workload without adding latency. The code is published as a reference implementation at github.com/cloudflareresearch/infire; Cloudflare states Infire is now a generation behind popular engines on newer-model and serving-feature support, and that it served its purpose as a research project. It supports Llama 4 Scout \(one routed expert per token, weights and compute spread across GPUs\) and Kimi K2.5 \(several routed experts combined per token, MLA attention caching a compact latent KV vector plus positional key per token\); Kimi K2.7 Code ran after weight loading alone because the architecture matched. On 8x H200 machines in an isolated setup, Cloudflare reports Infire reaching up to ~44% faster prefill and ~14% faster decode than SGLang 0.5.18 at higher concurrency levels.
+Cloudflare open-sourced Infire, its Rust inference engine, as a reference implementation at \`github.com/cloudflareresearch/infire\`. Infire was built to raise throughput per GPU so the same workload needs fewer GPUs; writing it in Rust gave the team control over batching, KV cache memory, and CUDA kernels. Cloudflare says the engine is now a generation behind popular engines on newer-model support and serving features, and that it served mainly as a research project. Measured against SGLang 0.5.18 on 8x H200 nodes in an isolated setup, Infire reached up to ~44% faster prefill and ~14% faster decode at higher concurrency. It also gained disaggregated prefill/decode serving, which Workers AI already runs in production.
 
 rss · Cloudflare AI · Dec 11, 14:00
 
-**「Design points」** Disaggregated prefill/decode splits into three servers: a router \(\`infire-server-router\`\), a prefill server \(\`infire-server --execution-mode=prefill\`\), and a decode server, with prefill on TP4/PP2 and decode on TP8/PP1 across dedicated 8x H200 nodes. The router takes OpenAI-compatible completion requests over HTTP, mints a request ID and a sampling seed unless the client supplies one, then forwards to both backends; the decode server independently tokenizes the prompt and sends destination info via \`PUT /prefills/&lt;request-id&gt;/destination\`, carrying the cache layout \(61 layers, 64 tokens per page, fp8\_e4m3, 2248704 bytes per page\) and Mooncake endpoints with per-rank physical page addresses. KV cache pages are preallocated and registered for RDMA at startup, then transferred over RDMA after prefill samples the first token. RDMA-capable NICs are required, and there is no application-layer authentication, so the prefill and decode servers must stay on a private network.
+**「Design notes」** Disaggregation splits into three servers: a router \(\`infire-server-router\`\) that takes OpenAI-compatible completion requests, mints a request ID and sampling seed, and fans out to both; a prefill server \(\`--execution-mode=prefill\`\) on TP4/PP2; and a decode server on TP8/PP1, each on dedicated 8x H200 machines. GPU memory for KV cache pages is preallocated and RDMA-registered at startup; the decode server re-tokenizes the prompt, computes page requirements, and PUTs destination layout to \`/prefills/&lt;request-id&gt;/destination\`, after which prefill ships the cache over RDMA. Model support tracks attention and MoE differences: Llama 4 Scout routes one expert per token, Kimi K2.5 combines several and uses MLA, caching a compact latent KV vector plus a positional key per token instead of full K/V per head.
 
-**Tags**: `#runtime`, `#inference-engine`, `#rust`, `#gpu`
+**Tags**: `#runtime`, `#memory`, `#open-source`, `#performance`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [Cloudflare open-sources Infire, a Rust inference engine](https://blog.cloudflare.com/open-sourcing-infire/) ⭐️ 6.8/10
+### [OpenAI 发布 GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) ⭐️ 7.0/10
 
-Cloudflare published a post on 2026-12-11 announcing that Infire, its Rust-based inference engine, is open-source at github.com/cloudflareresearch/infire as a reference implementation. Cloudflare says Infire is a generation behind popular engines on newer models and serving features, but reports internal benchmarks on Kimi K2.7 Code with 8x H200 GPUs: up to ~44% faster prefill and ~14% faster decode than SGLang 0.5.18 at higher concurrency, plus lower time to first token. The post details a disaggregated prefill/decode design with a router, prefill server, and decode server, RDMA transfer of preallocated KV-cache pages, and an explicit warning that disaggregation has no application-layer authentication and should stay on a private network. It also says engineers guided AI agents to tune GPU kernels by alternating code changes and benchmark runs; the benchmarks are Cloudflare&\#x27;s internal comparisons, and the excerpt does not show independent reproduction.
+OpenAI 发布 GPT-6.3 Astra：ChatGPT Plus、Pro、Business 的用量提到 6.2 的 3 倍，API 标准与 fast 模式提速 25%。官方自报 Terminal-Bench 4.1 高于 Gemini 4 Neon 和 Claude Fable 5.2，单任务成本为后者的十分之一；Artificial Analysis 仍把 Fable 5.2 Max 排高 1 分，并称 Astra 相对 6.2 的 2 分提升只多花约 4k 输出 token。Responses API 新增原生音频输入、\`video\_read\_call\` 客户端取帧工具，以及可设 \`deadline: 24h\` 的 persistent 推理模式。上述评测与能力描述多为厂商自报与二手转述，官方正文未随材料提供。
 
-rss · Cloudflare Engineering · Dec 11, 14:00
+hackernews · sfkgtbor · Dec 11, 18:57 · [Discussion](https://news.ycombinator.com/item?id=50857431)
 
-**「为什么重要」** It exposes concrete design choices for agent and harness engineers to inspect: multi-GPU MoE and MLA support, KV-cache page layout, RDMA transfer, and prefill/decode disaggregation. The post also says the Workers AI Llama 4 deployment did not use Infire and that Infire lags on newer models, so the release is a research reference, not evidence of production adoption.
+**「为什么重要」** 长时推理与客户端取帧把会话拉长到跨多次工具调用，harness 要管住 deadline、token 预算和帧数据回调，这些接口今天就能验证。排名是否真的易主，第三方数据还没给出结论。
 
-**「可关注」** 可关注：Infire&\#x27;s disaggregated design preallocates KV-cache pages and registers them for RDMA, and the post explicitly says there is no application-layer authentication; private-network isolation is part of the serving contract.
+**「可关注」** 可关注：\`persistent\` 必须显式写 deadline，24h 档更贵且评论称并非总是更好，先在长探索任务上做对比再决定是否进默认链路。
 
-**Tags**: `#inference-engine`, `#rust`, `#gpu-serving`, `#memory`, `#orchestration`
+**「评论」** 评论称写作清晰度、影音生成、意图理解和「偷懒」都有改善，也有人用一个 HTML 小游戏测试说各家用例已饱和，只能看年内进度。分歧最大的是可观测性：有人抱怨每 40 秒只给三个词的推理标题，看不出模型为何走偏，并称 Anthropic 侧能更快介入。
+
+**Tags**: `#coding-agent`, `#eval`, `#harness`, `#observability`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [OpenAI 发布 GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) ⭐️ 6.5/10
+### [Cloudflare open-sources Infire, a Rust inference engine](https://blog.cloudflare.com/open-sourcing-infire/) ⭐️ 6.8/10
 
-OpenAI 于 2026 年 12 月 11 日发布 GPT-6.3 Astra。官方自报在 Terminal-Bench 4.1 上超过 Gemini 4 Neon 与 Claude Fable 5.2，单任务成本为 Fable 的十分之一；Artificial Analysis 仍把 Fable 5.2 Max 排在 GPT 6 Astra Max 前一分，并称 Astra 相对 6.2 的两分提升每任务只多约 4k 输出 token，Fable 5.2 为这一分领先多花约 230k。Responses API 新增音频直传、\`video\_read\_call\` 视频理解工具，以及可传 \`reasoning=\{&quot;experimental&quot;: \{&quot;persistent&quot;: \{&quot;deadline&quot;: &quot;24h&quot;\}\}\}\` 的 persistent reasoning。ChatGPT Plus、Pro、Business 用量提到 3 倍，API 标准与 fast 模式服务速度提升 25%。上述基准为厂商自报或第三方评分，未见可复现数据。
+Cloudflare open-sourced Infire, its Rust inference engine, as a reference implementation at github.com/cloudflareresearch/infire. The post states plainly that Infire is &quot;a generation behind other popular inference engines in its support for newer models and serving features&quot;; it began as a research project aimed at raising throughput per GPU so the same workload needs fewer GPUs. Cloudflare reports that on 8x H200 nodes, using its internal Workers AI benchmark suite in an isolated environment, Infire reached up to ~44% faster prefill and ~14% faster decode than SGLang 0.5.18 at higher concurrency levels on Kimi K2.7 Code. The engine now supports disaggregated prefill/decode across three servers \(router, prefill, decode\), with prefill at TP4/PP2 and decode at TP8/PP1, and requires RDMA-capable interfaces; the post warns the disaggregated setup has no application-layer authentication and should stay on a private network.
 
-hackernews · sfkgtbor · Dec 11, 18:57 · [Discussion](https://news.ycombinator.com/item?id=50857431)
+rss · Cloudflare Engineering · Dec 11, 14:00
 
-**「为什么重要」** 对做 agent harness 的人，变化落在两处：一是 persistent reasoning 允许单个目标跨多次工具调用跑满 24 小时，二是同类任务间的成本差被明确量化到输出 token 数量级。前者的实际稳定性尚无独立数据。
+**「Why it matters」** Most of the detail sits in the disaggregated path rather than in the engine itself: the decode server independently tokenizes the prompt to compute page needs and sends a destination document to the prefill server over \`PUT /prefills/&lt;request-id&gt;/destination\`, including a layout block \(architecture, cache dtype, tokens per page, layer count, page bytes, TP/PP size\) and per-rank RDMA addresses. Cloudflare says Workers AI production traffic moved to disaggregated serving and p90 time per token fell roughly 3x, but it does not claim Infire runs that production traffic — the Llama 4 Scout deployment explicitly did not use Infire.
 
-**「可关注」** 可关注：\`persistent\` 挂在 \`experimental\` 下，评论称其昂贵且并非总是更好；harness 侧需要按任务决定是否开启，并单独计量这部分输出 token。
+**「Watch for」** Worth noting: the KV cache transfer contract is fully specified in the published example, including \`page\_bytes: 2248704\`, \`tokens\_per\_page: 64\`, \`layer\_count: 61\` and per-rank physical page addresses, which makes the prefill/decode split reproducible; the same document also shows the setup ships without application-layer authentication.
 
-**「评论」** 多位早期用户称可用性、写作清晰度与音视频生成较 6.2 明显提升，懒散问题改善。分歧集中在推理轨迹可见性：有人抱怨每 40 秒只给三个词的标题、无法判断模型走错方向的原因，称这是 dealbreaker，并认为 Anthropic 侧更好。另有反馈默认输出过长，需显式要求才变短。
-
-**Tags**: `#eval`, `#orchestration`, `#coding-agent`, `#observability`
+**Tags**: `#inference-engine`, `#rust`, `#gpu-efficiency`, `#open-source`, `#model-serving`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [SearchEvo 拆七层 harness 做递归自改进](https://huggingface.co/papers/2612.15230) ⭐️ 6.0/10
+### [Search-Engine Bench：47 项任务评测编程智能体](https://huggingface.co/papers/2612.16984) ⭐️ 6.5/10
 
-Hugging Face Daily Papers 于 2026-12-12 收录论文 SearchEvo（页面标注编号 2612.15230，33 个 upvote），主张开放网页检索 agent 的能力不只来自模型权重，还取决于 harness，因此提出测试时的 Harness 递归自改进（Harness RSI）。方法把一个七层栈切开：三个 Locked Evaluation Layers 锁定不动，分别是 sandbox、zero-cache gateway 和 judge；四个 Evolvable Execution Layers 按因果顺序演化，依次是 retrieval tools、evidence memory、loop control、research plan。作者给出的动机是三个具体障碍：静默的检索失败与带噪声的 judge 分数削弱验证，耦合层之间缺少因果顺序让失败归因变难，长而嘈杂的执行轨迹让编辑效果难以预判。目前只有截断的摘要，没有基准数字、对比基线、代码链接或复现细节，论文编号也不像当前 arXiv 的常规格式，尚无法核实。
+Hugging Face Daily Papers 收录了一篇论文，该论文提出了 Search-Engine Bench，并称其为第一个评测编程智能体开发与优化搜索引擎能力的基准。它包含 47 项贴近真实场景的任务，覆盖搭建与优化搜索流水线、训练骨干模型、开发检索增强生成系统。每项任务都把在公开验证数据上的交互式开发，与在私有留出查询上的隔离评测分开。作者还评测了具有代表性的闭源与开放权重 LLM，并将它们与常用编程智能体 harness 配对。HF 页面显示 31 个赞、发布日为 2026-12-12；所提供的摘要文本在「although coding ag…」处截断，因此没有具体分数、代码链接或实现细节。
 
-rss · Hugging Face Daily Papers · Dec 12, 12:04
+rss · Hugging Face Daily Papers · Dec 12, 12:26
 
-**「为什么重要」** 它把 harness（检索工具、证据记忆、循环控制、研究计划）本身当作可演化对象，同时把沙箱、零缓存网关、judge 三层锁死，这是做 eval 与 harness 工程可以直接借用的一种分层做法。已经发生的只是这套分解被提出；它能否真的降低验证与归因噪声，材料里还没有证据。
+**「为什么重要」** 公开验证集与私有留出集的设计针对一个具体缺口：智能体可以反复针对可见数据调整系统，但只有未公开的查询才能检验它是否真正泛化。该基准还把模型与 harness 搭配评测，这正是做 harness 对比的人需要的设置。论文尚未公布结果，因此现在还无法判断区分度有多大。
 
-**「可关注」** 可关注：把 judge、沙箱和网关从可演化层剥出去，再给执行层定一个明确的因果顺序，是压低归因噪声的一种组织方式；摘要未给出该方法的效果数据，先当作设计参考而非结论。
+**「可关注」** 可关注：摘要只说明了公开集与私有留出集的划分，没有说明隔离如何执行、由谁执行，以及 harness 的差异是否能与模型差异分开报告。
 
-**Tags**: `#harness`, `#eval`, `#memory`, `#orchestration`
+**Tags**: `#coding-agent`, `#eval`, `#harness`, `#rag`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [Search-Engine Bench：47 项搜索任务评测编程 Agent](https://huggingface.co/papers/2612.16984) ⭐️ 6.0/10
+### [SearchEvo 拆七层搜索 harness](https://huggingface.co/papers/2612.15230) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 在 2026-12-12 收录了一篇基准论文，提出 Search-Engine Bench：作者称这是首个评测编程 Agent 开发与优化搜索引擎能力的基准，共含 47 项贴近真实场景的任务，覆盖现代搜索技术栈的构建与调优、骨干模型训练，以及检索增强生成系统的开发。每个任务都把在公开验证数据上的交互式开发，与在私有留出查询上的隔离评测分开。作者用多家闭源与开放权重模型，搭配常用的编程 Agent harness（运行框架）进行了评测，但提供的只是被截断的摘要：结果段落停在 &\#x27;although coding ag&\#x27;，没有具体数字、代码链接或可复现性证据。该条目在 Hugging Face 上获得 31 个赞。
+Hugging Face Daily Papers 收录论文 2612.15230，提出搜索 agent harness SearchEvo。它把 harness 拆成七层：三个锁定评估层（sandbox、zero-cache gateway、judge），四个按因果顺序演化的执行层（检索工具、证据记忆、循环控制、研究计划）。作者列出的动机是开放网页检索的三个难点：静默检索失败与噪声 judge 分数让验证不可靠，层间耦合缺因果顺序让失败难以归因，长而嘈杂的执行轨迹让编辑效果难以预判。目前只有摘要，没有基准结果、代码或性能数据；HF 页面显示 33 次点赞。
 
-rss · Hugging Face Daily Papers · Dec 12, 12:04
+rss · Hugging Face Daily Papers · Dec 12, 12:26
 
-**「为什么重要」** 值得今天浏览，是因为它把评测对象从单轮代码生成推到多步开发与优化任务，并用公开验证集与私有留出查询做隔离，这正是 harness 与评测设计者关心的结构。至于编程 Agent 在这 47 项任务上究竟表现如何，现有材料没有给出可核对的结果。
+**「为什么重要」** 把评估层固定、只让执行层按依赖顺序演化，是 test-time harness 自改进在开放检索场景里的一种具体拆法；它点出的验证、归因、编辑三个问题，做自改 harness 的人都会撞上。这套分层能否带来更好的自改进效果，材料里没有证据。
 
-**「可关注」** 可关注：把「公开验证数据上可反复迭代」与「私有留出查询上一次性评测」分开，是防止 Agent 在测试集上过拟合的一种评测切分方式；但摘要结果被截断，尚无数据支撑该基准的区分度。
+**「可关注」** 可关注：评估层（sandbox、gateway、judge）与执行层之间的边界怎么划，以及「编辑效果要可归因」这一约束如何落到分层接口和轨迹日志上。论文尚未给出该分层优于整体改动的证据。
 
-**Tags**: `#eval`, `#coding-agent`, `#harness`, `#benchmark`
+**Tags**: `#harness`, `#eval`, `#memory`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
 ### [datasette-graphql 3.2a0 adds Datasette Agent tools](https://github.com/simonw/datasette-graphql/releases/tag/3.2a0) ⭐️ 5.8/10
 
-simonw released datasette-graphql 3.2a0, an alpha, adding an optional Datasette Agent integration \(issue \#110\). When the plugin is installed alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries against data in SQLite. The release note gives no architecture detail, no benchmarks, and no stated limits beyond the opt-in nature of the integration. In an accompanying Advent Day 11 video, simonw demonstrates the plugin with Datasette Agent, including a case where the model works around his mistakenly denormalized pelican data.
+simonw published datasette-graphql 3.2a0 on 2026-12-11. The alpha adds an optional Datasette Agent integration: installing the plugin alongside the agent gives the agent tools to help compose and test GraphQL queries \(\#110\). The release note lists no benchmarks, architecture details, or breaking changes, and the integration is opt-in.
 
 github · simonw · Dec 11, 21:16
 
-**「Why it matters」** It is a concrete example of a data-access plugin exposing query authoring and testing as agent tools rather than only an HTTP endpoint. The change is shipped; how much it improves query correctness is not shown — no evaluation or failure cases are reported.
+**「Why it matters」** It is a small, concrete example of exposing a query language to an agent as tools, not just as a schema. The note does not establish whether the tools improve query correctness or latency.
 
-**「Watch」** Watch: the release does not say whether the agent&\#x27;s testing tools execute queries against live SQLite data or a separate check path, so the blast radius of an agent-authored GraphQL query stays unspecified.
+**「What to watch」** What to watch: the agent path is described only as query composition and testing aids; no accuracy or latency baseline is provided, so treat it as an alpha interface to evaluate.
 
-**Tags**: `#coding-agent`, `#tooling`, `#graphql`, `#datasette`
+**Tags**: `#tools`, `#graphql`, `#datasette`, `#agent-integration`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [OpenAI announces GPT-6.3 Astra as flagship](https://openai.com/index/introducing-gpt-6-3-astra) ⭐️ 7.8/10
+### [MInfoVisQA：24 语种图表题考 25 个模型](https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748459&amp;idx=3&amp;sn=9fe3e6e0c6a761930d470f0af25f0127) ⭐️ 5.0/10
 
-OpenAI&\#x27;s blog on 2026-12-11 introduced GPT-6.3 Astra, described as the company&\#x27;s &quot;new flagship model for your hardest work.&quot; The post excerpt stops there: it carries no benchmarks, capability breakdown, context or pricing figures, and no explicit comparison against the model it succeeds. Availability details are also absent from the supplied text, so the version number 6.3 and the flagship label are the only concrete facts. Treat the release as confirmed and the capability claims as unverified.
+New Zhiyuan reports a benchmark, MInfoVisQA, that renders 128 chart and table questions into 24 languages and tests 25 multimodal models. With the English question and answer fixed, the report says average accuracy on each of the other 23 chart languages was lower than on English charts, with drops of 1.5 to 18.4 percentage points. One cited case has GPT-5.6-Luna answer “winter” for an English chart and “autumn” after the same chart is translated into Japanese. The post is secondary and mostly image-based; the linked paper \(arXiv 2611.21644\) and leaderboard were not independently checked here.
 
-rss · OpenAI Blog · Dec 11, 19:00
+rss · 新智元 · Dec 11, 23:40
 
-**「Why it matters」** A flagship designation from OpenAI sets the default model that agent and coding harnesses get pointed at, so a version bump here tends to propagate into tooling choices quickly. Whether the change is capability or positioning cannot be judged yet, because the announcement shipped without evals or a model card.
+**「为什么重要」** The reported spread is a concrete reason to separate chart language from chart-reading ability: if the same data and English prompt produce different answers after localization, single-language chart benchmarks can overstate reliability.
 
-**「Watch for」** Watch for the system card, benchmark numbers, and API pricing and limits, none of which appear in this post; those are what determine if a harness migration is warranted.
+**「可关注」** 可关注：Add chart language as an explicit evaluation axis, then compare per-question outputs across localized versions of the same data instead of relying only on average scores.
 
-**Tags**: `#model`, `#lab`, `#product`
-
----
-
-## AI Deals
-
-<a id="item-ai-deals-1"></a>
-### [腾讯云双 12：.xyz 域名与 58 元轻量服务器](https://www.appinn.com/tencent-cloud-261212/) ⭐️ 5.0/10
-
-你看到的内容可能由第三方 AI 基于小众软件文章提炼总结而成，可能与原文真实意图存在偏差。不代表小众软件观点和立场。请&lt;a href=&quot;https://www.appinn.com/tencent-cloud-261212/&quot; target=&quot;\_blank&quot;&gt;点击链接阅读原文&lt;/a&gt;细致比对和校验。&lt;br /&gt;&lt;br /&gt;腾讯云开启 12.12 秒杀：.xyz 域名首年免费，轻量应用服务器 58 元/年起，平均每月不到 5 元。活动截止 2026 年 12 月 31 日 23:59:59，部分产品要蹲点抢，多数可直接买。新购优惠每人限 1 次，7 个活动配置只能任选其一；同价续费也限 1 次，且必须是符合活动要求、尚未到期的实例，已开启自动续费或调整过配置的实例不参与。原文另列 4 核 8G12M 轻量服务器 298 元/年，并称不好抢；活动链接由腾讯云后台生成，作者自述应该有返利。
-
-rss · 小众软件 · Dec 12, 08:55
-
-**「为什么重要」** .xyz 属年抛：首年免费，第二年按正价；想自定义前缀仍需正价购买。低价轻量服务器可当临时执行环境、RSS 阅读器或内网穿透节点，试错成本低。
-
-**「可关注」** 可关注：58 元档适合跑定时任务、Docker 小应用与内网穿透，但同价续费只有 1 次，能用两年；第三年及以后按届时续费价，长期部署要按正价估算成本。
-
-**Tags**: `#promo`, `#limited-free`, `#cloud`, `#developer`
+**Tags**: `#eval`, `#model`, `#multimodal`
 
 ---
 {% endraw %}
