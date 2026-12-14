@@ -6,20 +6,19 @@ lang: zh
 ---
 
 {% raw %}
-> 从 176 条内容中筛选出 5 条重要资讯。
+> 从 176 条内容中筛选出 4 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [Robota-RSI 自改进机器人 harness](#item-agent-engineer-1) ⭐️ 6.5/10
-2. [OpenSauce：机器人技能与环境 MCP 分离](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [shot-scraper 用 YAML 描述录屏动作](#item-agent-engineer-3) ⭐️ 5.5/10
-4. [Lento 1.0 论最小完备机器人接口](#item-agent-engineer-4) ⭐️ 5.5/10
+1. [OpenSauce 拆分技能与环境 MCP](#item-agent-engineer-1) ⭐️ 6.0/10
+2. [CoWISE 联合训练 Agent 与世界模型](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [Robota-RSI 自改进机器人执行框架](#item-agent-engineer-3) ⭐️ 6.0/10
 
 **[AI 羊毛](#sec-ai-deals)**
-1. [韩国明日向 5100 万公民发免费 AI 服务](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Kaggle 免费 GPU 配额变动待核实](#item-ai-deals-1) ⭐️ 6.0/10
 
 ---
 
@@ -29,62 +28,47 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [Robota-RSI 自改进机器人 harness](https://huggingface.co/papers/2612.13193) ⭐️ 6.5/10
+### [OpenSauce 拆分技能与环境 MCP](https://huggingface.co/papers/2612.17072) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 2026-12-14 收录预印本 Robota-RSI，提出在冻结模型权重的前提下，由 coding agent 依据执行反馈改写机器人 harness 指令和可执行工具。方法分三段：预训练在源任务上学一套共享策略与工具库，consolidation 把工具组合、检查与恢复封装为原生 skill，post-training 再按目标任务适配策略并保留继承 skill。作者称在 34 个 RoboDojo 配置上，Robota-Harness 把 Opus 5.5 成功率从 9.1% 提到 49.4%；在共同成功的布局上，运行速度是预训练 harness 的 1.49 倍，模型成本低 45.5%。目前只有摘要级信息，无代码或仓库链接，数字未经独立复核。
+Hugging Face Daily Papers 收录一篇论文，介绍 OpenSauce 框架：它用 coding agent 把机器人调试经验蒸馏成显式任务技能。该框架把平台无关的任务技能与平台绑定的环境 MCP 分开，让另一个 agent 无需新数据或重训即可适配不同机器人。论文称已在 8 个仿真平台和 2 种真实机器人本体上评估 sim-to-sim、sim-to-real 与 real-to-real 迁移，但所给摘要没有量化结果、实现细节或代码仓库链接。该条目获 51 个赞。
 
 rss · Hugging Face Daily Papers · 12月14日 00:00
 
-**「为什么重要」** 它把改进点放在 harness 指令与工具层，模型权重不动，正好落在 coding agent 与 orchestration 的工程范围。成功率与成本数字如果站得住，会影响评测和工具封装的做法；现在只能算作者声明。
+**「为什么重要」** 它把可迁移能力放进显式的任务技能，把平台差异收进 MCP 接口；这给跨机器人、相机或场景迁移提供了一种可检查的分层方式。当前只有摘要，效果还缺量化证据，不能把框架声明当成已验证结论。
 
-**「可关注」** 可关注：执行反馈能否把工具组合、检查与恢复沉淀成可复用 skill，而不是停留在一次性 prompt 补丁。
+**「可关注」** 可关注：它把平台无关的任务技能与平台绑定的 MCP 分开，试图不重训权重完成迁移；摘要没给量化结果，接口边界和失败案例需看正文核对。
 
-**标签**: `#harness`, `#eval`, `#orchestration`, `#coding-agent`, `#memory`
+**标签**: `#coding-agent`, `#mcp`, `#orchestration`, `#eval`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [OpenSauce：机器人技能与环境 MCP 分离](https://huggingface.co/papers/2612.17072) ⭐️ 6.0/10
+### [CoWISE 联合训练 Agent 与世界模型](https://huggingface.co/papers/2612.18226) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 于 2026-12-14 收录论文《From My Robot to Yours: Turning Local Experience into Transferable Robot Skills》，当前 50 个赞。论文不走「采新数据、重训权重」的路线，而是考察编码智能体能否把开发者实现和调试任务时积累的经验蒸馏成显式任务技能，再由另一个智能体适配到不同机器人上，无需新数据或再训练。作者提出 OpenSauce，一个框架兼共享平台，把与平台无关的任务技能和与平台绑定的 environment MCP（告诉智能体如何操作各平台的接口）拆开。评估覆盖 sim-to-sim、sim-to-real、real-to-real 迁移，涉及 8 个仿真平台和 2 种真实机器人本体。提供的摘要在此处截断，未给出代码仓库或量化结果。
+Hugging Face Daily Papers 收录论文 CoWISE，提出联合训练 LLM Agent 与世界模型。它不让世界模型复现真实的下一观测，而由 agent 的任务结果决定预测的内容与形式：冷启动阶段先教世界模型输出多样的文本与代码形式，随后在联合训练中，agent 依据世界模型的预测保留或修改每个动作。作者称这区别于以往的联合训练——那些方法中世界模型仍在复现环境，只是从变强的 agent 那里获得更多训练数据。当前只有摘要，没有基准结果、代码或实现细节，Hugging Face 页面显示 16 个赞。
 
 rss · Hugging Face Daily Papers · 12月14日 00:00
 
-**「为什么重要」** 把「任务怎么做」与「平台怎么操作」分成两层，是编码智能体跨环境复用经验的一种可检验设计。已发生的是论文提出该拆分并给出评估设置；跨平台迁移的实际效果尚缺可查数据。
+**「为什么重要」** 世界模型的价值在于帮 agent 预判动作后果，但按逐字复现下一观测来训练，容易把容量花在与决策无关的细节上。CoWISE 把监督信号从观测保真度换成任务成败，思路对 agent 规划架构有参考价值；它是否真能改善决策质量，目前摘要没有给出证据。
 
-**「可关注」** 可关注：把调试经验固化成显式、平台无关的技能产物，平台操作细节收进 environment MCP 这类接口，这条分层思路可直接搬到 agent harness 的复用设计上；但当前材料只有抽象与实验规模，没有指标和代码可供复现。
+**「可关注」** 可关注：若世界模型的训练目标改为由任务结果筛选，评估 harness 就需要能分开度量「预测准确」与「对决策有用」这两件事。
 
-**标签**: `#mcp`, `#coding-agent`, `#eval`, `#orchestration`
+**标签**: `#world-models`, `#llm-agents`, `#agent-training`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [shot-scraper 用 YAML 描述录屏动作](https://simonwillison.net/2026/Dec/13/shot-scraper-video/) ⭐️ 5.5/10
+### [Robota-RSI 自改进机器人执行框架](https://huggingface.co/papers/2612.13193) ⭐️ 6.0/10
 
-Simon Willison 在 Datasette Advent Day 13 的条目里介绍了 shot-scraper 的 \`shot-scraper video\` 命令：用一份 YAML 描述针对某个网站的连续操作，同时录制视频。他说这条命令是今年早些时候加进这个 CLI 工具的，格式的设计目标就是方便 agent 编写——agent 先读 \`shot-scraper video --help\` 输出学会语法，再写 YAML。该条目本身很短，正文主要是视频和文档链接，没有给出录制产物格式、性能或可靠性数据。
-
-rss · Simon Willison · 12月13日 23:45
-
-**「为什么重要」** 让 agent 把自己的浏览器操作录成视频，直接对应演示与文档产出的需求。作者把「agent 可读的帮助文本 + YAML 动作序列」当作接口来设计，这个取向本身可验证；它是否比截图序列或直接调用浏览器自动化库更省事，材料没有给出依据。
-
-**「可关注」** 可关注：把可用语法放进 \`--help\` 输出、让 agent 自行读取后再生成 YAML，是这次给出的 agent 接口形态，可作为工具面向 agent 设计时的对照样本。
-
-**标签**: `#coding-agent`, `#browser-automation`, `#tooling`, `#shot-scraper`
-
----
-
-<a id="item-agent-engineer-4"></a>
-### [Lento 1.0 论最小完备机器人接口](https://huggingface.co/papers/2612.18627) ⭐️ 5.5/10
-
-Hugging Face 每日论文收录 Lento 1.0，研究 VLM 与机器人硬件之间的 Agent-Robot Interface（ARI）。作者提出偏差—方差权衡：缺少原语或闭环反馈会带来近似偏差，冗余 API 与无约束写代码会抬高有限数据下的学习方差。两端平衡后，ARI 呈倒 U 形，指向最小完备接口。论文把实时性瓶颈归因于远程 API、冗长 CoT 代码和不断增长的视觉历史；目前只见到摘要片段，没有代码、基准数字和实现细节。
+Hugging Face Daily Papers 收录的 Robota-RSI 摘要称，编码 agent 用执行反馈改写 harness 指令与可执行工具，模型权重保持冻结。流程分三步：预训练在源任务上学习共享策略和可执行库；整合阶段把工具组合、检查与恢复封装成原生工具，产出 Robota-Harness；后训练让独立副本适配目标任务，并保留继承技能。摘要在 34 个 RoboDojo 配置上报告，Opus 5.5 成功率从 9.1% 升到 49.4%；在共同成功的布局上，相对预训练 harness 运行快 1.49 倍、模型成本降 45.5%。这些数字只出现在单条摘要里，摘要截断在 PEAR 迁移处，没有代码或论文细节，Opus 5.5 的名称也无法核实，页面仅有 9 个赞。
 
 rss · Hugging Face Daily Papers · 12月14日 00:00
 
-**「为什么重要」** 它把「接口给什么原语」变成可权衡的设计变量：少给会逼模型近似，多给会放大选择与学习成本。这与 agent harness 的工具暴露问题同构，但现有证据仅限摘要，结论尚未被基准复现。
+**「为什么重要」** 对做 coding agent 与 harness 的人，这条线索把自我改进放在指令、工具库和技能封装层，不改模型权重；若结果可复现，说明 harness 层存在可测的优化空间。当前证据只有摘要级汇总数，迁移结论和成本收益都尚未展开。
 
-**「可关注」** 可关注：设计 agent 工具集时，把缺失原语造成的近似与冗余 API 带来的方差分开度量，再决定接口边界。
+**「可关注」** 可关注：把工具组合、检查和恢复封装成原生技能，是否能同时降低模型调用成本与执行时间；摘要只给了 1.49 倍和 45.5% 两个汇总数，没有消融或执行轨迹。
 
-**标签**: `#harness`, `#eval`, `#robot-use-agents`, `#vlm`, `#tool-interface`
+**标签**: `#harness`, `#eval`, `#orchestration`, `#memory`, `#coding-agent`
 
 ---
 
@@ -94,15 +78,15 @@ rss · Hugging Face Daily Papers · 12月14日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-deals-1"></a>
-### [韩国明日向 5100 万公民发免费 AI 服务](https://www.reuters.com/business/media-telecom/south-korea-launch-free-homegrown-ai-service-challenge-foreign-rivals-2026-12-14/) ⭐️ 5.0/10
+### [Kaggle 免费 GPU 配额变动待核实](https://www.kaggle.com/discussions/product-feedback/766456) ⭐️ 6.0/10
 
-路透社 2026 年 12 月 14 日报道，韩国将推出一款本国开发的免费 AI 服务，覆盖 5100 万公民，以本土产品对标外国厂商。材料只给出报道链接与发布日期，没有申领入口、单用户额度、可用模型和截止时间。服务限韩国居民。Hacker News 上该帖 4 分、1 条评论，同样没提供领取细节。
+Kaggle 官方 Product Feedback 讨论区出现一条关于免费 GPU 消耗的帖子，作者 ternaus，发布时间为 2026 年 12 月 13 日。标题写「Free GPU consumption doubled down at Kaggle in the past few months」，正文没有给出具体额度、可用加速器型号、运行环境、地区限制或截止时间。目前只有标题与链接，「doubled down」指向放宽还是收紧也无法从材料判断。
 
-rss · HN Free API / Credits · 12月14日 08:33
+rss · HN Free API / Credits · 12月13日 18:31
 
-**「可关注」** 可关注：这条目前只能当行业新闻读。非韩国居民没有领取路径，材料也没写额度、模型和截止时间，不要按「免费额度」安排计划。
+**「可关注」** 可关注：这条线索缺额度与限制细节，依赖 Kaggle Notebooks 免费 GPU 的人应先回原帖核对当前配额与可用加速器，再决定是否调整原有预算。
 
-**标签**: `#free-tier`, `#limited-free`, `#region-restricted`
+**标签**: `#free-tier`, `#limited-free`, `#api`, `#gpu`, `#quota`
 
 ---
 {% endraw %}
