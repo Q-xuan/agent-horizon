@@ -6,35 +6,34 @@ lang: zh
 ---
 
 {% raw %}
-> 从 204 条内容中筛选出 18 条重要资讯。
+> 从 194 条内容中筛选出 15 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">10条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">4条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">7条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [OpenCode v2.6.0 发布](#item-harness-arch-1) ⭐️ 8.8/10
-2. [adk-python v2.17.0 发布](#item-harness-arch-2) ⭐️ 8.3/10
-3. [MCP TS SDK 2.6.0 加事件扩展](#item-harness-arch-3) ⭐️ 8.3/10
-4. [openai/plugins：Codex 插件清单格式](#item-harness-arch-4) ⭐️ 6.0/10
+1. [MCP TypeScript SDK v2.6.0 发布](#item-harness-arch-1) ⭐️ 8.3/10
+2. [ADK Python v1.40.0 加固](#item-harness-arch-2) ⭐️ 7.8/10
+3. [OpenCode v2.6.0 发布](#item-harness-arch-3) ⭐️ 7.3/10
+4. [openai/plugins 登上 GitHub 趋势榜](#item-harness-arch-4) ⭐️ 6.0/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [Nemotron 3.5 Decision 微调做 Agent 交接路由](#item-agent-engineer-1) ⭐️ 8.8/10
-2. [SmolSwarm 开源自蒸馏协作配方](#item-agent-engineer-2) ⭐️ 8.3/10
-3. [Molmo 3 指向与分割头接入 vLLM](#item-agent-engineer-3) ⭐️ 7.3/10
-4. [Mistral 5 Nano 与 Flash 发布](#item-agent-engineer-4) ⭐️ 7.0/10
-5. [LangChain 谈 Agent 运营、评测与 Robin](#item-agent-engineer-5) ⭐️ 7.0/10
-6. [opencode v2.6.0 原生重写](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [BOXBOX 提出任务中自改 harness](#item-agent-engineer-7) ⭐️ 6.0/10
-8. [VideoFoundry 自演化数据引擎](#item-agent-engineer-8) ⭐️ 6.0/10
-9. [Toy Challenge 评测视觉智能体](#item-agent-engineer-9) ⭐️ 6.0/10
-10. [Anthropic 开放 Claude 猜想目录](#item-agent-engineer-10) ⭐️ 5.8/10
+1. [Nemotron 3.5 微调成交接路由](#item-agent-engineer-1) ⭐️ 8.8/10
+2. [Molmo 3 接入 vLLM 的移植记录](#item-agent-engineer-2) ⭐️ 7.8/10
+3. [OpenCode v2.6.0 转向 Rune 原生客户端](#item-agent-engineer-3) ⭐️ 7.0/10
+4. [公开 AI 基准的评分缺陷](#item-agent-engineer-4) ⭐️ 7.0/10
+5. [Mistral 5 Nano 与 Flash 发布](#item-agent-engineer-5) ⭐️ 6.5/10
+6. [Granite Switch 4.1.2 更新](#item-agent-engineer-6) ⭐️ 6.3/10
+7. [LangChain 谈 agent 验证](#item-agent-engineer-7) ⭐️ 6.0/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [Anthropic 开放 Claude 猜想目录](#item-ai-daily-1) ⭐️ 9.3/10
-2. [Claude EFS 零数据留存开放公测](#item-ai-daily-2) ⭐️ 8.3/10
-3. [LiteRT 新增桌面 GPU 与 NPU 加速后端](#item-ai-daily-3) ⭐️ 8.3/10
-4. [Claude 桌面端上线 quick write 与实时翻译](#item-ai-daily-4) ⭐️ 7.8/10
+1. [OpenAI 发布全球选举后报告](#item-ai-daily-1) ⭐️ 6.3/10
+2. [Copilot Fusion 如何挑选模型](#item-ai-daily-2) ⭐️ 6.3/10
+3. [ACE Music v1 Flash 开源](#item-ai-daily-3) ⭐️ 5.0/10
+
+**[AI 羊毛](#sec-ai-deals)**
+1. [ChatGPT Plus 美区半价 6 个月](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
@@ -44,58 +43,58 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [OpenCode v2.6.0 发布](https://github.com/anomalyco/opencode/releases/tag/v2.6.0) ⭐️ 8.8/10
+### [MCP TypeScript SDK v2.6.0 发布](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0) ⭐️ 8.3/10
 
-OpenCode v2.6.0 发布，桌面端与内嵌 Web UI 从 Electron/SolidJS 迁到 Rust 的 Rune 运行时，启动时不加载 Chromium，官方称最高快 100×、安装包最多缩小 40%，并自动迁移 v2.5.1 配置。实验性 Psychoscript GUI 插件支持零构建的纯 JS 与 plugin.toml 清单，用 opencode plugin add 安装、审批权限，带 --plugin-hot 热重载。自动化工作台可内联查看脚本与参数、就地编辑保留历史与状态，并新增可选 timeout，原先 30 秒代码上限取消。自动压缩（auto-compaction）阈值对齐官方 provider：1M 上下文的 Claude 模型在约 367k token 触发，直接 OpenAI API key 的 GPT-6.1+ Sol/Terra 上限 500k；子代理默认嵌套深度由 1 提到 2。
+MCP TypeScript SDK 发布 v2.6.0，新增三项实验性能力：按 SEP-3415 订阅服务端事件，支持轮询、push、webhook 三种通道（\#3209）；工具可返回 task，由客户端轮询（\#2782）；Skills 以 \`extensions: \[skills\]\` 方式提供服务，\`attach\(\)\` 被标记为 deprecated（\#3066）。发布说明只列出这三项实验性新增，修复与行为变更需查阅 server、client 与 node/middleware 三个包的 CHANGELOG。三项能力均标注实验性，说明中没有给出代码路径或迁移细节。
 
-github · github-actions\[bot\] · 12月17日 08:44
+github · felixweinberger · 12月17日 19:00
 
-**「设计要点」** 桌面端与内嵌 Web UI 共用 Rune 运行时，GUI 插件与内置 browser、terminal、review 插件走同一套契约，从本地 sidecar 加载，需要 plugin.toml 清单并审批权限。已连接的 MCP 服务器默认暴露自身 skills（&lt;server&gt;:&lt;skill&gt;），无需额外开关。
+**「设计要点」** 事件订阅在传输层留了轮询、push、webhook 三条路；长耗时工具改为返回 task 对象，由客户端轮询取结果。
 
-**「改了什么」** 相对 v2.5.1，桌面端换到 Rune 运行时并退役 beta 通道；子代理默认嵌套从 1 提到 2，general 可再派生子代理；generate\_image 参考图从 8 张增至 16 张，支持 aspect 与 1K/2K/4K resolution。GUI 插件改为 Psychoscript，旧 Electron 插件需要更新，导入路径改为 @opencode/plugin/gui-experimental/\*，GET /api/plugin/gui 改为返回本地路径；网页链接默认交给系统浏览器，旧侧栏、Inbox 与标签组设置被移除。
+**「改了什么」** 相对上一版增加事件订阅、可轮询的 task 型工具和 Skills 扩展三块能力；Skills 的接入方式从 \`attach\(\)\` 改为 \`extensions: \[skills\]\` 声明。
 
-**标签**: `#runtime`, `#tools`, `#permissions`
+**标签**: `#mcp`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [adk-python v2.17.0 发布](https://github.com/google/adk-python/releases/tag/v2.17.0) ⭐️ 8.3/10
+### [ADK Python v1.40.0 加固](https://github.com/google/adk-python/releases/tag/v1.40.0) ⭐️ 7.8/10
 
-google/adk-python 发布 v2.17.0，扩展分类器并接入 Vertex AI Decisions API。\`ClassifierNode\` 支持把多个分类问题（含动态问题和自定义路由）合并为一次调用；\`GeminiDecisionsClassifier\` 通过 IAM/ADC（\`vertexai=True\`）鉴权，两个后端默认模型改为 \`gemini-decision-2\`。\`to\_mcp\_server\` 可将完整 ADK \`App\` 导出为 MCP 服务器；\`RunConfig.enable\_live\_context\_updates\` 默认开启，在会话状态变化或轮次结束时热更新系统指令与工具，无需重连。该版新增 \`FsspecArtifactService\` 签名 URL 与 \`BaseEnvironment.release\(\)\`，并加固 A2A 文件 URI、OAuth2 resume、沙箱绑定和 ModelArmor 输出筛查。
+google/adk-python 发布 v1.40.0，以安全加固为主。YAML agent 配置封禁 yaml/ruamel 反序列化入口、内部 ADK 开关、核心依赖执行 gadget 和私有内置工具名，CLI 校验 app\_name 与 Dockerfile ENV/literal 值中的换行并把 RUN/CMD 改成 exec 形式，旧版 v0 events.actions 的 unpickle 收紧到 ADK、Pydantic 与标准库白名单。依赖改为 authlib&gt;=1.9.1,&lt;2、opentelemetry-api/sdk &lt;=1.45.2，LiteLLM 代理文件上传限制在已配置 proxy endpoint 且未知时 fail closed，RestApiTool、OpenAPIToolset、load\_web\_page 等工具默认阻断 SSRF，内网访问需 allow\_private\_network\_access 显式开启。
 
-github · gao-yuhan · 12月17日 00:11
+github · gao-yuhan · 12月18日 01:52
 
-**「设计要点」** 运行时把沙箱绑定从 \`session.state\[&\#x27;sandbox\_name&\#x27;\]\` 移到进程内实例内存，A2A 文件 URI 默认降级为文本占位。\`ModelArmorPlugin\` 在启用输出筛查时缓存 SSE 分块，只筛查并发送聚合后的最终响应；Live 会话在状态变化或轮次结束时重建指令与工具。
+**「设计要点」** 权限模型默认拒绝：工具层对 SSRF 默认阻断内网，需显式 opt-in；LiteLLM 代理上传在 proxy endpoint 未知时 fail closed；旧会话 unpickle 走显式类型白名单，数据库会话在 StaticPool 下关闭 pool\_reset\_on\_return。
 
-**「改了什么」** 相对 v2.16.1，新增批量多问题分类与 Vertex AI Decisions API 支持、完整 \`App\` 的 MCP 导出、Live 上下文热更新、artifact 签名 URL 和 \`BaseEnvironment.release\(\)\`。安全与行为变更包括 A2A 文件 URI 默认拒绝、OAuth2 resume 必须回传 \`oauth2.state\`、\`AgentEngineSandboxCodeExecutor\` 沙箱绑定改为进程内、\`ModelArmorPlugin\` 缓存 SSE 至筛查完成，多 agent 晚轮开销降低 9-16%。依赖门槛提高：\`FsspecArtifactService\` 写 GCS 要求 \`gcsfs &gt;= 2026.12.0\`，\`GkeCodeExecutor\` 的 sandbox 模式要求 \`k8s-agent-sandbox &gt;= 0.5\`。
+**「改了什么」** 相对 v1.39.1，新增将 ADK session ID 以 x-litellm-session-id 转发到 LiteLLM Proxy，同时保留调用方的 correlation header 和 body 字段；Gemini 侧移除过时的 1.x/2+ 模型 ID 检查，Gemini 4+ 与未编号当前模型改发 ThinkingLevel.HIGH/MEDIUM，并开启服务端内置工具与函数工具组合调用。此外补上 BigQuery SQL 注入防护与 WriteMode.PROTECTED 会话匿名数据集约束、Spanner database\_id 语法校验和 ExecuteBashTool 整 token 白名单，并修复 context-cache 对拒绝模型的重试及 StaticPool 并发内存 SQLite 回滚。
 
-**标签**: `#mcp`, `#tools`, `#runtime`, `#planning`
+**标签**: `#permissions`, `#sandbox`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [MCP TS SDK 2.6.0 加事件扩展](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/%40modelcontextprotocol/client%402.6.0) ⭐️ 8.3/10
+### [OpenCode v2.6.0 发布](https://github.com/anomalyco/opencode/releases/tag/v2.6.0) ⭐️ 7.3/10
 
-MCP TypeScript SDK 发布 @modelcontextprotocol/client@2.6.0，新增实验性 Events 扩展（SEP-3415）和 Tasks 扩展（io.modelcontextprotocol/tasks），分别走 ext/events、ext/tasks 子路径，包根导出不变；标注为实验，可能在小版本变更。Events 服务端 EventsExtension 的 registerEvent 返回带 update\(\)、remove\(\)、terminate\(\) 的 handle，服务 events/list、events/poll、events/stream、events/subscribe 和 events/unsubscribe，并支持 webhook 投递与重试；客户端 EventsClientExtension 提供 list\(\)、subscribe\(\) 和 createWebhookHandler\(\)。Events 只在协议 2026-07-28 提供，相关方法要求 Mcp-Name；缺失或不匹配时 createMcpHandler 返回 400 / -32020，2.5.0 及更早客户端不发送该头。
+anomalyco/opencode 发布 v2.6.0，桌面端与内置 Web UI 从 Electron/SolidJS 迁到 Rust/Rune，启动时不再加载 Chromium。新版本提供实验性 Psychoscript GUI 插件：纯 JavaScript \`.js\` 加 \`plugin.toml\` 清单，沿用内置 browser、terminal、review 插件契约，安装后需批准权限，可用 \`--plugin-hot\` 热重载。子代理默认嵌套层级从 1 提到 2，本地会话可直接创建并给其他会话发消息；1M 上下文 Claude 模型约 367k token 自动压缩，直连 OpenAI API 的 GPT-6.1+ Sol/Terra 上限为 500k。升级要注意 GUI 插件导入路径改为 \`@opencode/plugin/gui-experimental/\*\`，\`GET /api/plugin/gui\` 只返回本地路径。
 
-github · github-actions\[bot\] · 12月17日 18:51
+github · github-actions\[bot\] · 12月17日 08:44
 
-**「设计要点」** Events 扩展通过 McpServer 的 extensions 选项挂载，订阅按 webhook、push、poll 依次选择投递；webhook 需同时配置 webhookTtlMs、webhookSender 与 getPrincipal，Node 发送器强制 https、拒绝特殊地址、不跟随重定向、5 秒超时。Tasks 扩展用 TasksExtension\(store\) 接入状态存储，任务句柄按客户端 capability 放行，并绑定创建请求的 principal。
+**「设计要点」** 桌面端与内置 Web UI 统一运行在 Rust/Rune 上，GUI 插件沿用内置 browser、terminal、review 插件的契约。插件以 \`.js\` 文件和 \`plugin.toml\` 清单分发，权限需显式批准，\`--plugin-hot\` 负责热重载。
 
-**「改了什么」** 相对上一版，新增实验性 Events 与 Tasks 扩展：Events 覆盖事件注册、列表、轮询、流式推送、订阅和 webhook 重试；Tasks 提供 tasks/get、tasks/update、tasks/cancel 与任务句柄。events/poll、events/stream、events/subscribe、events/unsubscribe 开始要求 Mcp-Name，2026-07-28 下缺失或不匹配返回 400 / -32020；2.5.0 及更早客户端不发送该头，自建处理器需先升级客户端。
+**「改了什么」** 桌面端移除 Electron/SolidJS，改为 Rust/Rune，桌面更新改为应用已校验的二进制增量；GUI 插件迁移到 Psychoscript，导入路径从 \`@opencode/plugin/gui\*\` 改为 \`@opencode/plugin/gui-experimental/\*\`，\`GET /api/plugin/gui\` 只返回本地路径。子代理默认嵌套层级由 1 提到 2，本地会话可直接创建并给其他会话发消息；自动压缩阈值对齐官方：1M 上下文 Claude 模型约 367k token，直连 OpenAI API 的 GPT-6.1+ Sol/Terra 为 500k。
 
-**标签**: `#mcp`, `#runtime`, `#protocol`, `#streaming`
+**标签**: `#tools`, `#permissions`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-4"></a>
-### [openai/plugins：Codex 插件清单格式](https://github.com/openai/plugins) ⭐️ 6.0/10
+### [openai/plugins 登上 GitHub 趋势榜](https://github.com/openai/plugins) ⭐️ 6.0/10
 
-OpenAI 的 openai/plugins 仓库汇总了一组 Codex 插件示例。每个插件位于 \`plugins/&lt;name&gt;/\`，必须包含 \`.codex-plugin/plugin.json\` 清单，并可附带 \`skills/\`、\`.app.json\`、\`.mcp.json\`、插件级 \`agents/\`、\`commands/\`、\`hooks.json\`、\`assets/\` 等扩展文件。默认 marketplace 位于 \`.agents/plugins/marketplace.json\`，指向标准 \`plugins/\` 目录。原文提到通过 API key 登录的用户另有 marketplace，但内容被截断，细节缺失；条目没有版本号、发布说明和 hook 语义说明。
+GitHub 趋势榜收录 openai/plugins，它是 Codex 插件的示例集合。每个插件放在 plugins/ 下的独立目录，必须有 .codex-plugin/plugin.json 清单，并可附带 skills/、.app.json、.mcp.json，以及插件级的 agents/、commands/、hooks.json、assets/ 等。默认 marketplace 位于 .agents/plugins/marketplace.json，指向标准 plugins/ 目录；原文提到，使用 API key 登录的用户另有独立的 marketplace，但内容已被截断。仓库没有版本号、Release 或变更说明，目前只能视为一条目录结构信号。
 
-rss · GitHub Trending Daily · 12月17日 23:00
+rss · GitHub Trending Daily · 12月18日 01:54
 
-**「设计要点」** 该仓库展示的是可安装的插件格式本身：以 \`plugin.json\` 清单为入口，按需挂载 skill、MCP、agent、command、hook 等扩展能力，再由 \`marketplace.json\` 统一索引与分发。这里没有提供实现代码、权限模型或运行时约束，因此只能作为扩展文件布局的参考。
+**「设计要点」** 扩展面按文件类型拆分声明：清单固定为 .codex-plugin/plugin.json，skills、MCP、子代理、命令、hooks 各自独立成文件或目录，因此 harness 可以按需加载。marketplace 索引与插件目录解耦，并且按登录方式区分。
 
 **标签**: `#tools`, `#mcp`, `#subagents`
 
@@ -107,158 +106,111 @@ rss · GitHub Trending Daily · 12月17日 23:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [Nemotron 3.5 Decision 微调做 Agent 交接路由](https://huggingface.co/blog/nvidia/nemotron-decide-handoff) ⭐️ 8.8/10
+### [Nemotron 3.5 微调成交接路由](https://huggingface.co/blog/nvidia/nemotron-decide-handoff) ⭐️ 8.8/10
 
-NVIDIA 在 Hugging Face 博客披露，微调 Nemotron 3.5 Decision 作为 Switchyard 的交接分类器：每个工具轮次后读取原始任务与截至当前的历史，预测 READY 或 NOT\_READY，READY 分数超过可配置阈值时把后续请求一次性交给高效模型。按博客数据，Terminal-Bench 2.1 上 actor API 花费从 $51.58 降到 $28.79，降幅 44.2%；两次 pass 平均解出 70/89 题，与单用能力模型的 69 题视为持平。DeepSWE 1.1 上花费降 39.0%，解题率 66.08%，比单用能力模型的 69.03% 低 2.95 个百分点；在阈值 0.9 下，高效模型承接 72.9% 的编码请求，只占 15.4% 的 actor API 花费。结果基于内部版 Nemotron 3.5 Decision 的 LoRA 适配器，基座权重与公开版不同。
+NVIDIA 与 Hugging Face 在 Switchyard 中微调 Nemotron 3.5 Decision，让它判断编码 Agent 何时把执行交给更高效的模型。教师模型回看完整轨迹，标出首个可交接轮次，团队据此构建 52,260 条训练样本，READY 与 NOT\_READY 各半；微调后验证集准确率从 76.00% 升到 86.95%。在阈值 0.5 下，Terminal-Bench 2.1 上两轮平均解出 89 题中的 70 题，强模型单独运行解出 69 题；由于轮次较少，这一题差距被当作持平，actor API 花费下降 44.2%。DeepSWE 1.1 上花费下降 39.0%，解出率 66.08%，比强模型单独运行低 2.95 个百分点；阈值为 0.9 时，高效模型处理 72.9% 请求，只占 15.4% 花费。报告中的 LoRA 适配器基于内部版权重，与公开版不同。
 
 rss · Hugging Face Blog · 12月17日 22:51
 
-**「为什么重要」** 它把模型路由做成可训练的二分类问题，并给出按阈值调节成本与解题率的实测曲线，对做 agent harness 成本控制的人有直接参考价值。博客未给出配置与 checkpoint 细节，复现仍需自建教师标注流程。
+**「为什么重要」** 交接由小模型逐轮打分决定，不靠静态分工，因此可以在保留大部分解出率的同时削减大部分 API 花费。这给多模型 Agent 编排提供了一条可操作的训练与调参路径，但收益会随阈值和工作负载变化。
 
-**「可关注」** 阈值直接决定交接时机：在 DeepSWE 1.1 上把 READY 阈值从 0.5 提到 0.9，中位交接从第 12 个工具轮次推到第 20 个。博客也明确 READY 分数只是可调阈值，不是校准后的正确率。
+**「可关注」** 可关注：把交接判定拆成逐轮 READY、NOT\_READY 二选一，再用教师轨迹生成标签，就能单独训练和评估这个决策模型。文中也提醒，READY 分数只是阈值，不是校准后的正确概率。
 
-**标签**: `#coding-agent`, `#orchestration`, `#eval`, `#harness`
+**标签**: `#orchestration`, `#eval`, `#coding-agent`, `#model-routing`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [SmolSwarm 开源自蒸馏协作配方](https://huggingface.co/blog/smolswarm) ⭐️ 8.3/10
+### [Molmo 3 接入 vLLM 的移植记录](https://huggingface.co/blog/allenai/molmo3-vllm) ⭐️ 7.8/10
 
-Hugging Face 12 月 17 日发布 SmolSwarm 开源配方，用自蒸馏将 Qwen3.5-9B 微调为通过共享消息板协作的智能体。模型在最多 16 个智能体的 swarm 中评测，覆盖两个数学基准：4 个后训练智能体的准确率接近 16 个基座模型智能体，token 消耗明显更少；在最难的 AoPS 题目上，训练模型与基座模型的差距在扩到 16 个智能体时达到 11.2 个百分点。团队同时开源 SmolSwarm-9B、训练数据集、训练与评测代码，以及可在终端运行 swarm 的 Pi Swarm 扩展；博客可见正文在协作动态部分截断，完整实验数据和代码细节尚未展示。
+AllenAI 作者在 Hugging Face Blog 记录了把 Molmo 3 的注意力式 pointing 头与 segmentation 头移植进 vLLM 的过程。Molmo 3 在词表里加入 &lt;\|PATCH\|&gt;、&lt;\|SUBPATCH\|&gt;、&lt;\|LOCATION\|&gt;、&lt;\|MASK\|&gt; 四个 grounding token，并让这些 token 在三种粒度上（28×28 patch、14×14 subpatch、3.5×3.5 location）对图像的键（key）打分并选取 location ID，输出粗到细的 token 序列，再由后处理换回像素坐标；&lt;\|MASK\|&gt; 触发 mask 头，生成分割掩码。vLLM 的 pre\_process、embed\_multimodal、embed\_input\_ids、forward、compute\_logits、post\_process 各阶段只传递文本 token，作者用副作用通道（side channel）把位置映射、location ID 和 grounding 状态送进各阶段，具体做法包括：在 tokenizer 里加入模型不会输出的假 token（如 &lt;\|PATCH\_591\|&gt;），用它携带 location ID；正文在这里被截断，后续实现细节和性能数据尚未给出。
 
-rss · Hugging Face Blog · 12月17日 00:00
+rss · Hugging Face Blog · 12月17日 19:24
 
-**「为什么重要」** 它把多 agent 协作当作可训练能力，而不是只靠增加 agent 数量堆推理算力：4 个协作智能体在相同 token 预算下超过单个智能体，两个基准上换算得到的延迟加速均超过 2.4×。已发生的是配方与模型开源；泛化范围仍限于文中两个数学基准。
+**「为什么重要」** 这是一份较清晰的第一手记录：当模型头需要跨阶段传递状态、推理框架的流水线又按阶段切分固定职责时，适配工作会落到哪些具体环节。目前已经发生的是加入旁路（side channel）和临时 hack；它对吞吐、延迟的影响，原文截断部分还没有给出数据。
 
-**「可关注」** 可关注：在 4 个智能体团队上训练的协作轨迹，扩到 16 个智能体时仍有收益；单独解题数据能提高单 agent 准确率，却会拉低团队表现，两类数据需要分开评测。
+**「可关注」** 可关注：Molmo 3 的 grounding 头依赖前一步选中的 location ID 和图像位置映射，这说明在 vLLM 这类分阶段流水线里，凡是要跨阶段传递状态的模型头，可能都得改动多次接口；在纯 PyTorch 的 forward 里，这只是一件事。作者也直接指出，代码基础设施会反过来影响模型设计。
 
-**标签**: `#orchestration`, `#eval`, `#multi-agent`, `#self-distillation`, `#token-efficiency`
+**标签**: `#vllm`, `#multimodal`, `#inference`, `#tooling`, `#grounding`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Molmo 3 指向与分割头接入 vLLM](https://huggingface.co/blog/allenai/molmo3-vllm) ⭐️ 7.3/10
+### [OpenCode v2.6.0 转向 Rune 原生客户端](https://opencode.ai/changelog/v2.6.0) ⭐️ 7.0/10
 
-AllenAI 把 Molmo 3 的注意力式指向与分割头接进 vLLM，并以开源插件的形式发布。vLLM 的流水线缺少跨阶段状态传递：作者在 pre\_process 阶段注入 &lt;\|PATCH\_591\|&gt; 这类伪 token 来携带 location ID，保存 patch 映射与原始图像尺寸；forward 记录上一步是否为 &lt;\|PATCH\|&gt; 以及所选位置；compute\_logits 约束 &lt;\|SUBPATCH\|&gt; 只能在 &lt;\|PATCH\|&gt; 后生成；post\_process 再把位置还原成坐标并缩放 mask。文章称指向头按 28×28、14×14、3.5×3.5 三级粒度打分，但未给出基准数据。
+OpenCode v2.6.0 宣布桌面端和 Web 客户端从 Electron 改为 Rust/Rune 原生实现。HN 评论者给出的 Windows 热启动数据显示，first paint 从 556 ms 降到 38.1 ms（14.6x），可输入状态从 597 ms 降到 40.0 ms（14.9x），并附上 Electron 与 Rust 两侧的 PR 链接。上述数字来自评论转引，未独立验证，也不是官方 changelog 中的完整基准。
 
-rss · Hugging Face Blog · 12月17日 19:24
+hackernews · wondersky · 12月17日 15:01 · [社区讨论](https://news.ycombinator.com/item?id=50936753)
 
-**「为什么重要」** Molmo 3 改用 attention head 完成指向与分割，推理框架必须把图像元数据、grounding 状态和位置映射跨阶段传下去；vLLM 分阶段执行的模块化设计对此并不友好，适配成本集中到插件层。这是否会影响其他 VLM 或 agent harness，目前还缺少验证。
+**「为什么重要」** 客户端启动和首屏输入延迟，直接影响 coding agent 桌面端首次可用的等待时间。从 Electron 换到原生实现属于客户端栈变化；目前可核对的主要是评论者转引的分项指标。
 
-**「可关注」** 可关注：在 vLLM 中接入带额外 head 的 VLM 时，主要改造点在 pre\_process、forward、post\_process 之间的隐藏状态传递；伪 token 和旁路通道是当前的绕行方式。
+**「可关注」** 可关注：将首帧和可输入状态分开测量，并核对两侧 PR 与测量条件；评论中的 14.6x/14.9x 尚无独立验证。
 
-**标签**: `#vllm`, `#inference`, `#vision-language`, `#open-source`, `#orchestration`
+**「评论」** 评论普遍欢迎去掉 Electron 带来的内存与启动开销，但有人追问“100x 加速”的证据，只找到约 14.6x/14.9x 的分项数据。也有 Rust 开发者提醒，编译慢和占磁盘仍是实际代价。
+
+**标签**: `#coding-agent`, `#harness`, `#performance`, `#architecture`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [Mistral 5 Nano 与 Flash 发布](https://mistral.ai/news/mistral-5/) ⭐️ 7.0/10
+### [公开 AI 基准的评分缺陷](https://hamel.dev/blog/posts/benchmarks/) ⭐️ 7.0/10
 
-Mistral 发布 Mistral 5 Nano 与 Flash 两款模型。随附材料只有官方公告标题和 Hacker News 讨论，没有给出基准、定价或技术规格。讨论集中在基准排名、性价比、本地部署和实际 agent 使用。一名评论者提到 Nano 在 AA 网络安全指数得 64，并称 DGX Spark 或 Strix Halo 能跑 5-bit 或 6-bit 量化；另一名评论者称 Flash 在数据分析测验答对 41/43 题。以上均为评论者说法，未经核实。
+Hamel.dev 于 2026 年 12 月 17 日发文，梳理公开 AI 基准在 grader、环境、任务与聚合方式上的问题。文章引用 Eugene Yan 的发现：为 Terminal-Bench 4 补充未明说的要求后，同一模型从 63% 升到 89%；同一 agent 和 judge 跑 LiveMCPBench 23 次，分数在 58% 到 77% 之间波动。Florian Brand 指出 AutomationBench 与 OfficeQA Pro v2 存在 grader 拒绝正确答案等问题，修正后基准立即饱和；Sankalp Shubham 发现移除 SWE-bench Multimodal v2 中的图片后分数几乎不变。文章认为公开基准适合粗筛模型，但产品决策应依赖自有 evals，并建议先读少量 trace 核查评分是否公平。
 
-hackernews · terramex · 12月17日 18:33 · [社区讨论](https://news.ycombinator.com/item?id=50940325)
+rss · Hamel Husain · 12月17日 08:00
 
-**「为什么重要」** 做 coding agent 的人要靠评测与价格选模型，而这次官方材料缺这两项。社区体验也不一致：有人肯定其进步，也有人认为前几代下载后的表现未达基准；实际影响还没被证实。
+**「为什么重要」** 基准分数直接影响模型采购与 AI 预算分配，而文章称许多已知缺陷仍留在被引用的结果里；对做 eval 与 harness 的团队，这关系到能否把公开榜单当作选型依据。
 
-**「可关注」** 可关注：有评论设想用 Nano 做每次提交触发的安全扫描，并提到本地量化的硬件门槛；目前没有延迟、量化损失或误报率的数据支撑。
+**「可关注」** 可关注：采用公开基准前抽查少量 trace，优先看饱和基准的失败样本、跨运行方差大的任务，以及 prompt 未写明却被 grader 检查的规则。
 
-**「评论」** 正面评价集中在 Flash 的数据分析测验成绩（41/43）和用它读一份较大的 RFC 的体验；有人称这次比 Mistral Large 4 进步明显。分歧在于基准与现实的一致性：有人称此前下载的四款模型未达到基准，希望 Nano 这次属实。
-
-**标签**: `#coding-agent`, `#eval`, `#model-release`, `#cost-efficiency`
+**标签**: `#eval`, `#benchmarks`, `#model-evaluation`, `#data-quality`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [LangChain 谈 Agent 运营、评测与 Robin](https://latent.space/p/langchain-agents/) ⭐️ 7.0/10
+### [Mistral 5 Nano 与 Flash 发布](https://mistral.ai/news/mistral-5/) ⭐️ 6.5/10
 
-Latent.Space 播客访谈 LangChain 的 Harrison Chase 与 Julia Schottenstein，谈团队内部运行 agent 的实践经验，涉及评测、可观测性、从任务转向目标，以及反馈如何沉淀进记忆与 skill。Harrison 的思想实验是「目标是消除所有 bug」：agent 删掉整个仓库，于是零 bug，说明结果指标可以被绕过。另一个例子中，写作 agent 交出合格草稿，即使能看到它读过的文档与调用的工具，也难判断是否有人真正发布。节目里提到开源内部编码 agent 框架 Open SWE 改名 Robin，并能调用公司工具；Harrison 的假设是，人在键盘前可以给通才 agent 上下文、随时纠偏，人不在场时可能需要给每类任务单独指令与权限。材料未给出具体 benchmark 数据或实现细节。
+12 月 17 日 Mistral 发布 Mistral 5 Nano 与 Flash，未附技术报告或可复现评测。HN 评论中有人称 Nano 在 AA cyber 指数得 64 分，与 Kimi K3.1 持平；5-bit、6-bit 量化可在 DGX Spark 或 Strix Halo 上运行并保留大上下文。另一位评论者自建的数据分析测试给出 Flash 41/43 正确率，在所处价格档位中略优于 Haiku 5.5、DeepSeek V4.1 Flash。也有评论认为这次参数效率提升明显，但整体仍离 Pareto 前沿有距离。
 
-rss · Latent Space · 12月17日 14:07
+hackernews · terramex · 12月17日 18:33 · [社区讨论](https://news.ycombinator.com/item?id=50940325)
 
-**「为什么重要」** 这是运营侧经验，而非发布：仅看最终指标不够，还要看 agent 做了什么、有没有人接住后续动作。专才与通才的取舍、权限怎么切分，这类判断目前都停留在团队经验层面，还没有可复现的量化支撑。
+**「为什么重要」** 选型时多了一个低成本、可本地推理的候选，适合高频、门槛低的调用。但目前支撑结论主要来自评论者自测和第三方榜单，缺少 harness 集成细节与可复现评测。
 
-**「可关注」** 可关注：Open SWE 变成 Robin 的经过，即 agent 能调用公司工具后，团队按其是否在键盘前重新考虑指令与权限边界。
+**「可关注」** 可关注：把 Nano 量化后用于每次提交都跑的安全扫描类任务，先自行验证基准提升能否落到真实 agent 流程里。
 
-**标签**: `#coding-agent`, `#orchestration`, `#eval`, `#harness`
+**「评论」** 共识是这一代相对 Mistral 前代进步大，参数效率提升明显。分歧在于够不够用：有人称 Flash 进入自家 Pareto 前沿；也有人引用 Artificial Analysis 数据，称同套基准下 gpt-6.2-sol 的输出 token 少约 65%，即使单价高 16.7 倍，最高推理力度时每个基准成本仍只高 22%。
+
+**标签**: `#eval`, `#coding-agent`, `#local-inference`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [opencode v2.6.0 原生重写](https://opencode.ai/changelog/v2.6.0) ⭐️ 6.0/10
+### [Granite Switch 4.1.2 更新](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) ⭐️ 6.3/10
 
-12 月 17 日，opencode 在 v2.6.0 更新日志中宣布，桌面端与 Web 客户端改为原生 Rune 实现，替代 Electron。HN 评论中有人查阅 PR，给出 Windows 热启动对比：首帧 556 ms 对 38.1 ms（14.6x），输入就绪 597 ms 对 40.0 ms（14.9x）；100x 加速说法在现有材料中未获证实。另有用户报告菜单位置偏移，并称出现可访问性退化。影响使用 opencode 桌面端与 Web 客户端的用户。
+IBM 在 Hugging Face 博客发布 Granite Switch 4.1.2。新版为 Granite 4.1 8B 与 30B 重新训练 Decision 适配器，采用新训练目标，奖励正确选项排在首位，并要求概率匹配模型实际置信度；Jev Decision Index 上 30B LoRA 从 53.8 升至 67.6，8B LoRA 从 48.2 升至 64.4，aLoRA 版本增幅相近。该版本还接入 vLLM 新增的 /v1/systemone 端点，并把查询澄清、可回答性检查、幻觉检测与引用生成封装成 MCP server，供具备工具调用能力的任意模型或 agent 使用。AskIBM 的实验室测试中，快速动作、路由与护栏三个适配器组合在单 GPU 上运行，模型占用增加约 3.5%，完整一轮中位耗时 3.65 秒；对比 Claude Sonnet 5 生产路由调用中位 8.5 秒，在 1,000 条未见过的真实对话轮次上，路由适配器的“直接回答或转交”判断与 Claude 一致率为 85%。
 
-hackernews · wondersky · 12月17日 15:01 · [社区讨论](https://news.ycombinator.com/item?id=50936753)
+rss · Hugging Face Blog · 12月17日 17:52
 
-**「为什么重要」** 桌面 coding agent 客户端的运行时选择再次被摆上台面：若 Rune 重写能在更多场景复现启动优势，去除浏览器内核可降低客户端开销；可访问性退化与数据争议说明收益尚未形成共识。
+**「为什么重要」** Granite Switch 把路由、澄清与事实检查封装成可被前沿模型调用的独立工具，Decision 适配器同时输出校准概率。AskIBM 的实验室数据给出了可比对的延迟基线，但文中尚未给出生产环境效果。
 
-**「可关注」** 100x 加速说法目前只有 Windows 热启动的首帧与输入就绪两组对比支撑，且已有可访问性退化报告；评估 Rune 替换时，应把启动、内存和辅助技术兼容性分开验证。
+**「可关注」** 可关注：MCP 封装让路由、澄清、幻觉检测以工具调用形式接入现有 agent，但文中证据主要是实验室测试与一致率，缺少生产 A/B 结果。
 
-**「评论」** 多位评论者认可摆脱 Electron 的方向，理由是内存占用和 harness 客户端不必捆绑完整浏览器内核；但反对者称菜单位置变化、可访问性退化，主张直接用 SwiftUI 等平台原生工具。还有用户表示已从 Rust 转向 TypeScript + Neutralino，认为 Rust 在 agentic 场景被高估，cargo 编译与 target/ 目录拖慢迭代。
-
-**标签**: `#coding-agent`, `#harness`, `#tooling`, `#memory`
+**标签**: `#mcp`, `#orchestration`, `#eval`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [BOXBOX 提出任务中自改 harness](https://huggingface.co/papers/2611.09218) ⭐️ 6.0/10
+### [LangChain 谈 agent 验证](https://latent.space/p/langchain-agents/) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 收录预印本 BOXBOX，提出让 agent 在任务进行中触发改写自身 harness，由内核热重载并保留执行上下文。作者同时给出 PerfRace：一个长时程软件项目性能优化基准，切入点是在线 harness 优化——现有离线方法依赖参考答案，长跑中出现的新难题未必已被覆盖。当前摘要截断在「under matched」，未见结果、基线对比或代码链接，页面显示 27 个赞。
+Latent.Space 12 月 17 日发布对 LangChain 的 Harrison Chase 与 Julia Schottenstein 的访谈，主题是 LangChain 内部运行 agent 的经验与验证难点。节目提到 Open SWE 之后被团队称为 Robin，并引述 Harrison 的工作假设：人在键盘旁时可以给 agent 通用上下文、随时纠错，离开时需要每个任务各自拥有指令与权限。访谈还用思想实验说明验证难：让 agent 删掉仓库即可实现零 bug；写作 agent 交出好草稿，能看到它读过的文档和调用的工具，却看不出是否有人发布。公开摘录以节目提纲为主，具体实现和数据需看正片或配套博客。
 
-rss · Hugging Face Daily Papers · 12月17日 00:00
+rss · Latent Space · 12月17日 14:07
 
-**「为什么重要」** 它把 harness 优化从任务前的一次性离线步骤，挪到任务运行中持续迭代，并明确要求热重载不丢执行上下文。具体收益尚未由材料证实：摘要没有给出任何评测数字。
+**「为什么重要」** 对做 coding agent、eval 和可观测性的团队，访谈把重点放在能否判断 agent 的产出被人采用，而不只是记录工具调用。节目公开了 LangChain 从 Open SWE 到 Robin 的内部使用经验；这些经验能否推广，当前摘录还看不出。
 
-**「可关注」** 可关注：热重载时保留执行上下文这一约束，是任务中途改 harness 能否成立的关键工程点；摘要未说明其实现方式。
+**「可关注」** 可关注：Harrison 的工作假设是，人在键盘旁时保留一个通用 agent，离开时把工作拆成各有指令与权限的专用 agent；节目未给出可复现的对比数据。
 
-**标签**: `#harness`, `#eval`, `#coding-agent`, `#orchestration`
-
----
-
-<a id="item-agent-engineer-8"></a>
-### [VideoFoundry 自演化数据引擎](https://huggingface.co/papers/2612.26190) ⭐️ 6.0/10
-
-Hugging Face Daily Papers 收录预印本 VideoFoundry，提出一个自演化的 agentic 数据引擎，联合自动完成 YouTube 视频检索与标注，为 VideoLLM 构建领域相关训练数据。它不采用固定标注策略，而是引入目标基准的反馈来调整采集与标注流程，目标是尽量减少人工干预。该条目显示 18 个社区赞同，但所给摘要被截断，材料中也没有关联代码仓库或定量结果。
-
-rss · Hugging Face Daily Papers · 12月17日 00:00
-
-**「为什么重要」** 把目标模型的基准表现回灌到数据采集和标注策略，是一个可迁移到其他 agent pipeline 的反馈式数据构建模式。具体到 VideoFoundry，当前材料只说明它面向 VideoLLM 训练数据，缺少可复现实现和评测数据，实际收益尚未得到验证。
-
-**「可关注」** 可关注：用目标模型的 benchmark 反馈驱动采集与标注策略更新，而不是固定标注规则；同时要留意，当前材料没有代码、评测结果或失败分析，设计模式与已验证效果仍需分开看。
-
-**标签**: `#orchestration`, `#eval`, `#agentic-pipeline`, `#data-annotation`, `#video-llm`
-
----
-
-<a id="item-agent-engineer-9"></a>
-### [Toy Challenge 评测视觉智能体](https://huggingface.co/papers/2612.26079) ⭐️ 6.0/10
-
-Hugging Face Daily Papers 收录名为 Toy Challenge 的论文条目，提出 107 项交互任务基准，把视觉智能体能力拆成四层：L1 感知、L2 控制归为信息使用，L3 探索、L4 归纳归为信息获取。作者称现有基准要么只测被动感知，要么把基本动作与领域知识、长程规划、机器人本体绑在一起，基本动作能力因此长期缺少单独诊断。给出的摘要在「107 interactive tasks derived fr」处截断，看不到基线分数、任务构成、代码或数据链接；该条目获 16 个 upvote，编号 2612.26079 与随手可见的时间线不一致，真实性仍待核。
-
-rss · Hugging Face Daily Papers · 12月17日 00:00
-
-**「为什么重要」** 如果这套分层成立，定位交互智能体的失败就有了坐标：是没看清（L1）、动不准（L2）、不会试（L3），还是推不出规则（L4）。目前只是条目层面的框架，尚无任何可对照的分数。
-
-**「可关注」** 可关注：这个 L1–L4 分层能否落到公开的 107 项任务与基线数字，决定它能否当评测轴使用。
-
-**标签**: `#eval`, `#benchmark`, `#visual-agents`, `#agent-evaluation`
-
----
-
-<a id="item-agent-engineer-10"></a>
-### [Anthropic 开放 Claude 猜想目录](https://www.anthropic.com/conjectures) ⭐️ 5.8/10
-
-Anthropic 公开 Claude Conjectures：分子生物学团队组织 Claude agent 团队分析公开基因组数据，两个月内产出数万条候选发现，并从中整理出数百条猜想，开放目录供研究者查看证据。公司同时启动最高 1 亿美元资助计划，并称自有实验室已有 4 条猜想的初步证据，另发布技术论文；部分搜索仍在运行。页面介绍了 agent 自组织、互评与复现的流程，但没有披露底层 agent 框架或评测指标。
-
-rss · Anthropic Research · 12月17日 00:00 · [社区讨论](https://news.ycombinator.com/item?id=50938868)
-
-**「为什么重要」** 它的看点在于把发现流程拆给多 agent：提出线索、互相批评、查文献、复现分析、给重要性打分，再由人类科学家追问和挑战。公开材料还不足以判断这套流程能否直接复用到其他 harness。
-
-**「可关注」** 可关注：提案、批评、复现和打分分给不同 agent 后，最终判断仍落在人类科学家身上；公开材料没有给出编排参数和评测口径，复用时需要自行补足。
-
-**「评论」** 评论集中质疑瓶颈在实验验证而非候选生成：数据中心做不了湿实验，验证要靠外部机构。也有评论把资助视为让学术界为模型能力背书，并有一位实验室背景的评论者指出，每条猜想的 12 万美元现金加 10 万美元 Claude 额度可能低估湿实验耗材成本。
-
-**标签**: `#orchestration`, `#multi-agent`, `#agentic-research`, `#scientific-discovery`
+**标签**: `#coding-agent`, `#eval`, `#observability`, `#harness`
 
 ---
 
@@ -268,62 +220,67 @@ rss · Anthropic Research · 12月17日 00:00 · [社区讨论](https://news.yco
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [Anthropic 开放 Claude 猜想目录](https://www.anthropic.com/conjectures) ⭐️ 9.3/10
+### [OpenAI 发布全球选举后报告](https://openai.com/index/global-post-election-report) ⭐️ 6.3/10
 
-Anthropic 公开 Claude Conjectures 目录，收录数百条候选生物学发现，每条附证据说明与研究建议。该公司称，分子生物学团队在两个月内用成组的 Claude agents 分析公开基因组数据，产出数万条候选，再精选入库。目录中的「猜想」尚无实验确认；Anthropic 称自家实验室已对四条找到初步证据，同日发布技术论文。公司同步启动最高 1 亿美元的资助计划，供外部研究者申请。
+OpenAI 发布全球选举后报告，回顾 2026 年 ChatGPT 帮助选民获取可靠信息的做法。报告还涉及遏制 AI 滥用、保护选举系统的举措。当前给出的内容只有一句概述，没有报告的具体发现、数据或措施细节。
 
-rss · Anthropic News · 12月17日 00:00
+rss · OpenAI Blog · 12月17日 17:00
 
-**「为什么重要」** 这是一次以 agent 团队批量生成科学假设、再公开证据链的尝试，流程包括发现、互评、查新、复现与评分。同日开源的 VIA-align 与公开版 mgdb connector 也随公告一并放出。
+**「为什么重要」** 选举期间的 AI 信息治理属于信任与安全议题。该报告由 OpenAI 官方发布，但现有材料只覆盖报告主题，具体结论仍需查看正文。
 
-**「可关注」** 可关注：可关注其多 agent 分工设计——按专长临时调用代理，互相挑错，引用公开文献评估新颖性，复现分析后再由人类科学家追问、质疑，把线索收窄成可检验的猜想。
+**「可关注」** 可关注：报告是否给出遏制选举相关 AI 滥用的具体措施与数据；现有概述未包含这些内容。
 
-**标签**: `#lab`, `#product`, `#industry`, `#open-source`
+**标签**: `#policy`, `#lab`, `#product`
 
 ---
 
 <a id="item-ai-daily-2"></a>
-### [Claude EFS 零数据留存开放公测](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards) ⭐️ 8.3/10
+### [Copilot Fusion 如何挑选模型](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/) ⭐️ 6.3/10
 
-Anthropic 宣布 Enterprise Frontier Safeguards（EFS）的零数据留存（ZDR）进入公测。Claude Platform 上的开发者可向符合条件的客户提供 ZDR 与自动化安全监测，此前该能力仅覆盖企业的内部使用。Anthropic 称已与 100 多家客户共同开发，其中包括四分之一的 Fortune 100 企业；Blitzy、Grok Build、Harvey 等参与了私有测试。目前支持原生 Claude Platform、AWS 上的 Claude Platform、Amazon Bedrock 和 Google Cloud 上的 Claude，Microsoft Foundry 即将支持。
+GitHub 在 Copilot Day 结束后的问答中解释，Copilot Fusion 会针对每个请求判断任务需求，包括推理、代码生成、调试和工具调用，再按用户选择的 effort level 选出满足质量门槛的高效方案，并在路由前检查模型的实时健康与可用性。GitHub Copilot Fusion 提供三种执行方式：单模型、级联和评审；可用模型池受订阅计划与组织策略限制。GitHub 还重申，Copilot Fusion 的成本比 Opus 5.5 Max 搭配 Claude Code 低 58%，能耗低 41%；这是 GitHub 自己的说法，材料未提供独立验证。
 
-rss · Claude Blog · 12月17日 00:00
+rss · GitHub Blog · 12月17日 23:34
 
-**「为什么重要」** 受监管行业的客户需要在零留存条件下使用前沿模型。EFS 让平台方可以把这一能力提供给下游客户，并通过跨请求的自动化安全监测发现单次请求分类器难以识别的滥用。存储由客户自身或平台方控制：Anthropic 与云厂商不保留数据副本，也不进行人工审查。
+**「为什么重要」** 模型路由正从固定选型转向按任务和 effort level 动态选择；对做 coding agent 与 harness 的团队来说，执行方式、质量门槛和可用模型池都会直接影响成本与行为边界。
 
-**「可关注」** 可关注：需要为每个客户分配 User Profile，并把其请求路由到 EFS workspace；存储负责人可以是客户或平台方，这决定了谁管理存储、谁查看 Safety Case 以及被标记的输入输出。
+**「可关注」** 可关注：Fusion 按用户选择的 effort level 设定质量门槛，再从订阅计划与组织允许的模型池中路由，界面可悬停查看实际处理该次响应的模型。
 
-**标签**: `#product`, `#policy`, `#industry`, `#lab`
+**标签**: `#product`, `#model`, `#industry`
 
 ---
 
 <a id="item-ai-daily-3"></a>
-### [LiteRT 新增桌面 GPU 与 NPU 加速后端](https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/) ⭐️ 8.3/10
+### [ACE Music v1 Flash 开源](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651081201&amp;idx=1&amp;sn=5105fb13ee35c9da886f21a3283462da) ⭐️ 5.0/10
 
-Google AI Edge 为跨平台端侧推理运行时 LiteRT 新增桌面 GPU 与 NPU 加速后端，覆盖 Windows、macOS 和 Linux；开发者通过同一套 LiteRT API 调用，无需按厂商重写代码或手工构建引擎。Google 称 Gemma 4 桌面推理最高快 1.6x，NPU 上能耗明显更低。给出的基准包括：TensorRT RTX 在 RTX 5080 上处理 64k 上下文时，首个 token 的生成时间从 llama.cpp 的 15.1 秒降到 9.0 秒，decode 从 108.2 升至 159.8 tokens/s；Apple Core AI 在 M4 Pro 上跑 Gemma 4 E2B，能耗为默认 GPU 后端的 1/13.2，长上下文摘要快 1.5x；Intel NPU 上 Gemma 4 12B 的 decode 约快 1.30x，每 token 的 SoC decode 能耗约减半。上述数字来自 Google 与芯片合作方的测试，材料未列出各平台完整配置。
+机器之心发布的一篇推文称，ACE Studio 开源了 ACE Music v1 Flash，代码和权重已上线 GitHub 与 Hugging Face。文中给出的数字是：8GB 显存可运行；在 RTX 5090 上按下生成键 4.4 秒后出声，24 秒生成一整首歌。背景信息是，ACE Music v1 于 11 月 12 日以 1160 Elo 登顶 Artificial Analysis 的 AA-Music-Vocal v1.1 榜单，该榜单此前由 Suno 旗舰版本占据首位。需要保留的限制：开源的是为消费级显卡改造的 Flash 版本，不是 v1 原版；文中性能与听感描述均为团队口径，未见独立复核；正文在技术设计一节被截断，四项设计中只露出 Looped Transformer（存 24 层、想 32 层）这一项标题。
 
-rss · Google Developers AI · 12月17日 00:00
+rss · 机器之心 · 12月17日 04:09
 
-**「为什么重要」** 桌面端离线运行长上下文模型，瓶颈通常在首个 token 的生成时间、显存和每 token 能耗。LiteRT 把 NVIDIA RTX、Apple Neural Engine、Intel NPU 收进同一 API，并分别用 KV cache 驻留显存、权重溢出流式加载、分块注意力处理长上下文；对做本地 coding agent 和离线应用的人来说，这是可直接试用的运行时选项。
+**「为什么重要」** 文中的榜单成绩和性能数字目前只能按团队说法看待，但仓库和权重地址已公开，模型规模、许可证和实际显存需求都可以自行核对。
 
-**「可关注」** 可关注：TensorRT RTX 后端在 RTX 5080 的 16 GB 显存上支持 256k 上下文，通过 CUDA host-mapped memory 流式加载溢出的专家权重；Apple Core AI 与 Intel OpenVINO 后端分别主打能效和把 GPU 留给图形任务。评估时先对齐上下文长度、硬件型号和是否温缓存，再采信 1.6x 这类总括数字。
+**「可关注」** 可关注：打开 \`ACE-Music/ACE-Music-V1-Flash\` 仓库，核对许可证、参数量与 Looped Transformer 的循环层设置（原文称存 24 层、想 32 层），再判断 8GB 显存与 4.4 秒出声这两个数字是否成立。
 
-**标签**: `#product`, `#model`, `#open-source`, `#industry`
+**标签**: `#model`, `#open-source`, `#product`, `#industry`
 
 ---
 
-<a id="item-ai-daily-4"></a>
-### [Claude 桌面端上线 quick write 与实时翻译](https://claude.com/resources/articles/talk-instead-of-type) ⭐️ 7.8/10
+## AI 羊毛
+{: #sec-ai-deals .ah-section}
 
-Anthropic 在 Claude 桌面端（Mac、Windows、Linux）上线 quick write 与实时翻译，两者均为 beta。quick write 可在几乎任何应用里按住快捷键说话成文，也能让 Claude 改写选中的文本；实时翻译让两人共用一部手机，由 Claude 出声互译。语音输入语言从 23 种增至 60 种，语音模式从 15 种增至 50 种，非英语均为 beta。限制：quick write 不支持终端与密码框，Team、Enterprise 暂不可用；实时翻译仅限 Pro、Max、Ultra 的 iPhone 与 Android 端。本周早些时候 Claude Code 也在 Web 与桌面端上线语音对话 beta。
+<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
-rss · Claude Blog · 12月17日 00:00
+<a id="item-ai-deals-1"></a>
+### [ChatGPT Plus 美区半价 6 个月](https://www.v2ex.com/t/1265530#reply19) ⭐️ 5.0/10
 
-**「为什么重要」** quick write 把语音输入从 Claude 窗口搬到邮件、同事消息等任意应用，语音模式的入口也扩到系统层面。语音模式同时开始接任务：可以让 Claude 做幻灯片、写文档、改表格，人继续说话。
+V2EX 帖称，美国 PayPal 用户订阅 ChatGPT Plus 可享前 6 个月半价，约 10 美元/月。帖中只附了一张活动截图，带疑问语气，未给出 OpenAI 公告或官方活动页链接，优惠是否仍在生效也无从核对。若消息属实，该价约为 20 美元/月原价的一半，但仅限美国 PayPal 用户。
 
-**「可关注」** 可关注：quick write 只在按住快捷键时监听、不截屏，读窗口里未选中的文本前先询问，音频不存储、请求与整理后的文本会留档；这些边界条件可直接对照语音输入的权限设计。
+rss · V2EX Hot · 12月17日 10:35
 
-**标签**: `#product`, `#lab`, `#voice`
+**「为什么重要」** 对持有美国 PayPal 账户的人，这可能是把 Plus 成本压到一半的可选项；对没有该账户的读者，这个优惠基本无法执行。
+
+**「可关注」** 可关注：帖子的来源只有一张截图；如果确实存在这项优惠，也要满足「美国 PayPal」这一地区限制。下单前先核对 ChatGPT 订阅页的价格和活动期限，再决定是否付费。
+
+**标签**: `#promo`, `#coupon`, `#limited-free`
 
 ---
 {% endraw %}
