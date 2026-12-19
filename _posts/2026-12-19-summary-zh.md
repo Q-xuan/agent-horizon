@@ -6,37 +6,33 @@ lang: zh
 ---
 
 {% raw %}
-> 从 229 条内容中筛选出 20 条重要资讯。
+> 从 234 条内容中筛选出 16 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">5条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">8条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">7条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">5条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">7条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">4条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [Mastra core 1.91.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [ChatGPT 智能 UI 响应格式](#item-harness-arch-2) ⭐️ 7.8/10
-3. [adk-python v1.40.0 安全加固](#item-harness-arch-3) ⭐️ 7.3/10
-4. [OpenAI Agents JS 实时包 0.24.0 发布](#item-harness-arch-4) ⭐️ 7.3/10
-5. [OpenAI Codex 插件示例仓库登榜](#item-harness-arch-5) ⭐️ 5.5/10
+1. [MCP SDK v2.4.0 发布](#item-harness-arch-1) ⭐️ 8.8/10
+2. [Agents SDK v0.28.0 发布](#item-harness-arch-2) ⭐️ 7.8/10
+3. [adk-python v1.40.0 安全加固](#item-harness-arch-3) ⭐️ 7.8/10
+4. [ChatGPT 智能 UI 响应格式解析](#item-harness-arch-4) ⭐️ 7.8/10
+5. [openai/plugins 公布插件布局](#item-harness-arch-5) ⭐️ 6.0/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [Qwen4 harness LoRA 发布](#item-agent-engineer-1) ⭐️ 8.3/10
-2. [Google 发布 Gemini Helium 模型](#item-agent-engineer-2) ⭐️ 7.5/10
-3. [Anthropic 开源 Rattle 语言与编译器](#item-agent-engineer-3) ⭐️ 7.0/10
-4. [OpenAI GPT-Live-1.2 支持全双工视频](#item-agent-engineer-4) ⭐️ 7.0/10
-5. [AutoCV-Bench 评测自主视觉工程](#item-agent-engineer-5) ⭐️ 6.5/10
-6. [ARC-AGI-3D：3D 任务执行基准](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [SubtleLens 测双人互动行为感知](#item-agent-engineer-7) ⭐️ 6.0/10
-8. [Codar-Bio-Bench：生信智能体开放式评测](#item-agent-engineer-8) ⭐️ 6.0/10
+1. [Gemini Helium 模型发布](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [llm-openai-via-codex 0.1a1 发布](#item-agent-engineer-2) ⭐️ 6.3/10
+3. [GPT-Live-1.2 支持全双工视频流](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [Anthropic 发布 Rattle 语言](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [Rattle 解析器三处 bug](#item-agent-engineer-5) ⭐️ 5.5/10
+6. [Databricks 开源 Unity 本体](#item-agent-engineer-6) ⭐️ 5.5/10
+7. [Atlassian CEO 质疑全自动暗工厂](#item-agent-engineer-7) ⭐️ 5.5/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [GPT-Live-1.2 加入全双工视频](#item-ai-daily-1) ⭐️ 8.8/10
-2. [Gemini Helium 发布机器人插件](#item-ai-daily-2) ⭐️ 8.8/10
-3. [Gemma 4 31B 用 RL 压缩 SQL 推理](#item-ai-daily-3) ⭐️ 8.3/10
-4. [OpenAI 评估人类监督 Codex 科研决策](#item-ai-daily-4) ⭐️ 7.3/10
-5. [Intelligent UI 实现拆解](#item-ai-daily-5) ⭐️ 6.8/10
-6. [OpenAI 在 Etched 芯片上加速推理](#item-ai-daily-6) ⭐️ 6.8/10
-7. [Copilot Fusion 选模答疑](#item-ai-daily-7) ⭐️ 6.8/10
+1. [GPT-Live-1.2 加入全双工视频](#item-ai-daily-1) ⭐️ 9.3/10
+2. [OpenAI 测量 Codex 研究人工监督](#item-ai-daily-2) ⭐️ 7.3/10
+3. [OpenAI 拆解 ChatGPT 智能界面架构](#item-ai-daily-3) ⭐️ 6.8/10
+4. [Claude 提出 270 条生物学猜想](#item-ai-daily-4) ⭐️ 5.0/10
 
 ---
 
@@ -46,71 +42,71 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [Mastra core 1.91.0 发布](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.91.0) ⭐️ 7.8/10
+### [MCP SDK v2.4.0 发布](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0) ⭐️ 8.8/10
 
-@mastra/core@1.91.0 发布。SandboxComputer 增加 accessibility 部件，Agent 可按 ref 读取、操作并 setText 桌面控件，不再只依赖像素坐标；实验性 PlatformSandbox 桌面模板同时提供截图、输入控制和 noVNC 查看链接。知识导入器获得只读回读接口 ctx.items.lookup 与 ctx.knowledge，由 @mastra/pg、@mastra/libsql 新增的 body-hash 列支撑，可判断页面是否被人工修改。vault.recoverBindingToken\(\) 让多副本 trusted broker 复用当前会话 token，避免副本之间互相失效。
+MCP Python SDK v2.4.0 加入内置 OAuth 客户端、Agent Skills 扩展、统一扩展 API 和客户端/服务端中间件。OAuth 客户端由 mcp.client.oauth 提供，BrowserAuth、OAuthApp、ClientCredentialsAuth、BearerAuth 分别覆盖 CLI、多用户 Web、服务账号和已有令牌场景；SDK 负责令牌获取、存储与刷新。Skills 扩展（SEP-2640）允许服务端随工具发布技能目录，客户端列出并读取文件，并校验大小与 SHA-256。此次新增 Python 3.15 支持，移除 Python 3.10，并标记 OAuthClientProvider 等旧 provider 弃用。
 
-github · PaulieScanlon · 12月18日 11:00
+github · maxisbey · 12月18日 23:33
 
-**「设计要点」** 工具层把桌面自动化从像素坐标改为 accessibility 控制树，按 ref 执行读取、操作和文本输入；知识层在数据库保存 body hash 作为基线，用于区分导入内容与人工编辑。多副本 token 改为恢复当前会话而非轮换，Valkey Streams 则删除已确认的工作流事件，防止流体积膨胀。
+**「设计要点」** OAuth 层把令牌存储抽成 OAuthStore，BrowserAuth 默认放内存，FileOAuthStore 将令牌加密写入文件；Web 场景由 OAuthApp 统一管理多用户令牌，缺权时抛 AuthorizationRequiredError，任一共享存储的进程都可处理回调。扩展层用 Method 一次声明方法名、参数类型和结果类型，服务端与客户端共用，并支持声明依赖、启动/停止钩子以及双向中间件；服务端中间件按 on\_call\_tool、on\_list\_tools 等类型化钩子拦截请求。
 
-**「改了什么」** 新增桌面 accessibility 控制树与实验性桌面模板；知识导入器支持回读写入结果并检测人工编辑；vault 增加多副本 token 恢复；Knowledge.reembed\(\) 增加实验性 pauseOnError。@mastra/playground-ui 移除多个活动组件的 appearance prop 及 ActivityAppearanceProvider 等外观接口，会破坏现有调用。
+**「改了什么」** 相对 2.3，新增完整 OAuth 客户端和 Skills 扩展，扩展可以声明依赖、加中间件并参与生命周期，客户端可挂中间件，服务端中间件改为类型化 MethodMiddleware。运行环境新增 Python 3.15，移除 Python 3.10；旧的 OAuthClientProvider 等迁移期弃用。
 
-**标签**: `#sandbox`, `#tools`, `#memory`, `#runtime`
+**标签**: `#mcp`, `#permissions`, `#runtime`, `#tools`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [ChatGPT 智能 UI 响应格式](https://openai.com/index/how-we-built-intelligent-ui) ⭐️ 7.8/10
+### [Agents SDK v0.28.0 发布](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) ⭐️ 7.8/10
 
-OpenAI 工程博客介绍 ChatGPT 的 Intelligent UI：模型不只用文本作答，还能输出由 JSX 组件和 JavaScript 交互逻辑组成的自定义界面。回复格式类似 MDX，组件来自 OpenAI 自建的 box、text 等底层原语，交互沿用 React 的状态、绑定和回调。为接入该格式，响应栈新增服务端编译器、客户端运行时和平台原生渲染器。原文只讲了设计动机与格式取舍，未披露沙箱、流式渲染或安全边界。
+openai-agents-python v0.28.0 于 2026-12-18 发布。新增可选的类型化 A2A 客户端提升 Python agent 互操作能力；流式运行能区分模型失败与 guardrail 失败；集成可检查并移除 trace processor；MCP 增加过期 Streamable HTTP 会话续期和按 agent 审批本地 MCP 工具调用；VoicePipeline 新增可选语音合成限制。changelog 只列出 PR 链接，未注明 breaking change。
 
-rss · OpenAI Engineering · 12月18日 08:00
+github · openai-sdks\[bot\] · 12月18日 17:02
 
-**「设计要点」** 响应栈分三层：服务端编译器、客户端运行时、平台原生渲染器。组件粒度选在底层，模型能组合未预设的界面，又不必每次重建整套 UI；JavaScript 状态与回调由客户端运行时承接。格式对 Markdown、JSX、JavaScript 的偏离被限定在安全与延迟要求内。
+**「设计要点」** A2A 客户端为可选启用；MCP 的会话续期和本地工具审批都是 opt-in；运行时可统一管理 trace processor，并把流式运行中的模型失败与 guardrail 失败分别归因。
 
-**标签**: `#runtime`, `#tools`, `#planning`
+**「改了什么」** 相对 v0.27.0，新增类型化 A2A 客户端、VoicePipeline 语音合成限制、可检查并移除 trace processor，以及 MCP 的两项 opt-in 能力：过期 Streamable HTTP 会话续期、按 agent 审批本地 MCP 工具调用。修复覆盖恢复运行时复查 shell 与 patch 工具审批、A2A 请求大小检查与嵌套回复内存占用、取消后的 sandbox/runner 清理，以及 Codex 显式工具环境不泄漏宿主凭据。
+
+**标签**: `#a2a`, `#runtime`, `#tools`, `#observability`, `#agents`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [adk-python v1.40.0 安全加固](https://github.com/google/adk-python/releases/tag/v1.40.0) ⭐️ 7.3/10
+### [adk-python v1.40.0 安全加固](https://github.com/google/adk-python/releases/tag/v1.40.0) ⭐️ 7.8/10
 
-google/adk-python 发布 v1.40.0，以安全加固为主。YAML agent 配置屏蔽 yaml/ruamel 反序列化入口、内部开关和私有内置工具名；CLI 校验 app\_name 与 Dockerfile 字面值，并把 RUN/CMD 改为 exec 形式。工具层为 RestApiTool、OpenAPIToolset、load\_web\_page 等加 SSRF 防护，补 BigQuery SQL 注入校验和 Spanner database\_id 语法校验。LiteLLM 代理文件上传被限制在已配置代理端点内，代理未知时 fail closed。
+google/adk-python 发布 v1.40.0，主体是一批安全加固修复（\#8745）。YAML agent 配置封堵 yaml/ruamel 反序列化入口、内部 ADK 开关与私有内置工具名；CLI 对 app\_name 和 Dockerfile ENV/字面量做换行校验，RUN/CMD 改用 exec 形式。依赖改为 authlib&gt;=1.9.1,&lt;2、opentelemetry-api/sdk 上界 &lt;=1.45.2；legacy v0 session 的 events.actions unpickle 收窄到 ADK、Pydantic 与标准库类型白名单。工具层给 RestApiTool、OpenAPIToolset、APIHubToolset、ApplicationIntegrationToolset、load\_web\_page、ComputerUseToolset 加 SSRF 防护（host/IP 校验、IP pinning、禁重定向，私有网访问需 allow\_private\_network\_access 显式开启），BigQuery 加 SQL 注入防护并把 WriteMode.PROTECTED 限定在会话匿名数据集，Spanner 在建库前校验 database\_id 语法，ExecuteBashTool 允许列表按整 shell token 匹配。
 
 github · gao-yuhan · 12月18日 01:52
 
-**「设计要点」** 运行时把权限与沙箱约束下沉到配置加载、工具执行和会话存储：YAML 配置只开放受控入口，工具调用校验主机/IP、SQL 语法与 shell 整 token 白名单。代理上传和未知端点默认拒绝，会话反序列化限定 ADK、Pydantic 与标准库数据类型。
+**「设计要点」** 边界默认拒绝：LiteLLM 代理端点未知时 fail closed，SSRF 防护默认挡私有网访问、需显式 opt-in，legacy session 反序列化走显式白名单。
 
-**「改了什么」** 相对 v1.39.1，这一版集中补安全边界：依赖要求 authlib&gt;=1.9.1,&lt;2，OpenTelemetry 上限抬到 &lt;=1.45.2；legacy v0 events.actions 仅按白名单反序列化；StaticPool 关闭 pool\_reset\_on\_return 避免并发内存 SQLite 回滚。功能上，LiteLLM Proxy 请求开始转发会话 ID 为 x-litellm-session-id，并移除 UrlContextTool、BuiltInCodeExecutor 等对旧 Gemini 1.x/2+ 的模型 ID 判断。
+**「改了什么」** 相对 v1.39.1，安全面补上上述全部项：YAML 配置、CLI/Dockerfile 渲染、依赖区间、session 反序列化白名单、多类工具的 SSRF 与 SQL 注入防护。功能面新增把 ADK session ID 作为 x-litellm-session-id 转发到 LiteLLM Proxy，并去掉 Gemini 1.x / 2+ 的过时模型 id 判断；eval 对 Gemini 4+ 与无编号当前模型改传 ThinkingLevel，Gemini Developer API 上 Gemini 3+ 开启 server-side tool 与 function tool 组合。
 
-**标签**: `#runtime`, `#tools`, `#permissions`, `#sandbox`
+**标签**: `#permissions`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-4"></a>
-### [OpenAI Agents JS 实时包 0.24.0 发布](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents-realtime%400.24.0) ⭐️ 7.3/10
+### [ChatGPT 智能 UI 响应格式解析](https://openai.com/index/how-we-built-intelligent-ui) ⭐️ 7.8/10
 
-openai/openai-agents-js 发布 \`@openai/agents-realtime@0.24.0\` 补丁版，同时把 \`@openai/agents-core\` 升到 0.24.0。主要新能力是一项需要显式开启的 MCP 审批策略：在 agent 上设置 \`mcpConfig.toolNeedsApproval = true\`，每次调用本地 MCP 工具时都要求审批；也可以传入回调，由回调决定哪些调用需要审批。该发布附带明确限制：先升级所有 worker 再开启策略；工具发生变化后要开启新的 run；审批前要先恢复待处理的 run；已保存的审批不能授权这些调用（\#2903）。实时侧修了两处：输入字幕默认使用 \`gpt-live-transcribe\`，以及 WebSocket 音频在手动打断后重新触发播放的问题。
+OpenAI 工程博客介绍 Intelligent UI：ChatGPT 不再只输出文本，可用为单次回答定制的界面作答，界面由 JSX 组件和 JavaScript 交互逻辑渲染。模型用 box、text 等底层原语组件组合布局，用 state、绑定和回调实现交互，格式接近 MDX，但组件集由 OpenAI 自建。为支持该格式，团队在响应栈中加入服务端编译器、客户端运行时和平台原生渲染器，称这是 ChatGPT 上线以来对响应系统的最大改动之一。源文截断，沙箱、失败模式与具体约束未展开。
 
-github · openai-sdks\[bot\] · 12月18日 04:13
+rss · OpenAI Engineering · 12月18日 08:00
 
-**「设计要点」** 本地 MCP 工具的权限控制按每次调用执行；审批选择放在 \`mcpConfig.toolNeedsApproval\` 上，可以是布尔值，也可以是回调。授权依赖 worker 版本、待处理 run 的恢复状态和工具列表的当前值来保证；系统会排除已保存的审批，不用于授权这类调用。
+**「设计要点」** 运行时分为服务端编译器、客户端运行时与平台原生渲染器。组件粒度在“能组合未预期界面”和“不必每次重建整套 UI”之间取舍；语法沿用 Markdown、JSX、JavaScript，偏离部分受安全与延迟要求约束，以便把训练重点放在判断力上。前期 HTML 方案受生成慢、移动端 WebView 性能与割裂感限制；预置卡片则难以覆盖长尾请求。
 
-**「改了什么」** 新增 \`mcpConfig.toolNeedsApproval\`，为本地 MCP 工具提供按调用审批，并支持回调筛选。Realtime 输入字幕的默认模型改为 \`gpt-live-transcribe\`，可通过 \`audio.input.transcription\` 换模型，或传 \`null\` 关闭字幕。迟到的 WebSocket 音频不再在手动打断后重新开始播放（对应 openai/openai-agents-python\#6227）。依赖 \`ws\` 从 8.23.1 升到 8.23.2。
-
-**标签**: `#mcp`, `#permissions`, `#tools`, `#runtime`
+**标签**: `#runtime`, `#tools`, `#sandbox`
 
 ---
 
 <a id="item-harness-arch-5"></a>
-### [OpenAI Codex 插件示例仓库登榜](https://github.com/openai/plugins) ⭐️ 5.5/10
+### [openai/plugins 公布插件布局](https://github.com/openai/plugins) ⭐️ 6.0/10
 
-openai/plugins 登上 GitHub trending。仓库是 Codex 插件示例集合，每个插件放在 plugins/ 下的单独目录中，必须有 .codex-plugin/plugin.json 清单，可选附带 skills/、.app.json、.mcp.json、插件级 agents/、commands/、hooks.json、assets/ 等扩展面。默认 marketplace 文件在 .agents/plugins/marketplace.json，指向标准的 plugins/ 目录。用 API key 登录的用户另有独立 marketplace。材料只是 README 片段，没有实现细节、发布说明或版本变更。
+GitHub Trending 收录 openai/plugins，仓库收集 Codex 插件示例。每个插件位于 plugins/ 下，必须带 .codex-plugin/plugin.json 清单，并可选附带 skills/、.app.json、.mcp.json、插件级 agents/、commands/、hooks.json、assets/ 等文件或目录。默认 marketplace 位于 .agents/plugins/marketplace.json，指向标准 plugins/ 目录；摘录还提到 API key 登录用户使用单独 marketplace，但 README 片段在此截断，未给出规范、版本或变更记录。
 
-rss · GitHub Trending Daily · 12月18日 23:00
+rss · GitHub Trending Daily · 12月19日 01:50
 
-**「设计要点」** 插件由清单文件声明，并按目录约定发现；skills、MCP、子 agent、命令、hook 各自作为可选扩展面挂在插件目录下。marketplace.json 作为索引层指向插件根目录，并按登录方式区分默认 marketplace 与 API key 用户的独立 marketplace。
+**「设计要点」** 插件以 .codex-plugin/plugin.json 为必需清单，skills/、.app.json、.mcp.json、插件级 agents/、commands/、hooks.json、assets/ 均为可选伴随面；默认 marketplace 由 .agents/plugins/marketplace.json 指向标准 plugins/ 目录。
 
 **标签**: `#tools`, `#mcp`, `#subagents`, `#runtime`
 
@@ -122,128 +118,115 @@ rss · GitHub Trending Daily · 12月18日 23:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [Qwen4 harness LoRA 发布](https://huggingface.co/blog/qwen4-harness-adapters) ⭐️ 8.3/10
+### [Gemini Helium 模型发布](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) ⭐️ 7.0/10
 
-Hugging Face 发布 Qwen4-35B-A3B-pi-adapted：一个用 RL 在 Pi coding agent 内部训练出的 LoRA 适配器，同时覆盖 low、high、xhigh 三档 reasoning level，并放出适配器权重和合并后的 llama.cpp GGUF。训练使用 TRL 的 AsyncGRPOTrainer，数据来自 UltraTerminal 的软件工程和终端任务，训练配方也已公开。官方称在 SWE-bench Pro Hard 上，high 档适配器的解出率为 69.3%（avg@3），每次成功尝试的输出 token 数量比 low 档基座模型少 21%。这些数字由发布方自行报告，尚未独立复现；token 统计另用了一组任务，只包含所有展示模型都解出的题，和计算解出率所用的任务集不同。
+Hacker News 上一条提交指向 Google 官方博客，宣布新的 Gemini 模型家族 Gemini Helium。该条目没有附带博客正文，因此没有参数、基准数字、价格和上下文长度可供核对。讨论主要围绕 Gemini 命名难记展开；有一条评论引用第三方 KradleBench 的 Minecraft 多智能体长时程基准，称 Helium 是 Google 表现最好的模型，速度快、适合延迟敏感任务，但这是单条未经核实的说法。需要做模型路由或重设 eval 基线的 agent 工程师，目前只能从这条提交得知发布存在，拿不到可用的技术细节。
 
-rss · Hugging Face Blog · 12月18日 00:00
+hackernews · \_hmj · 12月18日 16:33 · [社区讨论](https://news.ycombinator.com/item?id=50953587)
 
-**「为什么重要」** 对需要按 reasoning effort 调节成本和准确率的 coding agent 来说，这条路是用一个 LoRA 覆盖三档，而不是每档单独训。若 21% 的 token 节省可以复现，high 档就不必付出比 low 更多的输出成本；目前只有发布方自报的结果，并且 token 统计所用任务集不同。
+**「为什么重要」** Google 官方确实发布了一个新模型家族，但条目没有给出能力、价格或限制，无法据此判断是否需要重跑评测或调整路由。唯一的具体性能指向来自评论区的一条第三方基准引用，尚未核实。
 
-**「可关注」** 可关注基线训练里的一个信号：作者发现 high 档在已解题上的输出长度开始接近 low，于是测试去掉 GRPO 默认优势归一化、调整长度惩罚和任务混合；三档的长度惩罚上限分别为 8k、16k、32k token，同一任务在三档各采一组 rollout，再对三档损失取平均后更新。
+**「可关注」** 可关注：等 Google 博客正文或模型卡出现后，再对照延迟、上下文长度和价格评估是否进入路由候选；那条 Minecraft 基准里的延迟敏感说法，目前只有一条评论支撑。
 
-**标签**: `#harness`, `#coding-agent`, `#eval`, `#lora`, `#open-weights`
+**「评论」** 多数评论认为 Gemini 的命名让人分不清各代模型，也难以与其他厂商横向比较，有人把它比作 mid-2010s 每周冒出新 JS 框架的年代。另有用户认为 Google 的品牌形象受到搜索产品和助手产品拖累。产品体验方面，有人吐槽 Gmail/Docs 里 Gemini 的邮件草稿质量，也有人问这些产品到底用的是哪个 Gemini 型号。
+
+**标签**: `#eval`, `#orchestration`, `#model-release`, `#coding-agent`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Google 发布 Gemini Helium 模型](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) ⭐️ 7.5/10
+### [llm-openai-via-codex 0.1a1 发布](https://github.com/simonw/llm-openai-via-codex/releases/tag/0.1a1) ⭐️ 6.3/10
 
-Google 在官方博客发布 Gemini Helium 模型，Hacker News 上的讨论获得 544 分、447 条评论。所给材料只有标题、链接和评论片段，公告正文里的基准数据、定价、上下文长度和 API 细节均未提供。评论中有人称，在 Minecraft 里运行的多智能体长时程基准上，Helium 是表现最好的 Google 模型，速度和智能的平衡适合延迟敏感任务；也有人称，它在 IPA 标注和副语言特征识别等音频感知任务上表现突出。这些都属于第三方经验描述，并非公告披露的数据。
+simonw 发布 llm-openai-via-codex 0.1a1 alpha。该版本升级以兼容 llm&gt;=0.32，修复 Datasette Agent 等应用可能向 Codex 发送空 prompt 的问题；新增面向支持模型的 \`-o reasoning\_effort none\` 与 \`-o reasoning\_effort max\`。此外，Codex 会拒绝 llm --schema 和 llm --schema-multi 生成的、缺少 \`additionalProperties\` 的 schema，此版本修复了该错误。
 
-hackernews · \_hmj · 12月18日 16:33 · [社区讨论](https://news.ycombinator.com/item?id=50953587)
+github · simonw · 12月18日 07:10
 
-**「为什么重要」** 对正在选择模型的 agent 工程师来说，新模型发布通常意味着要重跑评测并更新基线，但目前还无法从材料判断这次发布是否会改变选型结论。
+**「为什么重要」** 对通过 llm --schema 或 llm --schema-multi 把结构化输出接到 Codex 后端的链路，schema 缺少 \`additionalProperties\` 是一个具体的兼容障碍，0.1a1 在插件侧修复了这条拒绝路径。空 prompt 与 reasoning\_effort 的调整同样服务于调用兼容；版本仍属 alpha。
 
-**「可关注」** 评论指出，模型在不同 thinking level 下给出的结果差异比近期其他模型更大，因此评测时需要固定推理档位，否则对比数据没法看。
+**「可关注」** 使用 llm --schema 或 llm --schema-multi 向 Codex 模型传 schema 时，0.1a1 修复了因缺少 \`additionalProperties\` 被拒的错误，该版本目前仍是 alpha。
 
-**「评论」** 评论中的共识是 Gemini 模型本身有竞争力，有争议的地方在于命名难以横向对比，以及 Google 的品牌认知拖累了评价。具体体验集中在音频感知能力，以及多智能体长时程任务上的表现。
-
-**标签**: `#eval`, `#coding-agent`, `#orchestration`, `#model-release`
+**标签**: `#coding-agent`, `#harness`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Anthropic 开源 Rattle 语言与编译器](https://github.com/anthropics/rattle) ⭐️ 7.0/10
+### [GPT-Live-1.2 支持全双工视频流](https://openai.com/index/introducing-gpt-live-1-2/) ⭐️ 6.0/10
 
-Anthropic 研究人员开源 Rattle，一个面向 AI 生成代码的早期研究阶段语言与编译器，目标包含形式化细化与验证。作者在 Hacker News 上答疑，称提前分享研究工件以征集语言设计反馈。材料未给出基准测试、评测数据或生产使用情况；评论指出验证所依赖的假设（如公平性概念）文档不全。
+OpenAI 发布 GPT-Live-1.2，官方标题写明支持 full-duplex 视频流。该 HN 条目只有标题和评论，未给出 API 形态、延迟、价格、基准测试或兼容性变更。对做实时多模态与语音 agent 的团队，这是需要扫描的新品，但能否用于生产还缺参数。
 
-hackernews · guybedo · 12月18日 16:15 · [社区讨论](https://news.ycombinator.com/item?id=50953345)
+hackernews · ilkkao · 12月18日 16:04 · [社区讨论](https://news.ycombinator.com/item?id=50953208)
 
-**「为什么重要」** 把形式化验证目标放进语言与编译器层，是面向 AI 生成代码的一条不同路径；当前仍是研究工件，尚无基准或评测数据支撑效果判断。
+**「为什么重要」** 实时多模态 agent 的输入从音频扩到视频流，会直接影响采集、编码和决策链路的选型。当前只有发布标题，能力边界与成本都未确认，先观察再评估更稳妥。
 
-**「可关注」** 可关注：Rattle 的验证定理依赖的假设，例如公平性概念，目前靠零散示例说明；工程评估时应先确认这些前提是否覆盖目标代码。
+**「可关注」** 可关注：已有评论者把 GPT Live 1.2 接进自建 MCP，用 h264 视频流做游戏伴随场景，并保留设备控制通道；同一讨论里对「全双工视频」的定义和近期 OpenAI 音频模型表现都有质疑。
 
-**「评论」** 作者确认这是为征集反馈而提前分享的研究工件；有开发者宣布同类预发布语言 Cinch，并称走更重的函数式路线。另一条批评指出，验证定理所需的公平性假设等前提没有集中说明，只列了若干不支持项，令适用性难评估；也有人补充应把人类可理解性列为语言设计支柱。
+**「评论」** 评论分歧集中在命名和产品定位。有用户认为模型并非同时收发视频，「full-duplex video」会误导；也有人问这模型面向谁、解决什么问题，并反馈近一年 OpenAI 音频模型体验下滑，但只给出主观使用感受。
 
-**标签**: `#coding-agent`, `#programming-language`, `#formal-verification`, `#research-artifact`, `#toolchain`
+**标签**: `#realtime`, `#multimodal`, `#voice-agent`, `#video`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [OpenAI GPT-Live-1.2 支持全双工视频](https://openai.com/index/introducing-gpt-live-1-2/) ⭐️ 7.0/10
+### [Anthropic 发布 Rattle 语言](https://github.com/anthropics/rattle) ⭐️ 6.0/10
 
-OpenAI 发布 GPT-Live-1.2，在实时模型上加入全双工视频。该 HN 条目发布于 2026 年 12 月 18 日，材料只给出官方页面链接与评论，未见基准、延迟、API 或价格细节。评论中，mpeg 称已将 GPT-Live-1.2 接入自建的 PS5 MCP：模型接收完整 h264 视频流，并可通过 rpi zero 控制设备；这取代了他此前从录屏抽帧、再按需决定是否调用 LLM 的做法。另一名评论者 Lucasoato 则称，近一年半测试 OpenAI 音频与实时模型时，最新版本出现明显质量回退；他还提到 App 内实时模式早期版本无法联网搜索，但对话更自然。
+Anthropic 研究人员 Ben Driscoll、Rohan Yadav、sujayakar 发布 Rattle，一个带细化验证方向的早期研究语言/编译器，代码放在 GitHub 的 anthropics/rattle。三人称以研究制品形式分享，并在 Hacker News 上答疑、征集反馈。现有材料未给出基准数据，也没有与 coding agent 或 harness 集成的说明。有评论者指出，细化定理的假设，如公平性，只散落在 README 示例里，难以判断验证的适用性。
 
-hackernews · ilkkao · 12月18日 16:04 · [社区讨论](https://news.ycombinator.com/item?id=50953208)
+hackernews · guybedo · 12月18日 16:15 · [社区讨论](https://news.ycombinator.com/item?id=50953345)
 
-**「为什么重要」** 实时会话的输入从音频扩展到连续视频流，多模态 agent 的接口形态随之变化；材料里已出现使用完整 h264 流的接入案例，但官方没有给出可验证的性能数据。质量回退的说法来自个人体验，尚未被独立验证。
+**「为什么重要」** 它把细化验证放进语言与编译器，但仍是早期研究产物；现有材料未给出基准，也未显示与 coding agent harness 的集成。对做 agent 工具链的人，可看的是验证前提如何暴露给使用者，而不是直接接入。
 
-**「可关注」** 可关注：把连续 h264 视频流直接交给实时模型，省去抽帧和启发式分流；但接入前要用自己的场景实测延迟与识别稳定性，因为已有用户报告语音质量回退。
+**「可关注」** 可关注：若要把形式化验证接进 agent 生成代码流程，细化条件与假设是否写明，比语言特性更先决定评估成本；评论者指出公平性等前提埋在 README 示例里。
 
-**「评论」** 有把模型接入自建 MCP 并让设备接受模型控制的实操经验；但对 OpenAI 近期实时、音频模型的质量评价存在分歧，也有人质疑产品定位不清。另有非技术读者追问：模型对蛋糕面糊稠度、理发步骤这类视觉判断，能力从何而来。
+**「评论」** 讨论尚无共识：创建者到场答疑并邀请反馈，评论者 johnbender 质疑细化定理的假设说明不足、难判断适用性，另几位则在介绍各自的语言项目，并提到人类理解代码的成本。
 
-**标签**: `#mcp`, `#multimodal`, `#realtime`, `#tooling`
+**标签**: `#coding-agent`, `#programming-language`, `#verification`, `#compiler`, `#research`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [AutoCV-Bench 评测自主视觉工程](https://huggingface.co/papers/2612.29408) ⭐️ 6.5/10
+### [Rattle 解析器三处 bug](https://modulovalue.com/blog/bugs-in-a-verified-parser/) ⭐️ 5.5/10
 
-Hugging Face Daily Papers 收录的 AutoCV-Bench 包含 46 个应用级视觉任务，覆盖 6 个领域，每题附人类专家参考结果与算力预算。论文评测四个前沿模型，设两种配置：Independent CV Agent 端到端开发，以及 CV Expert 指导固定编码代理。摘要称，模型整体超过固定编码代理基线，平均达到人类参考水平，但排名会随配置变化。可见摘要在此截断，未给出逐题分数、通过率、代码或数据链接；其中出现的「Claude Fable 5.2」也与已知发布名称不符。
+博客文章列举 Anthropic 编译器 Rattle 解析器的三处 bug，标题称其为 verified 编译器。HN 讨论中有人贴出 Rattle README：表面语言尚未定义语义，前端把源码编译到 MIR 的过程是 trusted，威胁模型 README 还单列了“前端已知 bug”一节。按项目自述，解析器不在验证范围内，这三处 bug 不构成对已验证部分的直接反例。材料未给出三处 bug 的细节，成因未经复核。
 
-rss · Hugging Face Daily Papers · 12月18日 00:00
+hackernews · Lobsters · 12月18日 23:17 · [社区讨论](https://news.ycombinator.com/item?id=50958822)
 
-**「为什么重要」** 对做 agent 评测的人，这套双配置设计可用于检验排名是否随 harness 变化：同一模型既独立端到端执行，也作为专家指导固定编码代理。截断摘要不足以判断结果能否复现。
+**「为什么重要」** 验证边界画在哪里，比 verified 这个标签更能决定声明是否成立；这次讨论把边界摆到了明面。三处 bug 对验证主张的实际影响仍未经证实。
 
-**「可关注」** 可关注：同一基线上的排名会随「独立代理 / 专家指导」切换，评测 harness 需要固定并报告具体配置。
+**「可关注」** 可关注：读到 verified 先去找 threat model 与 trusted 边界；前端 trusted、规格本身写错，都是项目已声明的已知风险。
 
-**标签**: `#eval`, `#coding-agent`, `#orchestration`, `#benchmark`
+**「评论」** 跟帖主要指出项目已自述前端 trusted，README 里也写了已知前端 bug，因此“verified”的落差没有那么大。讨论随后转向规格本身：从代码或 prompt 生成规格再验证只是 validation，不保证意图被形式化正确；另一条意见是软件规格比数学定理更容易藏错。
+
+**标签**: `#coding-agent`, `#eval`, `#formal-verification`, `#compilers`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [ARC-AGI-3D：3D 任务执行基准](https://huggingface.co/papers/2612.28817) ⭐️ 6.0/10
+### [Databricks 开源 Unity 本体](https://latent.space/p/databricks-unity-ontology/) ⭐️ 5.5/10
 
-Hugging Face 每日论文收录 ARC-AGI-3D，在物理模拟的 3D 环境里考察智能体能否靠视觉交互完成抽象目标。基准含 12 个场景、5 个领域、48 个任务（L1–L4），按两条互补轴组织：2 级指令抽象和 2 级机器人控制。每个任务配一组标准与抽象提示，起点和谓词匹配，共 96 个变体，覆盖规则发现、规划、记忆和应急处理。High-Level 轨道给双视角、离散导航和按位姿条件触发的交互，并设能量预算，用于单独考察认知决策；Native 轨道则通过标准开放接口开放 base、joint、gripper 和传感器控制，覆盖 5 个模拟机器人。目前材料只有摘要，没有实验结果、代码链接或协议细节；该条目获 69 次点赞。
+Databricks 本周开源 Unity Ontology（原 Genie Ontology），并把它定位为企业 agent 的开放、受治理上下文层。首个实现位于 Unity Catalog OSS 的 ontology 分支，配套 Ontology Manager 控制面、Unity Ontology MCP 与若干 API；官方还计划支持 RDF、OWL、OKF 和 Apache Ossie 的导入导出。这紧接上月新版 Genie 发布；Databricks 同时宣布 40 亿美元战略融资、估值 2360 亿美元，称资金将用于推进 Genie 与 Unity Ontology。
 
-rss · Hugging Face Daily Papers · 12月18日 00:00
+rss · Latent Space · 12月18日 17:59
 
-**「为什么重要」** 两条轴把指令抽象与控制精度分开，评估时可以区分智能体是读不懂目标，还是控制执行不稳定。是否真能稳定区分不同能力的模型，目前还没有已报告的结果。
+**「为什么重要」** Databricks CTO Matei Zaharia 表示，上下文层正成为企业 AI 的瓶颈，需要开放且易于扩展。该市场已有 Snowflake、Palantir、Microsoft、NVIDIA 等参与者，文章称其中仅 NVIDIA 也开源了相关产品；开放能否换来实际生态仍有待观察。
 
-**「可关注」** 可关注：High-Level 轨道用双视角、离散导航和能量预算限制交互，并用匹配的起点与谓词配对标准提示和抽象提示，作为评估可比性的设计样本，值得在拆解 harness 时参考。
+**「可关注」** 可关注：首个实现只放在 Unity Catalog OSS 的 ontology 分支，不在主干；RDF、OWL、OKF、Apache Ossie 的导入导出仍列为计划，兼容性要等实际落地。
 
-**标签**: `#eval`, `#memory`, `#orchestration`
+**标签**: `#memory`, `#orchestration`, `#context-layer`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [SubtleLens 测双人互动行为感知](https://huggingface.co/papers/2612.29005) ⭐️ 6.0/10
+### [Atlassian CEO 质疑全自动暗工厂](https://latent.space/p/atlassian/) ⭐️ 5.5/10
 
-这篇 Hugging Face 日报论文提出 Agentic Behavioral Perception 框架，并给出 DyadKit（双人视频的多模态抽取与查询引擎）和 SubtleLens（用于 harness 演化的受控测试台）。论文把行为观察定义为对完整双人交互流的主动调查，取代按固定标签做片段分类、或只做通用视频问答的做法。作者在留出对话上测试了几个成本和效率都不高的前沿 LLM（成本效率较高的前沿 LLM），报告无引导的 agent 之间彼此一致的比例远高于与人类一致的比例，人类能察觉的大多数变化被漏掉。原文摘要在「不加引导地暴露全部多模态信号」处截断，未给出具体数值、代码或仓库链接；该条目在 Hugging Face 日报获得 38 个赞。
+Latent Space 播客这期嘉宾是 Atlassian CEO Mike Cannon-Brookes，他称完全自主的「暗工厂」（dark factory）被过度吹捧。同场介绍 Atlassian 的产品路线：Teamwork Graph 为单个 Jira issue 挑选上下文，Rovo 负责跨应用检索，Jira 把规格和团队决策送进 Claude Code、Codex、Cursor。节目由 Atlassian 赞助，公开文本只提供章节提纲，技术细节和基准要听完整访谈。提纲还提到 DX 覆盖 340,000+ 工程师、500+ 组织的观察，以及「10 月 AI 占合并代码 70%」这一数字，并追问留存多少，但摘录里没有答案。
 
-rss · Hugging Face Daily Papers · 12月18日 00:00
+rss · Latent Space · 12月18日 15:00
 
-**「为什么重要」** 它把 harness 的可控演化做成一个明确测试台，并把「agent 判断与人类基线对照」当成评估核心，对做 eval 设计的人有直接参考价值。论文领域较窄，集中在非言语的双人交互；且缺少可复现的代码与具体结果，结论是否外推到其他任务尚未证实。
+**「为什么重要」** 给 coding agent 喂项目上下文是当前落地难点，Atlassian 把 Jira 里的规格与决策当成上下文源，对接三家主流 agent，是一个具体的产品方向。它实际能提升多少，目前只有 CEO 的说法，摘录里没有数据支撑。
 
-**「可关注」** 可关注：它暗示了一个评估风险：如果不给引导，多个 agent 更容易彼此趋同，而不更容易贴近人类；设计 harness 对比实验时，人类基线需要单独列出。
+**「可关注」** 可关注：Teamwork Graph 按 issue 选上下文、再由 Rovo 跨应用检索的做法，但摘录没写挑选规则，也没有效果数字，需要看完整访谈或官方文档才能判断。
 
-**标签**: `#harness`, `#eval`, `#multimodal`, `#agentic-perception`
-
----
-
-<a id="item-agent-engineer-8"></a>
-### [Codar-Bio-Bench：生信智能体开放式评测](https://huggingface.co/papers/2612.25928) ⭐️ 6.0/10
-
-Hugging Face Daily Papers 收录 Codar-Bio-Bench。它针对开放式生物信息学研究：同一批公开数据可以有多种站得住脚的分析路径，因此评测不看唯一参考答案，而看 agent 如何为结论提供证据。基准含 20 项研究，数据集从 0.39 MB 到 16.4 GB；agent 在沙箱中选并执行分析，提交报告、图表和源数据表，由多模态裁判评分并核对图表与来源，代码按 347 条研究标准和 62 个图表单元汇总打分、施加错误上限，并校验执行日志中的引文。论文报告了 15 种配置共 300 次运行的结果，八款 agent 的平均分跨度达 34.61 分；摘要未说明代码是否公开，也未证实该设计能否推广到生物信息学之外。
-
-rss · Hugging Face Daily Papers · 12月18日 00:00
-
-**「为什么重要」** 开放式任务难以用单一参考答案打分，这份基准把评分拆成多模态裁判、代码聚合和日志引文核对三层，给出了一种可操作的评测方案。它能否复现、能否迁移到其他领域，材料尚未说明。
-
-**「可关注」** 可关注：要让分数可审计，可把多模态裁判、代码聚合标准和执行日志引文校验分开实现；论文未交代代码公开情况，这仍是复现的前提。
-
-**标签**: `#eval`, `#benchmark`, `#multimodal-scoring`, `#agent-evaluation`, `#bioinformatics`
+**标签**: `#coding-agent`, `#orchestration`, `#memory`
 
 ---
 
@@ -253,107 +236,60 @@ rss · Hugging Face Daily Papers · 12月18日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [GPT-Live-1.2 加入全双工视频](https://openai.com/index/introducing-gpt-live-1-2) ⭐️ 8.8/10
+### [GPT-Live-1.2 加入全双工视频](https://openai.com/index/introducing-gpt-live-1-2) ⭐️ 9.3/10
 
-OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 OpenAI API 加入全双工视频能力：模型在实时聆听和回应的同时，也能看到用户共享的内容。官方公告目前只有一句话，未说明可用范围、价格、延迟或评测结果。
+OpenAI 发布 GPT-Live-1.2，为 ChatGPT 和 OpenAI API 带来全双工视频能力：模型在实时听和回应的同时，能看到用户分享的内容。官方公告只有两句话，未给出延迟、分辨率、帧率、支持模型列表、地区与套餐范围，也没有对比基线或评测数据。
 
 rss · OpenAI Blog · 12月18日 08:00
 
-**「为什么重要」** 全双工视频同时进入 ChatGPT 和 API，实时交互可处理的输入不止于音频，还包括持续共享的画面。目前官方没有披露该能力的可用范围、价格或评测，实际表现与成本仍待确认。
+**「为什么重要」** 以往视频输入多为分轮上传再回答，这次公告称：边听边说时也能持续看到画面。对做实时语音 agent 和 harness 的团队来说，输入形态从单帧快照变成持续视频流；不过具体开放范围与性能指标尚未给出。
 
-**「可关注」** 可关注：OpenAI API 加入全双工视频后，实时语音代理可在持续共享画面的同时收发音频；接入前仍需延迟、分辨率、可用地区与计费信息，而公告未提供这些参数。
+**「可关注」** 可关注：API 侧以什么形式接入视频流，以及全双工下的延迟预算和打断后的回调机制；这两项原文都没有交代。
 
 **标签**: `#model`, `#lab`, `#product`
 
 ---
 
 <a id="item-ai-daily-2"></a>
-### [Gemini Helium 发布机器人插件](https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/) ⭐️ 8.8/10
+### [OpenAI 测量 Codex 研究人工监督](https://openai.com/index/human-oversight-of-ai-research) ⭐️ 7.3/10
 
-Google Developers Blog 发布 Gemini Helium，称其在机器人工作流中的任务准确率高于 Hydrogen，同时减少耗时和 token 用量。官方称，搭配升级版 Planning &amp; Control 插件，交互控制任务最多快 55%、总 token 最多少 58%；在球道 CAD 与操控联合验证中，整体任务通过率从 71% 升至 100%，耗时降低 71%、输出 token 降低 76%。这些数字来自 Google 一手博客，未附独立评测或完整基准设置，尚不能外推到其他机器人平台。
+OpenAI 发布文章，讨论 AI 研究中的人工监督，并测量 Codex 在设计实验时做出的决策，以及研究者识别这些决策的频率。当前可见内容只有一句摘要，未披露方法、样本量或结果。
 
-rss · Google Developers AI · 12月18日 00:00
+rss · OpenAI Blog · 12月18日 11:30
 
-**「为什么重要」** 这次发布把模型、MuJoCo 仿真、硬件设计和标定技能放进同一套 Antigravity 插件，覆盖从 SO-101、I2RT YAM 等机械臂启动到自定义夹具设计的多种环节。对做机器人 agent 的团队，这套组合展示了自然语言任务、仿真校验与离线可执行脚本之间的衔接方式。
+**「为什么重要」** 这项测量把监督问题落到具体决策：研究者能否认出 agent 在实验设计中的选择，而不是只停留在原则讨论。
 
-**「可关注」** 可关注：官方展示的工作流会把交互控制中的相机标定、抓取高度和视觉 + IK 管线导出为可离线运行的独立 Python 脚本，便于复用与复核。
-
-**标签**: `#model`, `#lab`, `#product`, `#industry`
+**标签**: `#eval`, `#policy`, `#lab`, `#product`
 
 ---
 
 <a id="item-ai-daily-3"></a>
-### [Gemma 4 31B 用 RL 压缩 SQL 推理](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/) ⭐️ 8.3/10
+### [OpenAI 拆解 ChatGPT 智能界面架构](https://openai.com/index/how-we-built-intelligent-ui) ⭐️ 6.8/10
 
-Google BigQuery 与 Tunix 团队公开一套代理工作负载和 RL 微调配方，用 Tunix 在 Cloud TPU v6e 上训练 google/gemma-4-31B-it，面向 BigQuery Conversational Analytics 的多轮 text-to-SQL。与未调优模型相比，平均思考 token 减少 44.4%，在 BIRD-dev 和 BigQuery 评测集上分别为 46.9% 和 42.0%；BIRD-dev 的多轮时延下降 26.4%，Exact Execution Accuracy 提升 2.48 个百分点至 58.01%。该结果来自代理工作负载和两个多轮 SQL 基准，团队称部分优化会进入自有生产栈，材料没有给出完整评测细节。
-
-rss · Google Developers AI · 12月18日 00:00
-
-**「为什么重要」** 多轮 agent 的思考 token 会直接推高时延和服务成本。这套两池 GRPO 奖励把正确性与 token 开销分开计分，避免只用长度惩罚逼模型拿准确率换简短。
-
-**「可关注」** 可关注：奖励把正确轨迹放进成本竞争池，错误轨迹只给部分分并惩罚超过 200 token 的思考，正确池最低分高于错误池最高分，防止模型用短而错的答案套利。
-
-**标签**: `#model`, `#open-source`, `#eval`, `#product`
-
----
-
-<a id="item-ai-daily-4"></a>
-### [OpenAI 评估人类监督 Codex 科研决策](https://openai.com/index/human-oversight-of-ai-research) ⭐️ 7.3/10
-
-OpenAI 发文介绍一种衡量人类监督的做法：跟踪 Codex 在设计实验时做出的决策，并统计研究者能识别出这些决策的频率。文中只说明测量对象与方法，没有给出结果、样本规模，也没有与以往评估方式的对比。
-
-rss · OpenAI Blog · 12月18日 11:30
-
-**「为什么重要」** 研究者未必察觉 Codex 在实验设计里改了什么。把「研究者能否认出 agent 的决策」单独拿出来测，比只问最终答案对不对更接近监督的真实状态。
-
-**「可关注」** 可关注：把「人能否识别 agent 每一步决策」做成可量化指标，这条思路可以搬到 coding agent 的 harness 评估里，用来检验审查环节是否真的生效。
-
-**标签**: `#eval`, `#lab`, `#product`
-
----
-
-<a id="item-ai-daily-5"></a>
-### [Intelligent UI 实现拆解](https://openai.com/index/how-we-built-intelligent-ui) ⭐️ 6.8/10
-
-OpenAI 发布工程博客，介绍 ChatGPT 中 Intelligent UI 的实现方式。文中列出新响应格式、服务端编译器、客户端运行时和平台原生渲染器四个组成部分。材料只给出架构组成，未提供性能数据或与旧方案的量化对比。
+OpenAI 发布工程文章，介绍 ChatGPT 的 Intelligent UI 由四部分组成：新的响应格式、服务端编译器、客户端运行时和平台原生渲染器。原文目前仅有一句架构概述，未给出性能数字、版本号、上线时间或改动前后的对比。文章定位偏工程细节，不是模型或产品发布。
 
 rss · OpenAI Blog · 12月18日 08:00
 
-**「为什么重要」** 这是 OpenAI 对 ChatGPT 界面生成链路的一次公开拆解，可供做 coding agent 与 harness 的读者对照其服务端编译、客户端运行时和原生渲染的分工。
+**「为什么重要」** 这条给出了 ChatGPT 渲染交互界面的分层方式：响应格式由服务端编译，渲染交给平台原生组件。对需要为 agent 输出设计结构化协议的读者，这是一个可用于对照的官方实现样本。
 
-**「可关注」** 可关注：Intelligent UI 将响应格式、服务端编译、客户端运行时与平台原生渲染拆成四层，但材料未说明各层接口和性能取舍。
+**「可关注」** 可关注：响应格式与服务端编译器之间的分工，以及客户端运行时如何把编译结果交给平台原生渲染器。
 
 **标签**: `#product`, `#lab`, `#industry`
 
 ---
 
-<a id="item-ai-daily-6"></a>
-### [OpenAI 在 Etched 芯片上加速推理](https://openai.com/index/faster-inference-with-etched) ⭐️ 6.8/10
+<a id="item-ai-daily-4"></a>
+### [Claude 提出 270 条生物学猜想](https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&amp;mid=2247624457&amp;idx=1&amp;sn=58388cb52a3ac8acdcb9d789879aa62b) ⭐️ 5.0/10
 
-OpenAI 官方博客称，OpenAI 的模型在 Etched 芯片上加速了推理。团队用 28 小时构建并优化 Kimi-K3 kernel，达到其估计性能上限的 97%。原文未说明涉及哪些 OpenAI 模型、实际提速幅度、基准设置和可用性，也未给出该估计上限的计算方式。
+据微信公众号「夕小瑶科技说」报道，Anthropic 公开了 270 条由 Claude 提出的生物学猜想（Claude Conjectures），并设最高 1 亿美元悬赏，邀请高校与非营利实验室验证。报道称其中 4 条已获初步实验支持；团队让数千个 Claude 直接读取原始 DNA 序列窗口，并称将底层模型换成内部模型 Model 7 后，每十亿输出 token 的高分线索产出提升 10 倍。该文未给出 Anthropic 官方一手链接，相关数字及「Model 7 接入 4 周找出 75% 猜想」等说法仍属媒体转述，待官方材料核实。
 
-rss · OpenAI Blog · 12月18日 00:00
+rss · 夕小瑶科技说 · 12月18日 02:44
 
-**「为什么重要」** 开放模型负载跑在非 GPU 芯片上，是推理成本这条线的另一个方向。这条短讯只给出单点 kernel 效率，没有吞吐、时延或成本对比，暂不足以判断其工程意义。
+**「为什么重要」** 若获官方确认，这会是 AI 从证明已有猜想走向提出可检验生物学假说的案例。报道还称 Anthropic 自家实验室难以独立完成验证，需借助外部实验室，悬赏规模也反映这一缺口。
 
-**「可关注」** 可关注：Kimi-K3 kernel 在 28 小时内做到估计性能上限的 97%，但「估计上限」与真实负载数据都缺失，等后续基准再判断。
+**「可关注」** 可关注：报道描述的系统撤掉现成生信软件，让模型直接读原始序列，并用大量并行 Claude 分工、互查来筛假说；若一手材料公布，重点看其打分标准、假说筛选流程和外部复现结果。
 
-**标签**: `#industry`, `#model`, `#product`, `#lab`
-
----
-
-<a id="item-ai-daily-7"></a>
-### [Copilot Fusion 选模答疑](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/) ⭐️ 6.8/10
-
-GitHub 发布 12 月 15 日 Copilot Day 的问答回顾，汇总 12 个高频问题。其中 GitHub Copilot Fusion 对每个请求判断任务需求，在满足所选 effort 质量门槛的前提下选择更高效路径，并在路由前检查模型的实时健康与可用性。执行分为 Single、Cascade、Critique 三种，分别对应单模型、草稿加裁判升级、多模型并行评审后原模型修改。回顾还引用与 Microsoft AI for Good Lab 合作公布的数据：成本比 Opus 5.5 Max 搭配 Claude Code 低 58%，能耗低 41%；摘录在细节前截断，未说明测量方式。
-
-rss · GitHub Blog · 12月17日 23:34
-
-**「为什么重要」** 这是一份 GitHub 官方对 Fusion 路由逻辑的公开说明：任务需求、effort 质量门槛和模型实时健康被放进同一套决策。对搭建 coding agent 与 harness 的读者，三种执行形态是可对照的调度结构；但材料只给出规则概述，没有披露阈值。
-
-**「可关注」** 可关注：Fusion 将请求分为 Single、Cascade、Critique 三类执行，其中 Cascade 用裁判决定是否升级到更强模型；官方未给出路由阈值或质量门槛细节。
-
-**标签**: `#product`, `#model`, `#industry`
+**标签**: `#model`, `#lab`, `#industry`
 
 ---
 {% endraw %}
