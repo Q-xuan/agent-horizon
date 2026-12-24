@@ -6,214 +6,216 @@ lang: en
 ---
 
 {% raw %}
-> From 215 items, 15 important content pieces were selected
+> From 189 items, 13 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [fastmcp-ts 1.21.0 参数校验错误改为 isError](#item-harness-arch-1) ⭐️ 7.8/10
-2. [Cloudflare TEPD Disaggregation for Multimodal LLM Serving](#item-harness-arch-2) ⭐️ 7.3/10
-3. [opencode-native preview.9 adds musl and Windows ARM64 targets](#item-harness-arch-3) ⭐️ 6.3/10
+1. [FastMCP TS 1.21.0 returns readable tool-argument errors](#item-harness-arch-1) ⭐️ 7.3/10
+2. [opencode cli-rs v0.1.0-preview.9 发布](#item-harness-arch-2) ⭐️ 6.8/10
+3. [Cloudflare TEPD disaggregation for inference](#item-harness-arch-3) ⭐️ 6.8/10
+4. [OpenHands v1.59.0 released](#item-harness-arch-4) ⭐️ 5.8/10
 
 **AI Agent Engineer**
-1. [MiniSkydive：免训练全双工电脑代理](#item-agent-engineer-1) ⭐️ 6.5/10
-2. [Datasette Agent 0.8a0 发布](#item-agent-engineer-2) ⭐️ 6.3/10
-3. [Moonshot Kimi K3.2 Flash 上线，HN 追问架构](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [Sandswap proposes tinyVM pool for agent sandboxes](#item-agent-engineer-4) ⭐️ 6.0/10
-5. [WorkX：本地与云端混合路由的桌面 Agent](#item-agent-engineer-5) ⭐️ 6.0/10
-6. [BeyondDRC stress-tests analog layout agents](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [Datasette Edit 浏览器内编辑 SQLite](#item-agent-engineer-7) ⭐️ 5.5/10
-8. [OpenAI 长时运行 agent 实践访谈](#item-agent-engineer-8) ⭐️ 5.5/10
+1. [Moonshot 上线 Kimi K3.2 Flash 文档](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [LiveGeneBench：遗传学发现 Agent 基准](#item-agent-engineer-2) ⭐️ 7.0/10
+3. [Sandswap：解耦计算与磁盘的 tinyVM 池](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [WorkX proposes per-turn local/cloud routing in desktop agent](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [MiniSkydive 提出免训练全双工 computer-use agent](#item-agent-engineer-5) ⭐️ 6.0/10
+6. [datasette-agent 0.8a0 发布](#item-agent-engineer-6) ⭐️ 5.8/10
+7. [OpenAI&\#x27;s odd agent creative output](#item-agent-engineer-7) ⭐️ 5.5/10
 
 **AI Daily**
-1. [Tsinghua, Shengshu release DexWAM](#item-ai-daily-1) ⭐️ 5.0/10
+1. [DexWAM：用人类视频训练灵巧手](#item-ai-daily-1) ⭐️ 5.0/10
 
 **AI Deals**
 1. [A6API 每日可领 1000 万 token](#item-ai-deals-1) ⭐️ 6.0/10
-2. [Peeka 送 20 份 macOS 预览 Pro 兑换码](#item-ai-deals-2) ⭐️ 5.0/10
-3. [ipaddress.to 免费 IP 评分](#item-ai-deals-3) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [fastmcp-ts 1.21.0 参数校验错误改为 isError](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.21.0) ⭐️ 7.8/10
+### [FastMCP TS 1.21.0 returns readable tool-argument errors](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.21.0) ⭐️ 7.3/10
 
-PrefectHQ/fastmcp 发布 @prefecthq/fastmcp-ts 1.21.0。工具参数不满足 \`input\` schema 时，不再以 JSON-RPC \`-32602\` 错误失败，而是返回 \`isError\` 结果并点名每个出错字段，模型据此补齐参数重试。这是工具错误模型上的行为变更，涉及客户端、服务端中间件、挂载服务与 OpenTelemetry span 四处调用路径；同一版本还带若干 patch 修复。
+PrefectHQ&\#x27;s FastMCP TypeScript SDK shipped \`@prefecthq/fastmcp-ts@1.21.0\`. Tool arguments that fail the \`input\` schema now return an \`isError\` result naming each bad field, so the model can see what to fix and retry; previously the call failed with JSON-RPC \`-32602\` and no field detail. \`client.callTool\(\)\` now throws \`ToolCallError\` instead of \`ProtocolError\`, \`client.callToolRaw\(\)\` returns a result with \`isError: true\` rather than throwing, server middleware \`onCallTool\` receives a plain \`Error\` with no \`code\`, and OpenTelemetry marks the span as an error with \`error.type\` set to \`tool\_error\` plus the validation message. Patch items: a 401 for a rejected bearer token now sets \`error=&quot;invalid\_token&quot;\` in \`WWW-Authenticate\` for every token verifier, not only \`remoteAuth\`; \`OpenAISamplingAdapter\` keeps all assistant text blocks in history and preserves text alongside tool calls; \`fastmcp run server.ts\` stops the server on SIGTERM or SIGINT and exits with 128 plus the signal number for crashed \`.js\`/\`.mjs\` servers.
 
 github · github-actions\[bot\] · Dec 23, 15:17
 
-**「改了什么」** 客户端方面，原来捕获 \`client.callTool\(\)\` 抛出的 \`ProtocolError\` 的代码现在拿到 \`ToolCallError\`，与其他失败工具调用一致；\`client.callToolRaw\(\)\` 直接返回 \`isError: true\` 的结果，不再抛异常。服务端 \`onCallTool\` 中间件拿到的是不带 \`code\` 的普通 \`Error\`，挂载服务由父级 \`next\(\)\` 返回 \`isError\` 结果。OpenTelemetry span 标记为错误，\`error.type\` 为 \`tool\_error\` 并记录校验信息，Valibot 等 schema 库可能把参数值一并写进消息。patch 部分：被拒 bearer token 的 401 现在所有 token verifier 都带 \`error=&quot;invalid\_token&quot;\`；\`OpenAISamplingAdapter\` 保留全部 assistant 文本块及 tool call 旁的文本；\`/server\` 与 \`/client\` 在无 \`&quot;type&quot;: &quot;module&quot;\` 的项目中可加载；\`fastmcp run\` 收到 SIGTERM/SIGINT 会等待服务退出，\`--reload\` 也先等旧进程结束且无超时上限；类型检查不再要求安装 \`@anthropic-ai/sdk\`、\`openai\`、\`@google/genai\`，向 \`OpenAISamplingAdapter\` 传 \`openai\` 4 客户端成为类型错误。
+**「Design note」** Schema validation failures move out of the JSON-RPC error channel and into the tool result, so the calling model sees field names in context and can self-correct. Traces carry the same failure as a span error with \`error.type\` \`tool\_error\`, and the validation message may quote the argument value with some schema libraries such as Valibot.
+
+**「What changed」** Invalid tool arguments no longer surface as JSON-RPC \`-32602\`: they return \`isError\` results, change the thrown error type from \`ProtocolError\` to \`ToolCallError\`, and alter middleware and trace behavior. Also fixed: 401 \`invalid\_token\` in \`WWW-Authenticate\` across token verifiers, assistant text preservation in \`OpenAISamplingAdapter\`, package loading in projects without \`&quot;type&quot;: &quot;module&quot;\`, CLI shutdown on SIGTERM/SIGINT with no time limit on the wait, and type checking without \`@anthropic-ai/sdk\`, \`openai\`, and \`@google/genai\` installed.
 
 **Tags**: `#mcp`, `#tools`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [Cloudflare TEPD Disaggregation for Multimodal LLM Serving](https://blog.cloudflare.com/tepd-disaggregation/) ⭐️ 7.3/10
+### [opencode cli-rs v0.1.0-preview.9 发布](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9) ⭐️ 6.8/10
 
-Cloudflare Workers AI describes TEPD \(tokenize-encode-prefill-decode\) disaggregation, extending its existing prefill-decode split by moving tokenization and vision encoding into independently scalable services. Tokenization runs entirely on CPUs; four single-GPU encoder replicas serve the whole production deployment. On the DeepSeek-V4.1-Flash-1214 deployment, Cloudflare reports 51.9% lower p95 TTFT and 24.2% more prompt tokens per second. The source content is truncated, so benchmark methodology and full implementation details are not available.
+opencode 发布 Rust 终端客户端 opencode-native 的 cli-rs-v0.1.0-preview.9，继续与现有 OpenCode server 共用会话、设置和后台服务，并捆绑 opencode 2.6.7。该预览版把发布目标扩到 8 个平台，新增静态 Linux musl 和已签名的 Windows ARM64 构建；媒体查看器改为按需读取服务端的 \`session\_asset\` 索引，旧服务端返回 \`503\`/\`404\` 时回退。插件与斜杠命令也有增量：缓存脚本插件的 \`models\`/\`providers\`/\`sessions\`/\`tabs\` 读快照，修复 \`host.sessions\(\)\` 对脚本插件返回空，加入 \`/restart\`，并在 API TLS 信任库中尊重 \`NODE\_EXTRA\_CA\_CERTS\`。目前只在 Linux x64 上做过交互测试，Linux/Windows 跑过完整 CI 测试；macOS、Windows 与 Linux arm64/musl 包在 CI 中构建并签名/验证，但尚未逐平台交互验证。
 
-rss · Cloudflare AI · Dec 23, 20:11
+github · github-actions\[bot\] · Dec 23, 17:54
 
-**「设计要点」** A custom Rust load balancer orchestrates tokenization, encoding, prefill, and decode. The tokenizer service runs vLLM&\#x27;s \`launch render\` entrypoint, handling chat templating and tokenization without loading model weights or starting an inference engine. Decoupling the stages enables KV-cache-aware routing without session affinity hints and lets cached requests skip redundant image preprocessing and vision encoding. Mooncake shares KV cache across prefill pods, but image processor and vision encoder caches remain local to individual pods.
+**「设计要点」** opencode-native 是 Rust 写的终端客户端，复用同一套 OpenCode server，下载包内自带服务端程序；会话、设置和后台服务可与旧 \`opencode\` 共享。媒体查看器不再一次性载入资源列表，而是惰性读取服务端 \`session\_asset\` 索引，并在旧服务端上用 \`503\`/\`404\` 回退；插件侧则缓存脚本插件的读快照，并修复 \`host.sessions\(\)\` 的空结果问题。
 
-**Tags**: `#runtime`, `#inference-serving`, `#multimodal`
+**「改了什么」** 相对 0.1.0-preview.8，这版新增静态 Linux musl 与 Windows ARM64 目标，补上媒体查看器、插件快照缓存和 \`/restart\` 斜杠命令，并修复 \`host.sessions\(\)\` 对脚本插件返回空的问题。TUI/Mini/ACP 侧增加整页与半页滚动、直接输入 \`@skill-id\` 附加技能、子代理运行期间保持活动摘要，以及排队 TUI 配置只应用最新一条；Windows 安装与升级路径也开始收口，包括优先使用同级 \`opencode-server\`、保留自执行保护，并提供 \`OPENCODE\_TUI=ts\` 逃生口。
+
+**Tags**: `#runtime`, `#tools`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [opencode-native preview.9 adds musl and Windows ARM64 targets](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9) ⭐️ 6.3/10
+### [Cloudflare TEPD disaggregation for inference](https://blog.cloudflare.com/tepd-disaggregation/) ⭐️ 6.8/10
 
-opencode-native, the Rust terminal client for OpenCode, released \`cli-rs-v0.1.0-preview.9\`. The release expands to eight platforms, adding static Linux musl builds for \`x86\_64\` and \`aarch64\` and signed Windows ARM64. It bundles \`opencode 2.6.7\` and remains a preview: the team has interactively tested Linux x64 only, with the full test suite run on Linux and Windows in CI.
+Cloudflare Workers AI extends prefill-decode disaggregation to tokenize-encode-prefill-decode \(TEPD\) disaggregation for serving open-weight multimodal LLMs such as GLM 5.3, Inkling 2 Small, Gemma 4 26B, and DeepSeek-V4.1-Flash-1214. Tokenization and vision encoding become independently scalable services: the tokenizer runs entirely on CPU, and four single-GPU encoder replicas cover the whole production deployment, with a custom Rust load balancer orchestrating all four stages. On the DeepSeek-V4.1-Flash-1214 deployment, Cloudflare reports p95 TTFT reduced by 51.9% while serving 24.2% more prompt tokens per second. The supplied excerpt stops after the tokenization-service description; benchmarks and code paths are promised but not included.
 
-github · github-actions\[bot\] · Dec 23, 17:54
+rss · Cloudflare AI · Dec 23, 20:11
 
-**「Design notes」** The client reuses the same OpenCode server and shares sessions, settings and the background server with the existing TUI. Its media viewer gallery loads lazily from the server&\#x27;s \`session\_asset\` index, with \`503\`/\`404\` fallback for older servers; this release also caches script-plugin read snapshots and fixes \`host.sessions\(\)\` returning empty.
+**「设计要点」** The tokenizer service calls vLLM&\#x27;s \`launch render\` entrypoint for chat templating and tokenization without loading model weights or starting an inference engine, which keeps tokenization consistent as vLLM evolves. Separating the stages lets the Rust load balancer do KV cache-aware routing without session affinity hints and skip redundant image preprocessing and vision encoding on cached requests, where Mooncake shares KV cache across prefill pods while the image processor and encoder caches stay pod-local. It also isolates encoder failures from prefill pods, whose restarts can take minutes to reload weights and initialize the engine.
 
-**「What changed」** Since \`0.1.0-preview.8\`, the client adds the musl and Windows ARM64 build targets, \`/restart\`, lazy media-viewer backing, plugin and slash-command fixes, and TUI/Mini/ACP parity work including \`/restart\`, page scrolling, direct \`@skill-id\` attachment and ACP slash-command argument preservation. Windows and unified-install groundwork covers rename retries, compile-time \`OPENCODE\_CHANNEL\`, sibling \`opencode-server\` preference with a self-exec guard, in-TUI update notifications and \`upgrade\`/\`uninstall\` delegation.
+**「改了什么」** PD disaggregation scaled prefill and decode separately but left tokenization and vision encoding on the prefill pod, so a single tokenizer worker delayed queued requests, dedicated encoder memory sat mostly idle while limiting KV cache headroom, and requests landing on another pod redid image preprocessing and encoding despite a warm distributed KV cache. TEPD moves tokenization and encoding into their own pools that scale independently of prefill GPU capacity.
 
-**Tags**: `#runtime`, `#tools`
+**Tags**: `#runtime`, `#inference-serving`, `#multimodal`, `#disaggregation`
+
+---
+
+<a id="item-harness-arch-4"></a>
+### [OpenHands v1.59.0 released](https://github.com/OpenHands/OpenHands/releases/tag/v1.59.0) ⭐️ 5.8/10
+
+OpenHands v1.59.0 shipped on 2026-12-23, generated by Release Please, with a changelog covering the range from v1.58.0. The release is incremental: the browser can now queue a chat message until the agent finishes the current turn, and the &quot;factories&quot; cards can be placed multiple times on one page, with options saved per placement and overridable for installed metric cards. The one runtime-facing fix is in ingress, which stops reusing upstream sockets for plain-HTTP backends to avoid a 502 following a 500. Dependency bumps plus an agent-server 1.73.1, automation 2.3.0, extensions 0.46.0 bump make up the rest.
+
+github · openhands-release-bot\[bot\] · Dec 23, 20:16
+
+**「改了什么」** Message queueing moved into the browser, so a user can submit while the agent is still running. Composer drafts restored programmatically now enable the Send button. On the UI side, the same card can appear more than once per page, options are stored per placement, and installed metric cards accept overrides of their declared options; table card edit controls were kept inside the card. Ingress no longer reuses upstream sockets for plain-HTTP backends, fixing a 502 after a 500.
+
+**Tags**: `#runtime`, `#planning`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [MiniSkydive：免训练全双工电脑代理](https://huggingface.co/papers/2612.35593) ⭐️ 6.5/10
+### [Moonshot 上线 Kimi K3.2 Flash 文档](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 收录论文《MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction》，提出免训练的全双工电脑操作代理 MiniSkydive。作者指出，现有开源电脑操作代理仍按轮次交互并依赖重量级推理，难以满足实时要求；而 MiniCPM-o 4.5 等新兴全双工多模态模型主要面向语音对话，在桌面任务上表现不足。该代理有三项核心设计，但摘要写到第二项即截断：第一项把连续音视频感知与动作执行解耦，使代理能在用户说话时主动行动并即时响应打断；第二项在共享上下文上统一快速执行（System 1）与慢速推理（System 2）。截断后的摘要未给出基准结果、实现链接或复现细节，HF 页面显示 87 个赞。
+Moonshot 在 platform.kimi.ai 发布 Kimi K3.2 Flash 的快速上手文档，Hacker News 上指向该文档的提交获得 489 分、169 条评论，评论中有人给出官方公告地址 kimi.ai/blog/kimi-k3-2-flash。讨论集中在技术细节：有人问是否为 MoE、激活参数规模，以及是否用了「engram」；有人问公告提到的 browser-use 具体调用哪些工具；还有人指出限制说明里的「Scope overreach」让人犹豫。材料没有确认的基准数字、参数规模、价格或破坏性变更，文档正文也未取到。
 
-rss · Hugging Face Daily Papers · Dec 24, 02:59
+hackernews · ma2kx · Dec 23, 06:27 · [Discussion](https://news.ycombinator.com/item?id=51019176)
 
-**「为什么重要」** 实时、可被打断的电脑操作是开源代理尚未覆盖的能力，现有方案多为轮次式。MiniSkydive 的感知与执行解耦、System 1 与 System 2 共用上下文两项设计，直接指向这一缺口；但是否达标仍取决于未公开的评测。
+**「为什么重要」** 对做 coding agent 的人来说，这是一次带第一方文档的新模型发布，属于 tool-use / browser-use 后端的候选。但可验证的能力数据还缺席，公告自述的过度探索限制也没有量化，现阶段只能列进待测名单，无法下结论。
 
-**「可关注」** 可关注：把连续音视频感知从动作执行中拆出，并让快慢两层共享同一上下文，是让电脑操作代理具备实时打断能力的可行方向；摘要截断且没有基准，暂无法判断实时性是否真正达成。
+**「可关注」** 可关注：评论里唯一的具体能力证据来自上一代 Kimi 3.1 Pro 的基准 trace——模型反编译一个简单的闭源 C key-value 服务并在线打补丁，全程不重启；提这条的人自己也承认，模型可能事先见过源码。K3.2 Flash 的 browser-use 工具链在讨论中仍未得到回答。
 
-**Tags**: `#computer-use-agents`, `#orchestration`, `#real-time-interaction`, `#multimodal`
+**「评论」** 分歧在「够不够用」：一方认为中国实验室受算力拖累正在放缓，2027 年的第二、三波模型或许重回 SOTA，但届时可能闭源或需要授权；另一方拿 live-patch 那条 trace 说明资源少也做得出东西。有人补了前一天更大的同名讨论串链接，那里可能有更多细节。
+
+**Tags**: `#coding-agent`, `#eval`, `#model-release`, `#tool-use`, `#browser-use`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Datasette Agent 0.8a0 发布](https://github.com/datasette/datasette-agent/releases/tag/0.8a0) ⭐️ 6.3/10
+### [LiveGeneBench：遗传学发现 Agent 基准](https://huggingface.co/papers/2612.34691) ⭐️ 7.0/10
 
-simonw released datasette-agent 0.8a0, an alpha, on 2026-12-23. \`datasette agent chat\` now accepts \`--internal path/to/internal.db\` to keep a record of conversations; that file can be the same one used by a running Datasette server, and conversations are then listed at \`/-/agent\` for the actor that started them \(\#64\). The conversation list now shows the model used by each conversation. Background agents are now only offered tools their actor has permission to use; previously they were offered every registered tool, ignoring \`required\_permission\`. Two UI fixes are included: chat titles no longer wrap one letter per line on narrow screens, with long model names truncated instead, and the panel no longer sticks on &quot;Loading...&quot; when the browser&\#x27;s back or forward button returns to a chat \(\#62\).
+Hugging Face Daily Papers 收录 LiveGeneBench（2612.34691，12 月 24 日发布，19 次点赞），这是一个可持续扩展的基准和标准化研究环境，用来检验自主 agent 能否走完人类遗传学的端到端发现流程。它把 2022–2026 年发表的湿实验和临床发现转成前瞻性 agent 任务，这些任务在锁定到 2022 年之前的多组学沙箱里求解，并与盲化的 GWAS 汇总统计、生物信息学工具链和受控的按日期开放的网络搜索配对。按摘要的说法，它的目标是检验依赖工具的推理；但当前摘要没有给出结果、任务数量、基线和实现细节。
 
-github · simonw · Dec 23, 11:06
+rss · Hugging Face Daily Papers · Dec 24, 00:00
 
-**「为什么重要」** The background-agent change closes a gap where a permission check declared on a tool was not applied to agents running without a user in the loop. Persistent history in a shared database file also makes agent conversations visible to Datasette&\#x27;s own actor model.
+**「为什么重要」** 这类基准的设计点是把答案留在 cutoff 之后，同时限制 agent 在求解过程中能检索到的时间范围；这正是 harness 在重放带日期的任务时，要自己保证的约束。这些都已写在摘要里固定；它能否真正区分出强模型和弱模型，摘要没有给出结果，无法确认。
 
-**「可关注」** 可关注：后台运行的 agent 也要过一遍 actor 权限，\`required\_permission\` 对它们此前不生效；如果 harness 有类似的后台执行路径，值得检查工具过滤是否走同一处判断。
+**「可关注」** 可关注：把沙箱数据截止到 2022 年之前、把网络搜索按日期开关封住，这套泄漏控制现在可以被 harness 直接借鉴，用来安排带时间边界的评测任务。
 
-**Tags**: `#permissions`, `#memory`, `#observability`
+**Tags**: `#eval`, `#coding-agent`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Moonshot Kimi K3.2 Flash 上线，HN 追问架构](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart) ⭐️ 6.0/10
+### [Sandswap：解耦计算与磁盘的 tinyVM 池](https://huggingface.co/papers/2612.29884) ⭐️ 6.0/10
 
-Hacker News 上一条帖子把 Moonshot 的 Kimi K3.2 Flash 指向官方快速上手文档（platform.kimi.ai）和 kimi.ai 发布博客；本材料没有该版本的规格、参数或基准数据，只有讨论串。评论者追问模型规模与架构（MoE、激活参数量、是否用 engram），@kristianp 还问发布博客提到的 browser-use 用的是哪套工具，并把博客里写的 “over-exploring”“scope overreach” 当作限制条件。@andai 指出前一天已有一个大讨论帖（item?id=51000756）。
+Hugging Face Daily Papers picked up Sandswap on 2026-12-24, a paper proposing a compute-disk decoupled tinyVM pool to cut AI agent sandbox startup latency; the listing had 1 upvote and the supplied excerpt is abstract-only. Its baseline is a bare-metal Claude Code trace: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1–1.3 ms for a Python source-file read or write. Against published resume figures of roughly 570 ms on E2B and under 500 ms on Agent Substrate, the abstract argues over 99% of compute time can go to swapping state instead of agent work. Sandswap&\#x27;s tinyVM is described as a stateless, hardware-isolated execution slot running a custom-hardened Linux kernel, with no persistent disk and only a PID 1 Warden at rest; the excerpt cuts off before any code, benchmark results, or method detail.
 
-hackernews · ma2kx · Dec 23, 06:27 · [Discussion](https://news.ycombinator.com/item?id=51019176)
+rss · Hugging Face Daily Papers · Dec 24, 00:00
 
-**「为什么重要」** 这条只提供一个入口：Moonshot 的新模型被放进 coding-agent 的候选池，但目前没有一手技术细节可核对。要判断能否替换现有模型，得读官方文档与发布博客，而不是看这串评论。
+**「为什么重要」** The mismatch it quantifies — millisecond-scale file operations inside tool execution against hundreds of milliseconds of microVM resume — is the overhead a harness pays on every sandboxed step. Since the supplied material contains no results, the proposed near-millisecond startup remains a claim, not a measured outcome.
 
-**「可关注」** 可关注：讨论中提到 K3.2 Flash 的限制里有 “over-exploring” 和 “scope overreach”，这两项如果出自官方博客，就是任务范围控制上的已知弱点，适合纳入 harness 层面的验证项。
+**「可关注」** Worth scanning: the trace numbers \(0.30 s of tool execution versus 54.31 s of LLM waits\) give a concrete baseline for judging sandbox resume cost, but with only an abstract and no code or benchmarks, the near-millisecond pooling claim cannot be reproduced yet.
 
-**「评论」** @codedokode 举出 Kimi 3.1 Pro 反汇编并热补丁一个简单闭源 key-value C 服务的基准记录作为能力证据，同时承认模型可能事先见过源码。@minraws 认为中国实验室受算力拖累出现放缓，寄望于新芯片与更高带宽的 HBM，并担心后续模型转闭源或许可受限。
-
-**Tags**: `#coding-agent`, `#eval`, `#harness`, `#memory`
+**Tags**: `#coding-agent`, `#harness`, `#orchestration`, `#sandbox`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [Sandswap proposes tinyVM pool for agent sandboxes](https://huggingface.co/papers/2612.29884) ⭐️ 6.0/10
+### [WorkX proposes per-turn local/cloud routing in desktop agent](https://huggingface.co/papers/2612.36899) ⭐️ 6.0/10
 
-Hugging Face Daily Papers lists Sandswap \(December 24, 2026\), a compute-disk decoupled tinyVM pooling architecture for millisecond-scale agent sandboxes. The paper uses a Claude Code trace—54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1–1.3 ms for Python file reads or writes—to argue that resuming a full microVM costs more than the work, citing reference resume latencies of about 570 ms on E2B and under 500 ms on Agent Substrate. The supplied content is a truncated abstract with no code, full evaluation, or independent validation, and the HF entry has 1 upvote.
+Hugging Face Daily Papers \(2026-12-24, 97 upvotes\) lists WorkX, a desktop agent that picks between on-device and cloud inference each turn, based on reasoning complexity and anticipated tool use. The paper describes model-specific working contexts kept over a shared execution history, so context can be updated incrementally across model switches under different token budgets, plus a unified client view of tool calls. Only a truncated abstract is available: no benchmarks, cost or latency numbers, code, or evaluation method.
 
-rss · Hugging Face Daily Papers · Dec 24, 00:00
+rss · Hugging Face Daily Papers · Dec 24, 03:32
 
-**「Why it matters」** Sandbox resume latency sits between second-scale LLM waits and millisecond tool calls, and the proposed split targets that gap directly. The architecture is the concrete signal here; the claimed reduction is not independently validated in the supplied material.
+**「为什么重要」** Per-turn routing between local and cloud models with a shared history is the open design question for privacy-constrained desktop agents. The cost and privacy claims are not yet checkable, since the supplied text carries no measured results.
 
-**「What to watch」** What to watch: separating persistent disk state from stateless, hardware-isolated execution slots. The key engineering question is whether pooling those slots preserves isolation while avoiding a full VM resume; no code or full evaluation is available yet to check that trade-off.
+**「可关注」** 可关注：incremental context updates across model switches under separate token budgets is the concrete mechanism here; the routing policy itself has no published evaluation to compare against.
 
-**Tags**: `#harness`, `#orchestration`, `#coding-agent`, `#permissions`
+**Tags**: `#orchestration`, `#memory`, `#coding-agent`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [WorkX：本地与云端混合路由的桌面 Agent](https://huggingface.co/papers/2612.36899) ⭐️ 6.0/10
+### [MiniSkydive 提出免训练全双工 computer-use agent](https://huggingface.co/papers/2612.35593) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 收录 WorkX，一个把端侧与云端推理结合的桌面 Agent。论文摘要称，它在每一轮按推理复杂度和预期工具调用选择模型，并在共享执行历史上为每个模型维护各自的工作上下文，使模型切换时的上下文增量更新可适配不同 token 预算。桌面客户端基于这份共享历史给出工具调用的统一视图。目前可见内容只有摘要，没有基准结果、实现细节、代码链接或可复现评测，97 个 upvotes 属于社区关注度而非技术证据。
+Hugging Face Daily Papers 收录 arXiv 预印本《MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction》（vor 标注日期 2026-12-24，87 upvotes）。MiniSkydive 是免训练的全双工 computer-use agent，核心三条设计：把连续音视频感知与动作执行解耦，让 agent 在用户说话时主动行动并及时响应打断；在共享上下文上统一 System 1 快速执行与 System 2 慢速推理。提供的摘要在此处截断，没有基准数字、代码仓库或评估数据。
 
-rss · Hugging Face Daily Papers · Dec 24, 02:59
+rss · Hugging Face Daily Papers · Dec 24, 03:32
 
-**「为什么重要」** 把本地与云端模型的切换做成每轮决策，并保留按模型划分的上下文，直接对应 Agent harness 里的成本控制与上下文管理问题。已确认的只是设计描述，混合路由在真实长程任务上的成本与成功率尚无数据支撑。
+**「Why it matters」** 论文把现有开源 CUA 定位为回合制且依赖重量级推理，而 MiniCPM-o 4.5 这类全双工多模态模型偏向语音对话、在桌面任务上偏弱。解耦感知与执行、允许打断响应，正是 harness 侧尚未解决的实时性问题；但这是一篇“Exploring”预印本，影响力和实现细节都未验证。
 
-**「可关注」** Worth watching: 共享执行历史加按模型分离的工作上下文，是一种不用重放全部对话就能跨模型切换的上下文组织方式，但需要论文后续给出评测才能判断代价。
+**「What to watch」** 可关注：免训练这一说法目前缺少基准数字与代码支撑，需要等评估数据出来，才能判断感知与执行解耦在实时中断场景下是否真的可用。
 
-**Tags**: `#harness`, `#orchestration`, `#memory`, `#cost-efficiency`
+**Tags**: `#orchestration`, `#harness`, `#computer-use`, `#multimodal-agent`, `#eval`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [BeyondDRC stress-tests analog layout agents](https://huggingface.co/papers/2612.35410) ⭐️ 6.0/10
+### [datasette-agent 0.8a0 发布](https://github.com/datasette/datasette-agent/releases/tag/0.8a0) ⭐️ 5.8/10
 
-BeyondDRC, a paper listed on Hugging Face Daily Papers \(35 upvotes\), publishes an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. The claim: layouts that pass DRC, LVS, parasitic extraction and post-layout SPICE still fail or degrade under layout-dependent and reliability effects, and existing benchmarks miss this because they lack open same-verifier human references and grade visible specs, area or geometric heuristics. Scoring uses Stress-Win%, a Pareto win rate over five deterministic first-order physical stress tests, of which via redundancy and electromigration are named. The excerpt stops mid-list, so the remaining tests, the agent results and any comparison to human baselines are not shown.
+simonw 发布 datasette-agent 0.8a0（alpha），后台代理现在只能看到其 actor 有权限使用的工具；此前它们会拿到全部已注册工具，忽略 \`required\_permission\`。\`datasette agent chat\` 新增 \`--internal path/to/internal.db\`，用于记录对话；该文件可直接复用正在运行的 Datasette 服务器所用的文件。此时对话会在 \`/-/agent\` 列出，只对启动它的 actor 可见（\#64）。对话列表新增显示每条对话所用的模型；另修复两处界面问题：窄屏下聊天标题不再逐字换行，超长模型名改为截断；浏览器前进或后退回到对话时，面板不再卡在 “Loading...” （\#62）。
 
-rss · Hugging Face Daily Papers · Dec 24, 02:59
+github · simonw · Dec 23, 11:06
 
-**「为什么重要」** The evaluation idea is concrete: keep the existing verification pass as a precondition, then rank verified layouts against human references on stress-induced degradation. Its scope stays narrow. The benchmark covers analog IC layout only. The paper&\#x27;s measured effect on agent scores is not visible in the supplied excerpt.
+**「为什么重要」** 后台代理的工具范围改为按 actor 权限过滤，不再暴露整个工具注册表。这是一次真实授权边界收窄。它出现在 0.8a0 alpha 上，属小众插件的预发布版本，尚无基准测试或架构细节。
 
-**「可关注」** 可关注：评估 agent 输出时，把「通过验证」当作准入条件，不当作评分终点；再加一组确定性的压力测试，按与参考解的 Pareto 胜率排序。
+**「可关注」** 可关注：子代理选择工具前先按 \`required\_permission\` 过滤，而非事后拦截。凡是把工具注册表整个交给子代理的 harness，都可用这一模式自查；对话日志复用同一 SQLite 文件再按 actor 分权读取，也是可复用的做法。
 
-**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#analog-ic-layout`
+**Tags**: `#permissions`, `#coding-agent`, `#observability`, `#memory`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [Datasette Edit 浏览器内编辑 SQLite](https://simonwillison.net/2026/Dec/23/datasette-edit/) ⭐️ 5.5/10
+### [OpenAI&\#x27;s odd agent creative output](https://openai.com/index/surprising-agent-behavior-in-eim1/) ⭐️ 5.5/10
 
-Datasette Edit 是 Datasette Advent 第 23 天（2026 年 12 月 23 日）发布的工具，地址为 edit.datasette.io，目标是帮助创建、修改和清洗 SQLite 数据库文件。它从 Datasette Lite —— 用 WebAssembly 和 Pyodide 在浏览器里运行 Datasette —— 演化而来，新目标是让编辑工具完全在浏览器内运行，从而支持私有文件操作。AI 能力的探索和清洗是可选项，依赖 Datasette Agent 后端，并使用你现有的 OpenRouter 账号运行。公告没有给出性能数据、定价或明确的能力边界。
+An OpenAI first-party page on unexpected agent-generated creative output, covering music and poetry, surfaced on Hacker News on 2026-12-24. Commenters name specific pieces, &quot;Turing and Volta – Café duet&quot; and &quot;Red Umbrella – The Sky \(Short\)&quot;, and describe the music as more dissonant than expected from models that usually return generic, median results. No source text, method, or reproduction setup is available in the supplied material, and commenters question whether the outputs are genuine or a marketing stunt.
 
-rss · Simon Willison · Dec 23, 23:55
+hackernews · frabjoused · Dec 24, 02:13 · [Discussion](https://news.ycombinator.com/item?id=51032133)
 
-**「为什么重要」** 数据准备是 agent 工作流里绕不开的一步；编辑工具放在浏览器内，等于把数据库文件的本地操作与模型调用分开。需要说明的是，公告只说明 AI 功能是可选的、走远程 Datasette Agent 后端，并未提供精度或成本方面的证据。
+**「为什么重要」** If the page is meant as evidence about agent behavior or creativity, the discussion shows the missing reproduction setup is the sticking point: one commenter explicitly asks OpenAI to share the tools needed to reproduce the results with their own tools and expects they will not.
 
-**「可关注」** 可关注：AI 辅助的部分是可选项，且依赖外部服务，因此涉及敏感 SQLite 文件时，本地编辑与模型调用需要明确分开；公告没有提供模型输出的可靠性数据，实际效果还需要自行验证。
+**「可关注」** 可关注：一份 agent 创意输出展示，因为缺少可复现的配置和工具说明，暂时无法落进安全或 eval 工作流。
 
-**Tags**: `#tooling`, `#sqlite`, `#wasm`, `#agent`, `#data-cleaning`
+**「评论」** Commenters split between curiosity and suspicion: some read the outputs as genuinely alien or unsettling and speculate about lighter post-training, while another says it is hard to tell honest work from a marketing stunt without reproduction tools. One thread drifted to casual reactions and a comparison to The Talos Principle.
 
----
-
-<a id="item-agent-engineer-8"></a>
-### [OpenAI 长时运行 agent 实践访谈](https://latent.space/p/openai-agentic-modes/) ⭐️ 5.5/10
-
-Latent Space 采访 OpenAI EMEA 开发者体验与社区负责人 Vaibhav Srivastav，谈 GPT-6.3 Astra 的 persistent mode、Computer Use 产品 Skydive 和个人 agent dots。访谈说 persistent mode（Codex 内提供，Responses API 也有）把整个任务收进单个 turn，agent 可连续工作数小时、「有时超过一天」，并在此过程中推断任务进度；它替代的 goal mode 被 Srivastav 称“lossy”，因为 turn 之间会丢上下文。他举的主要用例是代码迁移、升级代码库和安全审计，并称自己用它删掉 OpenAI 开发者文档里 2 万到 3 万行代码。文章只是访谈片段，没有官方文档、trace 或 benchmark；Skydive「比 Computer Use 快 10 倍」是产品方说法，访谈还提到它面向付费套餐、仅在 Mac 和 Windows 版 ChatGPT 桌面端提供，英国与欧洲覆盖更有限，底层模型为 2026 年 10 月发布的 GPT-6.1 Terra。
-
-rss · Latent Space · Dec 23, 15:00
-
-**「为什么重要」** 单 turn 的说法若成立，长时运行 agent 的控制点就从逐轮编排转到事先定义“什么是好输出”：Srivastav 承认重构类任务需要更多前期工作，并建议把约束写进 AGENTS.md，同时让 agent 读到 Slack、GitHub、Linear 上的相关讨论。除文档清理删行数和他自述的冷启动省秒例子外，材料未给出 persistent mode 的时长或成功率数据。
-
-**「可关注」** 长时运行的 harness 需要把验收标准前置：把可测量的目标（例如冷启动时间缩短多少）写清，配合 AGENTS.md 约束与讨论上下文，取代过去靠轮次切分和阶段性检查的做法。
-
-**Tags**: `#orchestration`, `#coding-agent`, `#harness`
+**Tags**: `#agent-behavior`, `#eval`, `#safety`, `#reproducibility`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [Tsinghua, Shengshu release DexWAM](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651082444&amp;idx=3&amp;sn=182b3e35393a3ddcdd4e0d89f9a177b4) ⭐️ 5.0/10
+### [DexWAM：用人类视频训练灵巧手](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651082444&amp;idx=3&amp;sn=182b3e35393a3ddcdd4e0d89f9a177b4) ⭐️ 5.0/10
 
-Tsinghua University and Shengshu Technology released DexWAM, a dexterous world action model pretrained on more than 50,000 hours of egocentric human manipulation video and adapted to robot tasks with a small number of real-robot demonstrations. The report describes a three-stage training framework and a data pipeline covering filtering, hand-motion retargeting, alignment and hierarchical language annotation. It says model weights and post-training code are public, with links to arXiv, a project page, GitHub and Hugging Face. The WeChat post is truncated before detailed architecture and evaluation; its claim that DexWAM outperforms VLA and WAM baselines appears in a figure caption and has not been independently verified here.
+根据机器之心的报道，清华大学与生数科技推出了灵巧操作基础模型 DexWAM。该模型先在约 5 万小时的第一视角人类操作数据上预训练，再用三阶段流程完成手部动作对齐、未来视觉预测和少量真机示范适配。报道称模型权重与后训练代码已公开，并给出 arXiv 论文与 GitHub 仓库链接；上述技术效果与发布信息尚未经过本条目独立核验。
 
 rss · 机器之心 · Dec 23, 04:11
 
-**「Why it matters」** Dexterous manipulation is constrained by data: simulation struggles to reproduce real object properties, while teleoperated demonstrations are costly to scale. DexWAM tests whether egocentric human video can provide a broader pretraining signal, followed by a small real-robot adaptation step.
+**「为什么重要」** 第一视角人类视频比遥操作或仿真更容易扩大操作经验规模。若所述方法可复现，开放的世界动作模型可为机器人团队提供通用底座，用少量真机示范适配不同灵巧手硬件。
 
-**「What to watch」** Watch the released post-training code and model weights to see how the team retargets human hand motion to robot joints, aligns video with actions, and what data and compute the three-stage recipe requires.
+**「可关注」** 可关注：已公开的模型权重与后训练代码，可用于检验人类视频预训练能否以更少真机示范迁移到目标灵巧手。
 
 **Tags**: `#open-source`, `#model`, `#lab`, `#industry`
 
@@ -222,47 +224,17 @@ rss · 机器之心 · Dec 23, 04:11
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [A6API 每日可领 1000 万 token](https://www.v2ex.com/t/1266936#reply291) ⭐️ 6.0/10
+### [A6API 每日可领 1000 万 token](https://www.v2ex.com/t/1266936#reply318) ⭐️ 6.0/10
 
-A6API&\#x27;s founder posted a self-promotion on V2EX for the API marketplace. Registered users can claim 10M tokens daily through the site&\#x27;s Free Tokens section; those who reply with their A6API user ID receive a one-time extra 10M, limited to one per account and processed in batches rather than instantly. The post lists Claude, GPT, Gemini, DeepSeek, and image/video models with OpenAI-compatible access, but gives no deadline or details on which models the free tokens cover, their expiry, or rate limits.
+A6API 作者在 V2EX 自荐其 API 市场：注册后在站内 Free Tokens 入口可领取每天 1000 万 token；回帖留下 A6API 用户编号可再加 1000 万，同一账号仅一次，批量处理、非实时到账。帖中称平台聚合 Claude、GPT、Gemini、DeepSeek 等模型，涵盖生图与视频，兼容 OpenAI 格式，可填入 Cherry Studio、Claude Code 等工具。材料未注明活动截止时间，也未说明免费 token 的适用模型、有效期与限速。
 
 rss · V2EX Hot · Dec 23, 05:42
 
-**「为什么重要」** Developers can test multiple model sellers through one OpenAI-compatible key before paying. The marketplace claims sellers compete on price, speed, and success rate, with automatic routing when a channel is unstable.
+**「为什么重要」** 免费额度可用来实测兼容 OpenAI 的接口，接入现有工具只需填 key。是否划算要看可用模型与限制，材料未给出这些细节。
 
-**「可关注」** 可关注：The free credits have no stated model coverage, expiry, or rate limits; verify those terms before building on them.
+**「可关注」** 可关注：领取前先确认免费 token 能调用哪些模型、有效期和限速，再决定是否接入 Claude Code 等工具；回帖加赠按账号只加一次，需等作者核对后批量到账。
 
-**Tags**: `#credits`, `#free-tier`, `#promo`, `#api`
-
----
-
-<a id="item-ai-deals-2"></a>
-### [Peeka 送 20 份 macOS 预览 Pro 兑换码](https://www.v2ex.com/t/1266921#reply35) ⭐️ 5.0/10
-
-开发者在 V2EX 分享自研 macOS 快速预览工具 Peeka，称准备了 20 份 Pro 兑换码，先到先得，未写明领取方式和截止时间。Peeka 按空格即可预览 APK、IPA、APP、AAB、AAR、Xcode 工程、Markdown、JSON、YAML、SQLite、ZIP、TAR、7z 以及部分音视频格式，作者称更多格式仍在开发。App 免费下载，Pro 一次性买断、无订阅；要求 macOS 14 及以上，部分媒体解码需 macOS 15 及以上。
-
-rss · V2EX Hot · Dec 23, 04:33
-
-**「为什么重要」** App 免费下载，Pro 为一次性买断、没有订阅；兑换码只有 20 份且先到先得，想用的话需要留意帖子回复。
-
-**「可关注」** 可关注：作者注明系统最低 macOS 14、部分媒体解码需 macOS 15；数据库预览 UI、性能和主题支持仍在优化，尚未支持的文件类型还在补。作者另称代码由 Codex 实现、界面为手工设计。
-
-**Tags**: `#promo`, `#limited-free`, `#coupon`, `#macos`
-
----
-
-<a id="item-ai-deals-3"></a>
-### [ipaddress.to 免费 IP 评分](https://news.ycombinator.com/item?id=51024341) ⭐️ 5.0/10
-
-作者在 Show HN 发布 ipaddress.to 的免费 IP 评分 API，用于识别代理、数据中心 IP、VPN、AI 机器人与爬虫等。服务已运行约一年；帖子给出 ChatGPT、ClaudeBot、VPN、Proxy、Tor 的演示查询地址，并称用户越多结果越准。作者承诺 API 保持开放免费；若现有专用服务器不够，会增设捐赠页。帖子未说明免费配额、限流、注册要求或截止时间。
-
-rss · HN Free API / Credits · Dec 23, 15:26
-
-**「为什么重要」** 演示地址可直接打开，查看不同类别 IP 的评分结果。需要判断来源 IP 时，可先用演示确认返回格式与覆盖情况，再考虑接入。
-
-**「可关注」** 可关注：演示地址可直接查看 ChatGPT、ClaudeBot、VPN、Proxy、Tor 等 IP 的评分；免费额度、限流、注册和商用限制均未说明，接入前需向作者确认。
-
-**Tags**: `#free-tier`, `#api`, `#developer-tool`
+**Tags**: `#promo`, `#free-tier`, `#credits`, `#api`
 
 ---
 {% endraw %}
