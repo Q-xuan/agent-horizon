@@ -6,25 +6,24 @@ lang: zh
 ---
 
 {% raw %}
-> 从 180 条内容中筛选出 8 条重要资讯。
+> 从 172 条内容中筛选出 7 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">2条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
 1. [vLLM v0.36.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [MCP servers v2.10.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
+2. [MCP Servers v2.10.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [RSIBench：Agent 自改 harness](#item-agent-engineer-1) ⭐️ 7.0/10
-2. [跨层 KV cache 压到 2KB 直读](#item-agent-engineer-2) ⭐️ 7.0/10
-3. [3DGameAgentBench：测需求变更](#item-agent-engineer-3) ⭐️ 6.5/10
-4. [ReSink：保留循环状态破坏注意力汇](#item-agent-engineer-4) ⭐️ 6.0/10
+1. [RSIBench：harness 自改基准](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [Omni-Agent：免训练读任意模态](#item-agent-engineer-2) ⭐️ 7.0/10
+3. [共享跨层 KV 缓存压缩到 2 KB](#item-agent-engineer-3) ⭐️ 6.5/10
+4. [3DGameAgentBench：按需求历史测编程 Agent](#item-agent-engineer-4) ⭐️ 6.0/10
 
-**[AI 日报](#sec-ai-daily)**
-1. [PyTorch KL 散度可算出负值](#item-ai-daily-1) ⭐️ 5.5/10
-2. [潜界开源 Versal 具身基座模型](#item-ai-daily-2) ⭐️ 5.0/10
+**[AI 羊毛](#sec-ai-deals)**
+1. [松一拍送 30 个 Pro 永久兑换码](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
@@ -36,30 +35,28 @@ lang: zh
 <a id="item-harness-arch-1"></a>
 ### [vLLM v0.36.0 发布](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 7.8/10
 
-vLLM 发布 v0.36.0，含 1,055 个提交、427 名贡献者（其中 107 名新贡献者）。引擎侧新增 Hopper SM90 上经 FlashAttention 4 的原生 FP8-KV 注意力（\#63139）、全注意力 NVFP4 KV cache 搭配滑窗层 FP8（\#69031），以及 \`--attention-backend CAKE\`（FlashInfer Cake FMHA，\#71023）和 Intel XPU 的 \`XPU\_ATTN\` 后端。投机解码加入 ZAYA1.5-8B-Diffusion 自投机、独立的 Cohere DSpark draft 与分层 LM head。Rust 前端支持 Anthropic \`/v1/messages\` 与 \`/v1/messages/render\`（含 P/D 分离转发与 \`tool\_addition\`）、\`/v1/responses/render\` 与客户端执行的工具搜索，并新增原生 gpt-oss Harmony 渲染器、移除 \`oss-harmony\`。发行物改打 \`cp311-abi3\` wheel，PyPI 走 CUDA 13.2。
+vLLM 发布 v0.36.0，含 1,055 个提交、427 名贡献者（107 名新人）。主线是 attention 与 KV cache：Hopper SM90 上经 FlashAttention 4 支持原生 FP8-KV attention；全注意力层用 NVFP4 KV cache，滑动窗口层配 FP8；新增 \`--attention-backend CAKE\`（FlashInfer Cake FMHA）。Intel XPU 加入 \`XPU\_ATTN\` 后端与可扩展 KV Cache，投机解码侧有 ZAYA1.5-8B-Diffusion 自投机解码与独立 Cohere DSpark draft。模型侧新增 Qwen4 MoE（CUDA、ROCm、XPU）、Molmo3 多模态、SigLIP2 NaFlex 等；Rust 前端补上 Anthropic \`/v1/messages\` 与 \`/v1/responses/render\`。wheel 改为 \`cp311-abi3\` 标签，默认镜像为 CUDA 13.2、Python 3.14。
 
 github · khluu · 12月25日 10:21
 
-**「设计要点」** 注意力后端通过 \`--attention-backend CAKE\` 可选切换，KV cache 按层类型分精度：全注意力层用 NVFP4，滑窗层保留 FP8。KV cache 容量测算的 warmup 写入 null block，避免真实分配。Rust 前端把 render 与执行拆成独立接口（\`/v1/messages/render\`、\`/v1/responses/render\`），gRPC 增加 KV cache 事件流与 \`extra\_args\` 透传。
-
-**「改了什么」** 相比上一版，引擎多出 Hopper FP8-KV 注意力、CAKE 后端与 NVFP4/FP8 混合 KV cache；投机解码侧新增自投机 draft、独立 draft 模型与 draft 温度缩放（\#72219）；Rust 前端补齐 Anthropic 与 Responses 渲染路径，原生 Harmony 渲染器取代 \`oss-harmony\`；打包改为 \`cp311-abi3\` 并锁定 CUDA 13.2 运行时依赖。
+**「设计要点」** KV cache 精度按层类型分开配置：全注意力走 NVFP4，滑动窗口层走 FP8；容量 sizing 的 warmup 改为写入 null block。投机解码可对 draft 做温度缩放，并支持把层级式 LM head 接到 drafter 上。
 
 **标签**: `#runtime`, `#prefix-cache`, `#kv-cache`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [MCP servers v2.10.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0) ⭐️ 6.3/10
+### [MCP Servers v2.10.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0) ⭐️ 6.3/10
 
-modelcontextprotocol/servers 发布 v2.10.0。本版在 npm 发布 \`@modelcontextprotocol/server-everything\` 2.5.1 与 \`@modelcontextprotocol/server-filesystem\` 2.6.0，在 PyPI 发布 \`mcp-server-fetch\`、\`mcp-server-git\`、\`mcp-server-time\` 的 2026.12.25；\`server-memory\` 与 \`server-sequential-thinking\` 未变。\`mcp-server-git\` 修复 GHSA-wmqp-mjqx-wrvr：此前部分错误消息会带出 remote URL 中的凭据并传给模型，现在所有错误消息统一脱敏。\`mcp-server-git\` 与 \`mcp-server-time\` 因 MCP Python SDK 2.4 要求，最低 Python 提升到 3.11。
+modelcontextprotocol/servers 发布 v2.10.0，更新多个参考服务器包：\`@modelcontextprotocol/server-everything\` 2.5.1、\`@modelcontextprotocol/server-filesystem\` 2.6.0，PyPI 侧 \`mcp-server-fetch\`、\`mcp-server-git\`、\`mcp-server-time\` 统一用 CalVer 2026.12.25 发布；\`server-memory\` 2.2.4 与 \`server-sequential-thinking\` 2.2.2 不变。本次修复一个凭据泄露漏洞 GHSA-wmqp-mjqx-wrvr，影响 \`mcp-server-git\` 至 2026.12.18，修复在 2026.12.25：此前只有 \`git\_remote\` 对 URL 脱敏，其它工具或 prompt 的错误会把 Git 原话透传，远端 URL 用户名、query 或 fragment 里的 token 会进入模型；现在所有错误消息都走同一套脱敏，但带 query 或 fragment 的 URL 之后的整段消息也被扣留，部分错误不再显示 Git 的原因。已知问题：\`mcp-server-git\` 与 \`mcp-server-time\` 需要 Python 3.11+，Python 3.10 上 pip 会继续安装上一个版本，拿不到本次修复。
 
 github · cliffhall · 12月25日 23:44
 
-**「设计要点」** 工具层把脱敏放到统一错误出口：所有错误消息与 \`git\_remote\` 的返回值一样处理，URL 后带 query 或 fragment 时，消息剩余部分也不返回。代价是部分错误不再显示 Git 的原因，换来 token 不进入模型上下文。
+**「设计要点」** \`server-everything\` 把 2025 年时代的 HTTP 会话绑定到初始化该会话的主体。git 服务的所有错误输出改走与 \`git\_remote\` 相同的脱敏层，代价是 URL 之后的内容一并丢弃。
 
-**「改了什么」** \`server-filesystem\` 2.6.0 给整文件文本读取设 4 MiB 上限，新增 \`--compact-tree\`，修复 \`edit\_file\` 混用 tab 与空格时的缩进放大，拒绝符号链接作为 \`move\_file\` 源和空 \`oldText\`，并适配 Node 权限模型。\`server-everything\` 2.5.1 把 2025 版 HTTP session 绑定到初始化它的 principal。\`mcp-server-git\` 修复上游 URL 凭据泄露，并收紧 \`git\_checkout\`、\`git\_reset\`、\`git\_create\_branch\` 的边界处理。
+**「改了什么」** \`server-filesystem\` 给整文件文本读取加 4 MiB 上限，新增 \`--compact-tree\` 压缩目录树 JSON，\`edit\_file\` 拒绝空 oldText 并修复 tab 与空格混用时的缩进倍增，\`move\_file\` 拒绝源本身为符号链接的情况，并可在 Node 权限模型下运行。\`mcp-server-git\` 的 \`git\_checkout\` 不再把名字当成路径，\`git\_reset\` 会结束进行中的 merge、cherry-pick 或 revert，\`git\_create\_branch\` 拒绝 Git 本身拒绝的分支名。Python 服务升级 MCP Python SDK 到 2.4.1，TypeScript 工作区升到 TypeScript 7 与 MCP TypeScript SDK 2.6.0，仓库层把 hono 覆盖到 ^4.13.26。
 
-**标签**: `#mcp`, `#tools`, `#security`
+**标签**: `#mcp`, `#tools`, `#security`, `#release`
 
 ---
 
@@ -69,97 +66,82 @@ github · cliffhall · 12月25日 23:44
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [RSIBench：Agent 自改 harness](https://huggingface.co/papers/2612.41450) ⭐️ 7.0/10
+### [RSIBench：harness 自改基准](https://huggingface.co/papers/2612.41450) ⭐️ 7.0/10
 
-Hugging Face 日报收录论文 RSIBench（101 赞），评测 agent 能否改进自己的 agent harness，以及这些改进能否泛化到未见任务。方法上，每一轮由 agent 读取任务轨迹，修改开源的 Pi harness，模型权重全程固定；修改如果在训练任务上提升表现，就替换当前 harness，再进入下一轮修改。摘要截断在结果之前，没有公开性能数据，也没有代码证据，哪些改动有效、跨任务泛化如何都仍是论文自己提出的待答问题。
+Hugging Face Daily Papers 收录论文 RSIBench，测 agent 能否在模型权重冻结的前提下，靠任务轨迹逐轮改写自己的开源 Pi harness。规则是：某一轮修订如果在训练任务上提升了表现，就替换当前 harness，agent 再用新 harness 跑下一轮。摘要提出三个问题：今天的 agent 能否改好自己的 harness、增益能否泛化到未见任务、哪些 harness 改动真正有效。给出的材料只有截断的摘要，没有具体数字、代码链接或复现结果；101 次点赞只是热度指标。
 
-rss · Hugging Face Daily Papers · 12月26日 02:43
+rss · Hugging Face Daily Papers · 12月26日 03:12
 
-**「为什么重要」** harness 越来越决定模型怎么用上下文、工具和反馈，在权重不动的前提下改 harness，是当下一条可操作的自我改进路径。材料里已有 benchmark 设计和迭代替换机制，但收益幅度尚未给出。
+**「为什么重要」** harness 决定模型怎么用上下文、工具和反馈，论文把 harness 的递归自改当作近期可尝试的 RSI 路径来检验。目前已发生的是基准被提出；增益能否迁移到未见任务，摘要中仍是待答的问题。
 
-**「可关注」** 可关注：把「训练任务提分才替换」当作接受判据，本质是一轮带验证门槛的搜索，值得盯它替换后的 harness 在未见任务上是否失效。
+**「可关注」** 可关注：该基准只在训练任务得分提升时才接受 harness 修订，判定条件偏宽松；等公开结果出来，值得按泛化到未见任务以及有没有回退这两项，复核自改循环的实际收益。
 
-**标签**: `#harness`, `#eval`, `#coding-agent`, `#orchestration`, `#memory`
+**标签**: `#harness`, `#eval`, `#orchestration`, `#coding-agent`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [跨层 KV cache 压到 2KB 直读](https://huggingface.co/papers/2612.40502) ⭐️ 7.0/10
+### [Omni-Agent：免训练读任意模态](https://huggingface.co/papers/2612.35524) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 收录一篇论文：它把每个 token 各层的 keys 和 values 压成一份共享的 2 KB int4 编码，压缩 64–72 倍，并在融合 Triton kernel 里直接 attend 该编码，不再把 K/V 解包回 bf16。作者称每层只读一段按深度循环切片的编码，单层内存流量降到 bf16 的 1/2.67，且无近似；模型权重冻结，轻量线性编码器与解码器用一个 GPU 离线训练数小时完成，采用自蒸馏 KL 修复。Qwen3-4B 的 bf16 单 token KV 占 147 KB，24 GB GPU 只能容纳 4 条 32k 并发序列，Llama-3.1-8B 只能容纳 2 条；作者称在 Qwen3-4B 与 Llama-3.1-8B-Instruct 上保留 98.8–99.3% 的指标。目前只有摘要，代码、完整评测与独立复现均未见。
+Omni-Agent 是一个开源 agent harness，目标是让任意 LLM 无需训练即可感知并推理任意模态数据。其 Sense 层为 11 种数据形态挂载感知算子，在字节层面校验文件如何解码，再按粗到细读取内容；Mind 层负责逐步推理。论文称，自建模态图谱共 126 种模态，原生全模态模型只覆盖 15 种。摘录未提供基准结果、对比基线或代码仓库链接，实际增益尚无法核验；该条目在 Hugging Face Daily Papers 获 31 赞。
 
-rss · Hugging Face Daily Papers · 12月26日 02:43
+rss · Hugging Face Daily Papers · 12月26日 03:12
 
-**「为什么重要」** 长上下文自托管推理的并发度受 KV cache 显存限制。若 64–72 倍压缩与「零近似」这两个数字成立，单卡能同时运行的 32k 序列数量会明显变化。影响集中在推理基础设施，与 agent 或 harness 本身的更新无关。
+**「为什么重要」** Coding agent 能打开几乎所有文件，却常读错非文本内容。Omni-Agent 把感知算子绑定到有限的数据形态，而不是穷举开放的模态集合，这一拆分对工具链设计有参考价值，但其效果尚未经过材料中的基准验证。
 
-**「可关注」** 可关注：把 K/V 压成一份跨层共享编码并直接 attend，同时降低显存和逐层访存；但这只是论文摘要的数字，等公开代码与独立复现后再考虑改部署。
+**「可关注」** 可关注：在字节层面校验解码方式、再按粗到细读取，这套分层流程可以复用到文件读取工具；材料缺少基准与仓库链接，复现前需自行验证。
 
-**标签**: `#memory`, `#kv-cache`, `#long-context`, `#inference`
+**标签**: `#harness`, `#coding-agent`, `#multimodal`, `#toolchain`, `#architecture`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [3DGameAgentBench：测需求变更](https://huggingface.co/papers/2612.41291) ⭐️ 6.5/10
+### [共享跨层 KV 缓存压缩到 2 KB](https://huggingface.co/papers/2612.40502) ⭐️ 6.5/10
 
-Hugging Face Daily Papers 收录论文 3DGameAgentBench，基准跟踪 65 款浏览器 3D 游戏中的 529 条用户请求，按请求历史决定每次构建要测哪些行为及期望结果。作者用它给 25 种 agent 配置排名，并跨构建回放选定测试，定位首次失败。加入针对仍在生效的早期需求的测试后，前两名排名互换。当前只有摘要，未见代码或复现细节。
+Hugging Face Daily Papers 收录一篇预印本，把每个 token 在所有层的 K/V 压缩成单个共享的 2 KB int4 code，压缩比 64–72x，并由融合 Triton kernel 直接对该编码做注意力，全程不解包回 bf16。每层只读取该 code 中深度局部的循环切片，按作者说法单层内存流量比 bf16 低 2.67x。模型权重冻结，仅离线训练轻量线性编解码器，单卡数小时以自蒸馏 KL 完成。原文给出 Qwen3-4B 单 token 的 bf16 K/V 占 147 KB，24 GB GPU 只能跑四个并发 32k 序列（Llama-3.1-8B 为两个），并称在 Qwen3-4B 和 Llama-3.1-8B-Instruct 上保留 98.8–99.3%，但该指标句子在摘要中被截断，定义无法确认。HF 页面显示 10 个赞，未见代码发布或生产环境实测。
 
-rss · Hugging Face Daily Papers · 12月26日 02:43
+rss · Hugging Face Daily Papers · 12月26日 03:12
 
-**「为什么重要」** 编码 agent 多轮接需求时，用户会新增、修订或撤回要求：只测最新请求可能漏掉被改坏的功能，沿用全部旧测试又会惩罚用户明确要求的改动。该基准把请求历史纳入测试选择，并给出排名随测试集合变化的实例；目前影响范围限于 3D 游戏任务，复现材料未公开。
+**「为什么重要」** 长上下文推理的显存瓶颈直接落在 KV 缓存上，若 64–72x 压缩和不解包 bf16 的融合 kernel 成立，同时运行的长序列数量级会明显抬高，这对 agent 侧的多会话并发有意义。目前只是预印本结论：完整指标被截断，没有代码、没有服务栈中的实测。
 
-**「可关注」** 可关注：测试集合随需求历史变化时，agent 排名也会变化；该基准用请求历史决定测试内容与期望值。
+**「可关注」** 可关注：把压缩后的共享编码直接喂进 fused Triton kernel，省掉解包回 bf16 这一步，是压缩比之外真正影响带宽的地方；代价是编解码器需要离线训练，且核函数要接入实际 serving 栈。
 
-**标签**: `#eval`, `#coding-agent`, `#benchmark`, `#harness`
+**标签**: `#memory`, `#inference`, `#long-context`, `#eval`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [ReSink：保留循环状态破坏注意力汇](https://huggingface.co/papers/2612.32186) ⭐️ 6.0/10
+### [3DGameAgentBench：按需求历史测编程 Agent](https://huggingface.co/papers/2612.41291) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 于 2026-12-26 收录预印本 ReSink（72 个赞），诊断混合注意力/循环模型在 KV 淘汰时陷入重复循环的原因。做法是交错固定大小的线性递推与 softmax 注意力，以限制长上下文 KV-cache 内存；但淘汰历史 KV 条目却保留合法循环状态时，混合模型出现严重重复循环，纯注意力对照组保持稳定。作者跨九个混合模型家族发现：零初始线性状态会把任意边界词映射到共享 sink key 和一个非零 sink 值；把短卷积或循环状态带过淘汰接缝，会抹掉这一触发点，并逐层剥掉边界 sink。下游循环层依赖该非零 sink 值，所以在纯 Transformer 上有效的零值虚拟 sink 在混合模型上会引起状态漂移。目前公开内容只有摘要，没有基准数字和代码。
+Hugging Face Daily Papers 收录 3DGameAgentBench，把 65 个浏览器 3D 游戏串成 529 条连续用户请求。每个保存的构建都用累计请求历史推导测试项和期望结果，而不是只看最新一条 prompt；选定测试会在多个构建间回放，用来定位失败首次出现的位置，以及用户要求的改动是否保留。在 25 个 Agent 配置中，补上「仍然生效的旧需求」测试后，前两名互换排名。目前只有摘要，正文被截断，未给出代码、论文细节或除排名互换外的具体数字。
 
-rss · Hugging Face Daily Papers · 12月26日 02:43
+rss · Hugging Face Daily Papers · 12月26日 03:12
 
-**「为什么重要」** 给混合架构做长上下文服务时，KV 淘汰与循环状态保留常同时存在，这个机制说明二者交界处会直接掉进重复循环。诊断来自九个模型家族，但目前没有公开的基准数字或修复实现，效果尚未验证。
+**「为什么重要」** 它指出一个 eval 效度问题：只测最新请求会漏掉被改坏的旧功能，把所有旧测试都重跑又会惩罚用户明确要求的变更。两种做法都会让 Agent 排名失真，补测旧需求后头名易位就是直接证据。
 
-**「可关注」** 可关注：混合模型上照搬纯 Transformer 的零值虚拟 sink 会引入状态漂移；保留短卷积或循环状态跨过 KV 淘汰接缝，也会逐层去掉边界 sink。
+**「可关注」** 可关注：把测试期望挂到「当前仍生效的需求集合」，并在历史构建上回放，可区分回归首次出现时间与需求变更导致的预期变化。
 
-**标签**: `#kv-cache`, `#long-context`, `#inference-serving`, `#attention-sinks`, `#hybrid-models`
-
----
-
-## AI 日报
-{: #sec-ai-daily .ah-section}
-
-<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
-
-<a id="item-ai-daily-1"></a>
-### [PyTorch KL 散度可算出负值](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=3&amp;sn=91498290e5223ceee0130e0f6478dcb2) ⭐️ 5.5/10
-
-来自耶鲁、牛津、剑桥、复旦、维克森林大学和香港城市大学（东莞校区）的研究团队发现，PyTorch 的 KL 散度实现在两个分布接近时会出错：数值可能为负，梯度甚至出现符号错误；同一行代码在 CPU 上算出负数，在 GPU 上算出的值比真实值大约 11 倍。团队用可证明正确的高精度参考值测试了 850 万组输入，覆盖 PyTorch 的两个 KL 接口，并修复全部实现。修复代码已开源，团队已向 PyTorch 提交 issue，材料未显示官方是否合入。
-
-rss · 量子位 · 12月25日 03:06
-
-**「为什么重要」** KL 散度常用于知识蒸馏、RLHF 和模型量化，而缺陷集中出现在两个分布非常接近的区间。出错的不只是标量输出，还包括梯度和梯度符号。
-
-**「可关注」** 可关注：PyTorch 两个 KL 接口在分布接近时的输出与梯度；团队已开源修复并向官方提交 issue，但目前没有看到合入信息。
-
-**标签**: `#open-source`, `#eval`, `#product`
+**标签**: `#eval`, `#coding-agent`, `#harness`, `#orchestration`
 
 ---
 
-<a id="item-ai-daily-2"></a>
-### [潜界开源 Versal 具身基座模型](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083111&amp;idx=1&amp;sn=9a4f99eed8d2ac62d4711199560d7d8b) ⭐️ 5.0/10
+## AI 羊毛
+{: #sec-ai-deals .ah-section}
 
-潜界科技发布具身基座模型 Versal，定位为连接物理世界的通用动作接口，开源 4B、9B、16A7B 三个版本的权重并开放 API。公司称预训练机器人数据全部来自公开数据集，清洗后保留 21,446 小时示范数据。团队通过跨本体数据对齐，把同一份预训练权重部署到多款机器人，并称无需针对目标机型微调。文中列出 22 项真机任务、合计 2,640 次对比评测，但所给正文在评测结果处截断，未见具体数值；该文为媒体发布稿，相关宣称尚待独立核对。
+<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
-rss · 机器之心 · 12月25日 04:04
+<a id="item-ai-deals-1"></a>
+### [松一拍送 30 个 Pro 永久兑换码](https://www.v2ex.com/t/1267623#reply35) ⭐️ 5.0/10
 
-**「为什么重要」** 发布试图把动作执行与闭源大模型、云端调用解耦，让端侧模型承接自然语言指令并适配不同构型机器人。其跨本体数据对齐和单权重迁移方案，提供了观察通用操作模型如何与大语言模型分工的具体样本；目前信息来自公司口径，适合作为后续核对的线索。
+开发者 gggyyybbb 在 V2EX 分享自荐的工位轻运动 App「松一拍」（Mellow Minute），称用 AI 快速生成，已上架 App Store。App 面向久坐、午饭后和下午犯困场景，提供 1 分钟温和动作，动作、节拍、练习记录和提醒均在设备上运行。本次公开贴出 30 个 Pro 永久会员 Apple 兑换码，先到先得，每码仅能使用一次；开发者希望真实用户试用后给出反馈。
 
-**「可关注」** 可关注：其把夹爪指尖操作点统一定义为工具中心点 TCP，用头部与腕部相机坐标系描述动作，并把相机内参、腕部相机与 TCP 的相对位姿输入模型；这套跨本体对齐方案比参数量本身更值得拆解。
+rss · V2EX Hot · 12月25日 08:21
 
-**标签**: `#model`, `#open-source`, `#industry`, `#product`
+**「为什么重要」** 想试用工位轻运动的人可直接用兑换码获得 Pro 永久会员。码公开发布、先到先得，且每码仅一次有效。
+
+**「可关注」** 可关注：App 的动作、节拍、记录和提醒都在设备上运行，适合久坐场景的短时练习；本次只提到用 AI 快速生成，未说明模型、开发流程或代码开源情况。
+
+**标签**: `#promo`, `#limited-free`, `#coupon`
 
 ---
 {% endraw %}
