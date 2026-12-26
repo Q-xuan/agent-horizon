@@ -6,23 +6,23 @@ lang: en
 ---
 
 {% raw %}
-> From 150 items, 8 important content pieces were selected
+> From 180 items, 8 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
 1. [vLLM v0.36.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [microsoft/OmniParser appears on GitHub Trending](#item-harness-arch-2) ⭐️ 5.5/10
-3. [anthropics/skills hits GitHub trending](#item-harness-arch-3) ⭐️ 5.0/10
+2. [modelcontextprotocol/servers v2.10.0 ships package updates and a git credential fix](#item-harness-arch-2) ⭐️ 6.3/10
 
 **AI Agent Engineer**
-1. [3DGameAgentBench：需求变化下的3D游戏评测](#item-agent-engineer-1) ⭐️ 7.5/10
-2. [RSIBench：测 agent 能否自改 harness](#item-agent-engineer-2) ⭐️ 7.0/10
-3. [LLaVA-OneVision-2.5: codec-based streaming video](#item-agent-engineer-3) ⭐️ 6.5/10
-4. [ReSink: KV Eviction Breaks Sinks in Hybrid LLMs](#item-agent-engineer-4) ⭐️ 6.0/10
+1. [RSIBench 测 agent 自改 harness](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [2KB Token：跨层共享 KV cache](#item-agent-engineer-2) ⭐️ 7.0/10
+3. [3DGameAgentBench 评估需求变化下的编码代理](#item-agent-engineer-3) ⭐️ 6.5/10
+4. [ReSink：保留递归状态破坏混合模型注意力汇](#item-agent-engineer-4) ⭐️ 6.0/10
 
 **AI Daily**
-1. [PyTorch KL 散度被曝返回负值](#item-ai-daily-1) ⭐️ 5.0/10
+1. [PyTorch KL 散度负值 bug 有开源修复](#item-ai-daily-1) ⭐️ 5.5/10
+2. [潜界开源 Versal 具身基座模型三档权重](#item-ai-daily-2) ⭐️ 5.0/10
 
 ---
 
@@ -31,118 +31,124 @@ lang: en
 <a id="item-harness-arch-1"></a>
 ### [vLLM v0.36.0 发布](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 7.8/10
 
-vLLM 发布 v0.36.0，包含 1,055 个 commit、427 位贡献者。注意力与 KV cache 有多处机制变更：Hopper SM90 上经 FlashAttention 4 的原生 FP8-KV attention（\#63139），full attention 层用 NVFP4 KV cache、sliding-window 层用 FP8 的混合方案（\#69031），以及新增 \`--attention-backend CAKE\`（FlashInfer Cake FMHA， \#71023）。Intel XPU 加入 \`XPU\_ATTN\` 后端与 Extensible KV Cache；新增 \`--release-weight-page-cache\`，加载权重后丢弃 OS page cache（\#58625）。Rust 前端补齐 Anthropic \`/v1/messages\`、\`/v1/messages/render\` 与 \`/v1/responses/render\`，原生 gpt-oss Harmony renderer 取代 \`oss-harmony\` 渲染路径。wheel 改为 \`cp311-abi3\` 标签（\#61283），默认镜像基于 CUDA 13.2 与 Python 3.14。
+vLLM v0.36.0 包含 427 位贡献者提交的 1,055 个 commit，其中 107 位是首次参与。该版本在 Hopper SM90 上通过 FlashAttention 4 支持原生 FP8-KV attention，为全注意力层加入 NVFP4 KV cache，并为滑动窗口层搭配 FP8；同时新增基于 FlashInfer Cake FMHA 的 \`--attention-backend CAKE\`。投机解码方面加入独立的 Cohere DSpark draft、供 drafter 使用的 hierarchical LM head，以及 draft temperature scaling。wheel 和镜像覆盖 CUDA 13.2（默认，Python 3.14）、ROCm 10.1、CPU 与 XPU。
 
 github · khluu · Dec 25, 10:21
 
-**「设计要点」** KV cache 的量化格式按层类型分配：full attention 层存 NVFP4、sliding-window 层存 FP8，Qwen4Exp 也上 NVFP4 KV cache 并覆盖 SM80–SM12x 与 XPU。注意力后端做成可插拔，CAKE 与 XPU\_ATTN 都以独立 backend 形式接入。KV cache sizing 的 warmup 改为写入 null block，避免真实分配。Rust 前端把 \`/v1/messages\` 渲染与 disaggregated P/D 转发放在同一层，gRPC 侧新增 KV cache 事件流。
+**「设计要点」** KV cache 路径改为按注意力类型分层量化：全注意力层用 NVFP4，滑动窗口层保留 FP8；KV cache 的尺寸预热写入 null block，不再占用实际块。新增 \`--release-weight-page-cache\`，在权重加载后丢弃 OS 页缓存，把主机内存让给 KV cache。
 
-**「改了什么」** 推理侧新增 FP8-KV attention、NVFP4/FP8 混合 KV cache、CAKE backend 与 \`--release-weight-page-cache\`。投机解码扩展了自投机与 draft 复用：ZAYA1.5-8B-Diffusion 自投机（\#73426）、独立 Cohere DSpark draft（\#73757）、hierarchical LM head 给 drafter（\#67300）。模型侧新增 Qwen4 MoE（CUDA/ROCm/XPU）、Molmo3、Cohere Transcribe 2.0、SigLIP2 NaFlex 嵌入等。API 侧新增 Anthropic messages 端点、beam search（\#64862）与 \`vllm-rs frontend --dry-run\`（\#72400）。
+**「改了什么」** Rust frontend 新增 Anthropic \`/v1/messages\` 与 \`/v1/messages/render\`，支持 disaggregated P/D 转发和 \`tool\_addition\`，另有 \`/v1/responses/render\` 与客户端执行的 tool search。gpt-oss Harmony 渲染器与解析器改为原生实现，\`oss-harmony\` 被移除；同时加入 beam search 与 gRPC KV cache 事件流。
 
-**Tags**: `#prefix-cache`, `#runtime`, `#kv-cache`
+**Tags**: `#runtime`, `#prefix-cache`, `#kv-cache`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [microsoft/OmniParser appears on GitHub Trending](https://github.com/microsoft/OmniParser) ⭐️ 5.5/10
+### [modelcontextprotocol/servers v2.10.0 ships package updates and a git credential fix](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0) ⭐️ 6.3/10
 
-GitHub Trending Daily listed microsoft/OmniParser on 2026-12-25. The entry carries only the README abstract: OmniParser parses UI screenshots into structured, easy-to-understand elements, and the project claims this improves GPT-4V&\#x27;s ability to emit actions grounded in the correct screen regions. The repo links to a project page, a V2 blog post, Models V2 and V1.5 model cards, and a Hugging Face Space demo. The listing itself includes no version delta, implementation paths, benchmarks, or stated limitations.
+modelcontextprotocol/servers v2.10.0 publishes updated MCP server packages: \`@modelcontextprotocol/server-everything\` 2.5.1, \`@modelcontextprotocol/server-filesystem\` 2.6.0, and \`mcp-server-fetch\`, \`mcp-server-git\`, \`mcp-server-time\` at CalVer 2026.12.25. The only security fix is in \`mcp-server-git\`: every error message is now redacted the way \`git\_remote\`&\#x27;s output already was, closing GHSA-wmqp-mjqx-wrvr for versions through 2026.12.18. Python servers now require Python 3.11 or later because MCP Python SDK 2.4 supports no older version; on Python 3.10, pip keeps installing the previous, unfixed versions.
 
-rss · GitHub Trending Daily · Dec 25, 23:00
+github · cliffhall · Dec 25, 23:44
 
-**Tags**: `#tools`, `#planning`, `#runtime`
+**「Design note」** The git fix moves redaction from a single tool&\#x27;s return value to the error path shared by tools and prompts, so a credential in a remote URL can no longer reach the model via Git&\#x27;s own message. The tradeoff: truncating after a URL with a query or fragment can remove Git&\#x27;s diagnostic detail along with the credential.
 
----
+**「What changed」** \`mcp-server-git\` now redacts remote URLs across all tool and prompt errors, not just \`git\_remote\`: a partial clone failure could previously pass Git&\#x27;s message through with a token in the remote URL&\#x27;s username, query or fragment. After a URL with a query or fragment, the rest of the message is withheld, so some errors no longer show Git&\#x27;s reason. Other git fixes: \`git\_checkout\` never treats the name as a path; \`git\_reset\` ends an in-progress merge, cherry-pick or revert; \`git\_create\_branch\` refuses branch names git rejects. \`server-filesystem\` bounds whole-file text reads at 4 MiB, adds \`--compact-tree\` for compact \`directory\_tree\` JSON, refuses a \`move\_file\` source that is a symlink, refuses an empty \`oldText\` in \`edit\_file\`, fixes indentation multiplication when edits mix tabs and spaces, and works under Node&\#x27;s permission model. \`server-everything\` binds a 2025-era HTTP session to the principal that initialized it. Dependencies: MCP TypeScript SDK 2.6.0, TypeScript 7 across TypeScript workspaces, MCP Python SDK 2.4.1 with a Python 3.11 floor, MCP TypeScript SDK Node.js adapter 2.1.3, and hono overridden to ^4.13.26 \(GHSA-fchq-xxfc-3c5m\).
 
-<a id="item-harness-arch-3"></a>
-### [anthropics/skills hits GitHub trending](https://github.com/anthropics/skills) ⭐️ 5.0/10
-
-Anthropic&\#x27;s public Agent Skills repository, anthropics/skills, appeared in GitHub Trending Daily on 2026-12-25. The README describes skills as folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks, teaching repeatable procedures such as building documents with company brand guidelines or analyzing organizational data. The repo holds Anthropic&\#x27;s implementation of skills for Claude; the Agent Skills standard is pointed to agentskills.io. The item carries no release notes, changelog, version numbers, or code paths.
-
-rss · GitHub Trending Daily · Dec 25, 23:00
-
-**「Design Notes」** A skill is a folder that bundles instructions, scripts, and resources, loaded dynamically by Claude at runtime rather than compiled into a static prompt. This is the packaging unit Anthropic uses to hand task-specific procedures and tooling to the model.
-
-**Tags**: `#tools`, `#memory`, `#runtime`
+**Tags**: `#mcp`, `#tools`, `#security`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [3DGameAgentBench：需求变化下的3D游戏评测](https://huggingface.co/papers/2612.41291) ⭐️ 7.5/10
+### [RSIBench 测 agent 自改 harness](https://huggingface.co/papers/2612.41450) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 收录 3DGameAgentBench（96 赞），一个面向编码 Agent 的 3D 游戏基准。基准跟踪 65 个浏览器端 3D 游戏、529 条用户请求，覆盖 25 种 Agent 配置。每个存档构建都依据请求历史决定测哪些行为、每个测试该期待什么；再跨构建重放选定测试，定位失败首次出现的时刻，并检查用户要求的改动是否保留。结果显示，加入“仍在生效的旧需求”测试后，排名前两位互换。目前只有摘要，无代码、论文细节或可复现结果，也未经独立验证。
+RSIBench 是一个新基准，用于检验 agent 能否改进自己的 harness。每轮里，agent 依据任务轨迹修改开源的 Pi harness，模型权重保持固定；只有修改在训练任务上提升表现，才会替换当前 harness。论文把收益能否泛化到未见任务列为待答问题，摘要到结果前被截断，因此目前看不到性能数据或代码证据。该条目 2026-12-26 出现在 Hugging Face Daily Papers，获 101 个 upvote。
 
-rss · Hugging Face Daily Papers · Dec 25, 00:00
+rss · Hugging Face Daily Papers · Dec 26, 02:43
 
-**「为什么重要」** 多轮对话里用户会增改、撤回需求，只测最新一条会漏掉已坏的功能，把全部旧测试都留着又会惩罚用户自己要求的改动。这个基准把“哪些旧需求仍在生效”当作测试选择依据，并给出了能改变头名的实际数据。但结论目前只来自作者摘要，尚无独立复现。
+**「为什么重要」** 如果 agent 能在不动权重的前提下改写 context、工具和反馈的组织方式，自我改进的循环就不必等下一次模型训练。目前这仍是问题而非结论：训练任务上的提升是否迁移到未见任务，材料里没有给出证据。
 
-**「可关注」** 可关注：榜单名次会随“保留哪些旧需求测试”的策略翻转，Agent 评测需要把需求生命周期写进回归挑选规则，而不是固定复用全部历史测试。
+**「可关注」** 可关注：替换门槛只有一条——训练任务分数上升就换 harness。这种贪心爬坡容易对训练任务过拟合，泛化问题正是该基准要测的东西，读结果时值得先看未见任务这一列。
 
-**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#requirements`
+**Tags**: `#harness`, `#eval`, `#coding-agent`, `#orchestration`, `#memory`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [RSIBench：测 agent 能否自改 harness](https://huggingface.co/papers/2612.41450) ⭐️ 7.0/10
+### [2KB Token：跨层共享 KV cache](https://huggingface.co/papers/2612.40502) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 收录 RSIBench，一个测试 agent 能否改进自身 harness 的基准（页面显示 100 upvotes，收录日期 2026-12-25）。每轮中，agent 借助任务轨迹修改开源 Pi harness，模型权重固定；只有当修订在该轮的训练任务上提升表现时，才用它替换当前 harness，随后 agent 用新 harness 继续下一轮。论文把「增益能否泛化到未见任务」列为待检验问题，但正文被截断，目前的节选里看不到基线配置、提升幅度或代码与复现链接，也看不到泛化结果。
+Hugging Face Daily Papers 收录的论文提出将一个 token 各层的 keys 和 values 压缩 64–72 倍，存成一份共享的 2 KB int4 编码，并在融合 Triton kernel 里直接对该编码做 attention，不再解包回 bf16。摘要给出的基线是：Qwen3-4B 中一个 token 的 bf16 KV 占 147 KB，24 GB 显存跑到 4 条并发 32k 序列就 OOM，Llama-3.1-8B 上则只能到 2 条。按论文说法，每层只读编码里一段按深度划分的循环切片，单层访存比 bf16 低 2.67 倍且声称无近似；权重保持冻结，仅用自蒸馏 KL healing 在单卡数小时内离线训练轻量线性编码器和解码器。在 Qwen3-4B 与 Llama-3.1-8B-Instruct 上，摘要称保留了 98.8–99.3% 的某项指标，但所给正文在此处被截断，指标名称未完整出现；该条目在 HF daily papers 上拿到 10 个 upvote。
 
-rss · Hugging Face Daily Papers · Dec 25, 00:00
+rss · Hugging Face Daily Papers · Dec 26, 02:43
 
-**「为什么重要」** 递归自我改进依赖一个循环：系统改自己，新版本再重复。随着 agent harness 越来越多地决定模型如何用上下文、工具和反馈，改 harness 是一条对近期可行的路径。RSIBench 把这条路径变成可测量的实验设置：固定权重、按训练任务增益决定是否保留修订。是否真的能测出可泛化的自我改进，目前材料还不足以判断。
+**「为什么重要」** 做 long-context agent 的人多半在自托管 GPU 上跑模型，KV cache 显存是并发和上下文的硬上限，若 64–72 倍压缩站得住，同样一张 24 GB 卡能承载的 32k 并发序列数会明显放开。目前只有一段摘要：没有代码、没有完整评测、也没有独立复现，而且这是推理基础设施的论文，不是 agent 或 harness 本身的更新。
 
-**「可关注」** 可关注：替换规则只认训练任务的提升，这个接受门槛是否筛选出可迁移的 harness 改动，是这篇论文留下的关键问题。
+**「可关注」** 2.67 倍单层访存下降和 98.8–99.3% 的指标保留都还是论文自述，先看 Triton kernel 是否开源、评测是否补齐，再决定要不要把它算进长上下文的成本模型。
 
-**Tags**: `#harness`, `#eval`, `#coding-agent`, `#orchestration`
+**Tags**: `#memory`, `#kv-cache`, `#long-context`, `#inference`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [LLaVA-OneVision-2.5: codec-based streaming video](https://huggingface.co/papers/2612.38897) ⭐️ 6.5/10
+### [3DGameAgentBench 评估需求变化下的编码代理](https://huggingface.co/papers/2612.41291) ⭐️ 6.5/10
 
-A preprint surfaced by HF Daily Papers on 2026-12-25 \(29 upvotes\) presents LLaVA-OneVision-2.5 \(OV2.5\), a 4B and 9B multimodal model family that shares weights between offline and streaming video understanding and claims full-frame-rate streaming at up to 30 fps. The mechanism is codec-based tokenization: Adaptive Peak-Canvas \(APC\) reads coding costs from the video bitstream and selects the most active block at each spatial location across frames, holding full spatial coverage inside a fixed visual token budget. The stated targets are computer-use agents and embodied AI. The supplied excerpt is truncated and carries no benchmark numbers, ablations, latency data, or code links, and its motivating claim that GPT-6.3 Astra can perceive motion directly from video comes from the paper&\#x27;s own text rather than independent verification.
+Hugging Face Daily Papers 收录 3DGameAgentBench，用来评估编码代理在 3D 游戏多轮需求变化中的表现。该基准跟踪 65 个浏览器 3D 游戏、529 条用户请求和 25 套代理配置。对每个保存的构建版本，它按请求历史决定测试哪些行为，以及每项测试应期待什么。论文摘要指出，对仍生效的早期需求补上测试后，排名前两位的代理配置互换了位置。目前只有摘要可读，没有公开代码、产物或可复现实验设置，3D 游戏场景本身也偏窄；其 119 个 upvote 仅来自 Hugging Face Daily Papers 的投票。
 
-rss · Hugging Face Daily Papers · Dec 25, 00:00
+rss · Hugging Face Daily Papers · Dec 26, 02:43
 
-**「Why it matters」** Harness builders feeding video to VLMs hit one wall: token budget versus frame rate. APC&\#x27;s answer is to let the bitstream decide what to keep, so a stated 30 fps streaming claim is testable against the simpler baseline of uniform frame sampling. That the family reuses one set of weights for offline and streaming paths is the other claim worth checking; neither has published evaluation behind it yet.
+**「为什么重要」** 它提供了一个具体案例，说明测试集合的选取会改变代理排名：只测最新请求，用户改动的行为就会被判为失败；复用全部旧测试，又会惩罚用户明确要求的变更。文中排名互换是摘要给出的结果，Paper 尚未公开复现细节，因此结论能外推到其他域的程度仍不明确。
 
-**「What to watch」** Worth watching: APC spends a fixed token budget by picking the highest coding-cost block per spatial location, a selection rule that could be compared directly against uniform frame sampling once code or evaluation numbers appear.
+**「可关注」** 可关注：设计 harness 时，如何依据需求历史裁剪回归测试，这是评分口径的一部分，并不只是评测脚手架的细节。
 
-**Tags**: `#coding-agent`, `#multimodal`, `#streaming-video`, `#vision-language-model`, `#codec-tokenization`
+**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [ReSink: KV Eviction Breaks Sinks in Hybrid LLMs](https://huggingface.co/papers/2612.32186) ⭐️ 6.0/10
+### [ReSink：保留递归状态破坏混合模型注意力汇](https://huggingface.co/papers/2612.32186) ⭐️ 6.0/10
 
-A Hugging Face Daily Papers entry \(72 upvotes\) examines why hybrid language models that interleave fixed-size linear recurrence with softmax attention fall into repetition loops. Across nine hybrid families, the authors report that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying short-convolution or recurrent state across a KV eviction seam erases that trigger and strips the boundary sink across layers, while zero-value virtual sinks that work on pure Transformers still cause state drift in hybrid models. The excerpt is truncated before the proposed fix and includes no code or reproducible benchmarks.
+A preprint on Hugging Face Daily Papers \(72 upvotes, posted 2026-12-26\) diagnoses why hybrid LLMs that interleave fixed-size linear recurrence with softmax attention collapse into repetition loops when historical KV entries are evicted while recurrent state is kept. Across nine hybrid families, a zero initial linear state maps any boundary word to a shared sink key with a non-zero sink value; carrying short-convolution or recurrent state across the eviction seam erases that trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on the non-zero sink value, zero-value virtual sinks that work on pure Transformers induce state drift in hybrids. Pure-attention controls remain stable. The supplied abstract lists no benchmark numbers, code, or artifact.
 
-rss · Hugging Face Daily Papers · Dec 25, 00:00
+rss · Hugging Face Daily Papers · Dec 26, 02:43
 
-**「为什么重要」** Hybrid attention/recurrence designs are used to bound KV-cache memory during long-context serving, so a failure mode tied to eviction boundaries matters for cache policy, not just model architecture. The paper offers a diagnosis, but the excerpt does not yet show a validated remedy.
+**「Why it matters」** KV eviction is the standard way to bound long-context memory in hybrid serving, and the failure mode here appears only in hybrids — pure-attention baselines used as controls do not show it, so a reference comparison will not surface the regression.
 
-**「可关注」** 可关注：如果 serving 层在驱逐 KV 时保留 recurrent 或 short-convolution state，attention sink 可能跨层消失；纯 Transformer 上可用的零值虚拟 sink 在 hybrid 模型里未必成立。
+**「可关注」** If you evict KV from a hybrid model, check whether recurrent or short-conv state is carried across the seam; sink-repair tricks ported from pure Transformers, such as zero-value virtual sinks, are reported to drift the state rather than restore the sink.
 
-**Tags**: `#memory`, `#kv-cache`, `#long-context`, `#inference`, `#attention-sinks`
+**Tags**: `#kv-cache`, `#long-context`, `#inference-serving`, `#attention-sinks`, `#hybrid-models`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [PyTorch KL 散度被曝返回负值](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=3&amp;sn=91498290e5223ceee0130e0f6478dcb2) ⭐️ 5.0/10
+### [PyTorch KL 散度负值 bug 有开源修复](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=3&amp;sn=91498290e5223ceee0130e0f6478dcb2) ⭐️ 5.5/10
 
-量子位报道称，来自耶鲁、牛津、剑桥、复旦、维克森林大学和香港城市大学（东莞校区）的团队发现，PyTorch 的 KL 散度实现会返回负值，而按数学定义 KL 散度不可能为负。两个分布非常接近时，数值、梯度乃至梯度符号也会出错。团队以可证明正确的高精度参考值为基准，在 850 万组输入上系统测试了 PyTorch 的两个 KL 接口，称已修复测过的全部实现，修复代码已开源，并向 PyTorch 官方提交了 issue。该来源是量子位的二手转述，未给出 PyTorch 官方 issue/PR、论文或修复版本号链接，因此这些说法尚无法独立核实。
+Researchers from six universities — Yale, Oxford, Cambridge, Fudan, Wake Forest, and City University of Hong Kong \(Dongguan\) — report that PyTorch&\#x27;s KL divergence can return negative values and, for very close distributions, can be wrong in value, gradient, and gradient sign. They tested two PyTorch KL interfaces against provably correct high-precision references on 8.5 million inputs, fixed all implementations they tested, open-sourced the fixes, and filed a PyTorch issue. The QbitAI post does not report a maintainer response or a merged patch.
 
 rss · 量子位 · Dec 25, 03:06
 
-**「为什么重要」** 量子位文章称，受影响场景包括知识蒸馏、RLHF 与模型量化，而这些场景中的两个分布往往非常接近。按报道所述，误差出现在分布接近时，还会污染梯度符号，属于静默错误。
+**「为什么重要」** KL divergence is used in knowledge distillation, RLHF, and model quantization, often on close distributions. The reported errors include gradients and gradient signs, beyond the negative scalar values that users were previously told to clip to zero.
 
-**「可关注」** 可关注：若训练流程依赖 PyTorch 的 KL 散度，可留意这份关于负值、梯度数值与梯度符号出错的报告。报道未给出受影响版本范围，修复是否已进入主线发行版也未见证据。
+**「可关注」** 可关注：The team reports errors in both values and gradients for near-identical distributions, and has open-sourced fixes for both PyTorch KL interfaces. The issue is filed, but no PyTorch response is reported.
 
-**Tags**: `#open-source`, `#eval`, `#industry`
+**Tags**: `#open-source`, `#eval`, `#product`
+
+---
+
+<a id="item-ai-daily-2"></a>
+### [潜界开源 Versal 具身基座模型三档权重](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651083111&amp;idx=1&amp;sn=9a4f99eed8d2ac62d4711199560d7d8b) ⭐️ 5.0/10
+
+潜界科技（LatentVerse）发布具身基座模型 Versal，它被定位为连接物理世界的通用动作接口：向上承接大语言模型的任务规划，向下把自然语言指令转成不同构型机器人的连续动作。公司开源了 4B、9B、16A7B 三个参数量版本的权重，并开放 Versal API。预训练数据全部取自公开数据集，清洗过滤后保留 21,446 小时示范数据；训练前做了跨本体对齐，包括对齐视频、状态和控制信号的时间关系，把夹爪指尖操作点统一定义为 TCP，并输入相机内参和腕部相机到 TCP 的相对位姿。同一份权重在未微调的情况下部署到天机和逐际动力 LimX 等机器人，并在 YAM、天机、LimX 三款本体上对照 Poke Aurora、Dream-1、ORA 进行评测，共 22 项真机任务、每任务每款机器人测 10 次、合计 2,640 次。原文为机器之心的二手报道，正文在评测部分截断，没有给出对比结果，相关数字未经过独立核对。
+
+rss · 机器之心 · Dec 25, 04:04
+
+**「为什么重要」** 若“仅用公开数据预训练”的说法成立，端侧机器人控制不再只能依赖云端闭源模型，这正是原文提到的低延迟与作业节拍问题。此次同时放出权重、技术报告和 API，外部可以自行核对。
+
+**「可关注」** 可关注：Versal 的跨本体对齐做法——夹爪指尖定义 TCP、用头部与腕部两个相机坐标系描述位姿、把相机内参和腕部相机到 TCP 的相对位姿作为模型输入——是把异构机器人数据放在一起训练时的一套具体工程约定。
+
+**Tags**: `#model`, `#open-source`, `#industry`, `#product`
 
 ---
 {% endraw %}
