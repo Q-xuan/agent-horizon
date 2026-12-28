@@ -6,19 +6,20 @@ lang: zh
 ---
 
 {% raw %}
-> 从 173 条内容中筛选出 4 条重要资讯。
+> 从 171 条内容中筛选出 5 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [Graphiti MCP v2.0.0 升级](#item-harness-arch-1) ⭐️ 7.3/10
-2. [Agent Lightning v1.0 重构](#item-harness-arch-2) ⭐️ 6.0/10
-3. [Claude Code Action 仓库上榜](#item-harness-arch-3) ⭐️ 5.0/10
+1. [Graphiti MCP 2.0.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
+2. [Agent Lightning 上趋势榜](#item-harness-arch-2) ⭐️ 5.5/10
+3. [claude-code-action 再度入选 GitHub Trending](#item-harness-arch-3) ⭐️ 5.0/10
+4. [Gemini DemoLab 开源技能库](#item-harness-arch-4) ⭐️ 5.0/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [编码 agent 把重构变成几分钟的副任务](#item-agent-engineer-1) ⭐️ 5.5/10
+1. [Gemini 新增密码分析防护](#item-agent-engineer-1) ⭐️ 5.8/10
 
 ---
 
@@ -28,43 +29,56 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [Graphiti MCP v2.0.0 升级](https://github.com/getzep/graphiti/releases/tag/mcp-v2.0.0) ⭐️ 7.3/10
+### [Graphiti MCP 2.0.0 发布](https://github.com/getzep/graphiti/releases/tag/mcp-v2.0.0) ⭐️ 7.8/10
 
-getzep/graphiti 发布 Graphiti MCP Server v2.0.0，底层同步到 Graphiti Core 1.0.1。所有读写图数据的工具调用都必须显式传入 group：\`add\_memory\` 使用 \`group\_id\`，\`search\_nodes\` 与 \`search\_memory\_facts\` 使用 \`group\_ids\`；服务端的 \`--group-id\`、\`GRAPHITI\_GROUP\_ID\`、\`graphiti.group\_id\` 配置全部移除。传输层只保留 \`http\`（\`/mcp/\` 端点）与 \`stdio\`，\`sse\` 被删除。两个 Docker 镜像 \`zepai/knowledge-graph-mcp:2.0.0\` 与 \`2.0.0-standalone\` 均支持 Linux AMD64 与 ARM64；二者都用 \`meteorjson\` 3.13.0 及其 \`orjson\` 兼容层替换此前有漏洞的 \`orjson\` 包。从源码运行时，需要 Python 3.11 或更高版本。
+Graphiti MCP Server 2.0.0 发布，升级到 Graphiti Core 1.0.1。所有读取或修改图数据的工具都要求显式传入 group：\`add\_memory\` 用 \`group\_id\`，\`search\_nodes\` 与 \`search\_memory\_facts\` 用 \`group\_ids\`。传输只保留 \`http\` 与 \`stdio\`，HTTP 客户端走 \`/mcp/\` 端点；社区摘要改由独立的 \`build\_communities\` 工具构建。源码运行需 Python 3.11+，两个 Docker 镜像用 \`meteorjson\` 3.13.0 替换存在漏洞的 \`orjson\`。
 
 github · danielchalef · 12月27日 23:00
 
-**「设计要点」** group 的作用范围从服务级配置下移到每次工具调用，隔离哪些数据由调用方在请求中指定。社区摘要的构建从 \`add\_memory\` 拆出，独立成 \`build\_communities\` 工具，由调用方按 \`group\_ids\` 触发。
+**「设计要点」** 工具层把图作用域从服务器配置下放到每次调用，读写都绑定 group；社区构建从记忆写入路径拆成显式工具调用。传输层删除 SSE，保留 HTTP 与 stdio，隔离边界由显式 group 参数约束。
 
-**「改了什么」** 相对 mcp-v1.1.5：\`group\_id\` / \`group\_ids\` 变为必填，服务端 group 配置与对应 CLI 选项删除；\`sse\` 传输被移除；\`add\_memory\` 不再接受 \`update\_communities\`，改为单独调 \`build\_communities\`；依赖从 \`orjson\` 换成 \`meteorjson\` 3.13.0；最低 Python 版本提到 3.11。升级现有数据库前需查看 group 迁移说明，尤其是使用自定义 FalkorDB graph 的情况。
+**「改了什么」** 相对 1.x，\`add\_memory\` 不再接收 \`update\_communities\`，改调 \`build\_communities\`；\`sse\` 传输与 \`--group-id\`、\`GRAPHITI\_GROUP\_ID\`、\`graphiti.group\_id\` 配置移除。Python 最低版本升至 3.11，Docker 镜像依赖由 \`orjson\` 换成 \`meteorjson\`。
 
-**标签**: `#mcp`, `#memory`
+**标签**: `#mcp`, `#memory`, `#tools`, `#permissions`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [Agent Lightning v1.0 重构](https://github.com/microsoft/agent-lightning) ⭐️ 6.0/10
+### [Agent Lightning 上趋势榜](https://github.com/microsoft/agent-lightning) ⭐️ 5.5/10
 
-microsoft/agent-lightning 登上 GitHub 趋势榜。这是一个约 3,500 行的轻量 agentic RL 框架，直接通过 agent 的真实 harness 进行训练。项目在 v1.0 完成彻底重构，v1.0 之前的版本保留在独立分支。仓库另有一个 2026 年 11 月的 Score Centering 数学推理示例，包含 GRPO 与 score centering 预设、INT8 推理和 INT4 Attention。
+GitHub Trending 收录微软的 microsoft/agent-lightning 项目。项目定位是轻量级 agentic RL 框架，主打用真实 harness 训练 agent，自述约 3,500 行代码，采用 MIT 许可。README 注明项目在 v1.0 完成整体重构，旧版本留在单独分支；新闻栏另提到 2026 年 11 月发布数学推理的 Score Centering 示例，带 GRPO 预设、INT8 推理与 INT4 attention。条目本身只有 README 指引，没有发布说明、PR、基准数字或架构细节。
 
-rss · GitHub Trending Daily · 12月28日 02:36
+rss · GitHub Trending Daily · 12月28日 03:00
 
-**「设计要点」** 框架本体约 3,500 行，训练以 agent 的真实 harness 为入口。
+**「设计要点」** 训练时直接接真实 harness 而非模拟环境，这是它与常见 agent RL 训练栈的主要区别；其余运行时、权限与评测设计，所给材料没有展开。
 
-**标签**: `#eval`, `#runtime`, `#rl-training`
+**标签**: `#eval`, `#runtime`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [Claude Code Action 仓库上榜](https://github.com/anthropics/claude-code-action) ⭐️ 5.0/10
+### [claude-code-action 再度入选 GitHub Trending](https://github.com/anthropics/claude-code-action) ⭐️ 5.0/10
 
-anthropics/claude-code-action 登上 GitHub Trending 日榜。仓库简介称，这是官方的通用 Claude Code GitHub Action，可在 PR 和 issue 工作流里回答问题，并直接实现代码改动。激活条件由工作流上下文决定：用户 @claude 提及、issue 被指派，或执行带显式 prompt 的自动化任务。认证支持 Anthropic 直连 API（API key 或 workload identity federation）、Amazon Bedrock、Google Vertex AI 和 Microsoft Foundry。条目只有被截断的仓库描述，没有版本号、Release 说明或实现细节。
+Anthropic 官方仓库 \`anthropics/claude-code-action\` 再次出现在 GitHub Trending 日报，条目只有仓库简介。它在 GitHub PR 和 issue 上响应 \`@claude\` 提及、issue 指派或显式 prompt，接管问答与代码修改。鉴权支持直连 Anthropic API（API key 或 workload identity federation）、Amazon Bedrock、Google Vertex AI 与 Microsoft Foundry 等后端。此次收录没有附带版本号、commit 或实现变更，信息增量有限。
 
-rss · GitHub Trending Daily · 12月28日 02:36
+rss · GitHub Trending Daily · 12月28日 03:00
 
-**「设计要点」** 用工作流上下文判断是否激活，入口有三类：@claude 提及、issue 指派和显式 prompt 任务。模型入口拆成多路认证后端，因此同一个 Action 既能走 Anthropic 直连，也能走 Bedrock、Vertex 或 Foundry。沙箱与权限模型未在简介里出现。
+**「设计要点」** 触发权交由 workflow 上下文判定：action 自行识别该次 @ 提及、指派或显式 prompt 是否构成激活条件，而非由调用方硬编码。模型侧抽象出统一鉴权层，可切换 Anthropic API、Bedrock、Vertex AI 等多个后端。
 
-**标签**: `#tools`, `#permissions`, `#ci-integration`
+**标签**: `#tools`, `#permissions`, `#runtime`
+
+---
+
+<a id="item-harness-arch-4"></a>
+### [Gemini DemoLab 开源技能库](https://github.com/google-gemini/demolab) ⭐️ 5.0/10
+
+Gemini 团队在 \`google-gemini/demolab\` 放出 DemoLab 仓库，收录团队自用的 agent skills、prompts 与脚本，用来搭建和复现 Gemini 模型的 demo 及前端应用。仓库把 skills 描述为一种轻量、开放的手法：只在任务需要时，给 coding agent 注入可复用的设计方向与工作流指引。内容偏向创意、前端和实验性场景，不是 harness 本身的改动，也没有版本号或接口说明。
+
+rss · GitHub Trending Daily · 12月28日 03:00
+
+**「设计要点」** skills 按任务需要时才进入上下文，不必把全部指引塞进每一个 prompt。
+
+**标签**: `#tools`, `#planning`, `#runtime`
 
 ---
 
@@ -74,17 +88,17 @@ rss · GitHub Trending Daily · 12月28日 02:36
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [编码 agent 把重构变成几分钟的副任务](https://simonwillison.net/2026/Dec/27/hn-51072289/) ⭐️ 5.5/10
+### [Gemini 新增密码分析防护](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) ⭐️ 5.8/10
 
-Simon Willison 在 Hacker News 评论中写道，开始大量使用编码 agent 后，他对技术债的容忍度明显下降。过去，积累技术债是一次时间权衡：用短期交付速度换日后偿还；现在“把那个方法抽成新类，再更新测试、文档和所有调用点”只需一句 prompt，可作为副任务并行跑，几分钟后审查结果。这是个人经验判断，材料中没有代码、基准或可复现数据。
+Google DeepMind 在官方博客发布公告，为 Gemini 引入专门的密码分析（cryptanalysis）防护措施。材料只提供标题与来源，公告正文未随附，具体规则、触发条件和适用范围无法核实。该更新位于模型安全与拒答策略层，未见 harness、评测或工具链改动的证据。直接相关的是用 Gemini 处理安全与密码学工作流的团队。
 
-rss · Simon Willison · 12月27日 10:05
+rss · Google DeepMind · 12月27日 14:50
 
-**「为什么重要」** 重构的边际成本下降，技术债的记账方式随之松动：它不再是明确的交付时间与偿还成本之间的交易，而变成一次可委托、可并行的操作。目前只有个人观察，缺少量化支撑。
+**「为什么重要」** Gemini 的拒答边界若有调整，跑在它上面的安全类 agent 任务可能遇到新的拒绝或降级响应；这一影响目前只是推断，官方尚未公布细则。
 
-**「可关注」** 可关注：上述判断依赖“几分钟后审查”这个前提，而审查仍需人工完成；若缺少可靠的审查方式，重构成本只会从编写环节转移到 review 环节。
+**「可关注」** 可关注：链路中依赖 Gemini 处理逆向、协议分析或密码学请求的 harness，宜在官方规则公开后再确认是否会被新的防护策略拦下。
 
-**标签**: `#coding-agent`, `#technical-debt`, `#orchestration`
+**标签**: `#safety`, `#permissions`, `#coding-agent`, `#security`
 
 ---
 {% endraw %}
