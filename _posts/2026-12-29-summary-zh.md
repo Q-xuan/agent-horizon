@@ -6,30 +6,25 @@ lang: zh
 ---
 
 {% raw %}
-> 从 178 条内容中筛选出 11 条重要资讯。
+> 从 157 条内容中筛选出 10 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">6条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">4条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">6条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [pydantic-ai v2.85.0 发布](#item-harness-arch-1) ⭐️ 6.8/10
+1. [pydantic-ai v2.85.0 发布](#item-harness-arch-1) ⭐️ 7.3/10
 2. [FastMCP v4.2.12 发布](#item-harness-arch-2) ⭐️ 5.5/10
-3. [agent-lightning 登上趋势榜](#item-harness-arch-3) ⭐️ 5.0/10
+3. [Agent Lightning 轻量 agentic RL 框架](#item-harness-arch-3) ⭐️ 5.0/10
+4. [OmniParser 登上 GitHub 趋势榜](#item-harness-arch-4) ⭐️ 5.0/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [SteerGen 提出 WO-TDL](#item-agent-engineer-1) ⭐️ 6.0/10
-2. [Anthropic 移除反欺诈测试](#item-agent-engineer-2) ⭐️ 5.5/10
-3. [Astra 与 Fable 的 LLM 象棋实验](#item-agent-engineer-3) ⭐️ 5.5/10
-4. [Chronicle 提出双脑语音评测框架](#item-agent-engineer-4) ⭐️ 5.5/10
-5. [NumericBridge 数值差异诊断](#item-agent-engineer-5) ⭐️ 5.5/10
-6. [GLM-5.4 登上 HF 趋势榜](#item-agent-engineer-6) ⭐️ 5.5/10
-
-**[AI 日报](#sec-ai-daily)**
-1. [DRBench Pro 区分调研广度与深度](#item-ai-daily-1) ⭐️ 5.0/10
-
-**[AI 羊毛](#sec-ai-deals)**
-1. [Fizland 免费零鉴权 MCP 数据服务](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Anthropic 移除 Claude 欺诈防护设备检查](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [Talk2Switch 语音任务切换基准](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [SteerGen 用 WO-TDL 提供纠错反馈](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [EgoSandbox 评测多日日常记忆](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [LLM 下棋实验暴露多轮状态问题](#item-agent-engineer-5) ⭐️ 5.5/10
+6. [NumericBridge 用 agent 诊断数值差异](#item-agent-engineer-6) ⭐️ 5.5/10
 
 ---
 
@@ -39,43 +34,54 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [pydantic-ai v2.85.0 发布](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0) ⭐️ 6.8/10
+### [pydantic-ai v2.85.0 发布](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0) ⭐️ 7.3/10
 
-pydantic-ai 发布 v2.85.0，补上延迟加载、压缩边界和运行级状态的几项运行时能力。\`DurableTraits.deferred\_replay\_patches\` 在运行开始时请求按需加载的能力，延迟组内的能力也在请求范围内；\`SubAgents\` 以 \`defer\_loading=True\` 中途加载后可用任务控制。\`DynamicWorkflow\` 和 \`RepoContext\` 的运行级部分通过 \`lifetime=&\#x27;run&\#x27;\` 跨 compaction 保留；\`MCP\(include\_skills=True\)\` 把 MCP server skills 作为延迟能力提供。状态接口上，\`ReportStaleFiles\` 移到 \`StatePart\`，\`Memory\` 快照以 \`MemoryState\` 从 \`get\_state\` 暴露。
+pydantic-ai v2.85.0 发布，这批改动集中在 agent 运行时的持久化状态、compaction、SubAgents 延迟加载和 MCP。\`DurableTraits.deferred\_replay\_patches\` 在 run 启动时按需询问能力加载；\`RunContext.run\_error\` 让 \`on\_deactivate\` 得知 run 如何结束。\`DynamicWorkflow\` 与 \`RepoContext\` 的 run-scoped 部分用 \`lifetime=&\#x27;run&\#x27;\` 跨 compaction 保留。运行中用 \`defer\_loading=True\` 加载的 \`SubAgents\` 可用任务控制，\`MCP\(include\_skills=True\)\` 把 MCP server 的 skills 作为可延迟加载能力提供。发布说明只列 PR 标题，未给出实现细节或破坏性变更说明。
 
 github · dsfaccini · 12月28日 17:07
 
-**「设计要点」** 能力加载与运行生命周期分开处理：按需能力可在运行开始或中途以 deferred 方式载入，运行级状态挂在 \`lifetime=&\#x27;run&\#x27;\` 上越过 compaction 边界，子代理每次运行的状态移到 \`CapabilityState\`。
+**「设计要点」** 能力可以延迟加载，并在 run 启动时按需解析；run-scoped 状态用 \`lifetime=&\#x27;run&\#x27;\` 跨过 compaction；清理钩子 \`on\_deactivate\` 读 \`run\_error\` 判断结束原因。
 
-**「改了什么」** 本版新增 \`DurableTraits.deferred\_replay\_patches\`、延迟加载 \`SubAgents\` 的任务控制、\`MCP\(include\_skills=True\)\` 技能延迟暴露，以及 \`lifetime=&\#x27;run&\#x27;\` 跨压缩保留；\`ReportStaleFiles\` 移到 \`StatePart\`，\`Memory\` 快照改由 \`MemoryState\` 暴露。修复父运行 \`usage\_limits\` 未约束自带 \`usage\_limits\` 的 \`SubAgent\`、被中断轮次未读的 steering 内容未随下一提示发送等问题；\`for\_run\` 读写 \`CapabilityState\` 现在告警，下一主版本转为错误。
+**「改了什么」** 相对上一版，本次改动包括：run-scoped 状态可跨 compaction 保留；延迟加载补丁可在 run 启动时按需回放；运行中加载的 SubAgents 具备任务控制；MCP server 的 skills 可延迟加载。
 
-**标签**: `#runtime`, `#subagents`, `#mcp`, `#memory`
+**标签**: `#runtime`, `#subagents`, `#mcp`, `#memory`, `#planning`
 
 ---
 
 <a id="item-harness-arch-2"></a>
 ### [FastMCP v4.2.12 发布](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12) ⭐️ 5.5/10
 
-FastMCP v4.2.12 发布，修复客户端 OAuth 登录的 refresh token 作用域问题：每个 refresh token 与签发它的 token endpoint 绑定，只发回该端点。升级后，4.2.10 及更早版本保存的登录可能要求重新登录；4.2.11 保存的 token 需删除再登录；无人值守客户端应设置 \`issuer=\` 或先完成登录。该版本还让 FastAPI \`Depends\(function\)\` 参数在组件注册时报错，新增 \`AWSCognitoMCPProvider\` 和 \`JWTVerifier\(algorithms=\[...\]\)\`，HTTP 服务器停止时等待 lifespan 清理。
+FastMCP v4.2.12 发布，修复客户端已保存 OAuth 登录的 refresh token 安全问题：refresh token 现在与签发它的 token endpoint 一起保存，且只回送到该 endpoint。用 4.2.10 或更早版本保存的登录可能缺少来源信息，升级后需重新登录；传入 client\_id 时可设置 issuer= 跳过登录。4.2.11 保存的 token 必须删掉后重新登录；无人值守客户端无法完成浏览器登录，部署前应设置 issuer= 或重新登录。该版本还把 FastMCP 组件里的 FastAPI Depends\(function\) 参数改为注册时报错，并新增 AWSCognitoMCPProvider 与多签名算法 JWTVerifier\(algorithms=\[...\]\)。
 
 github · github-actions\[bot\] · 12月28日 22:05
 
-**「设计要点」** 权限上把 refresh token 的作用域收紧到签发端点；FastAPI 依赖不再被当作客户端可填参数，未声明的输入请求改为返回错误 \`-32021\` 与缺失能力。
+**「设计要点」** OAuth 客户端把 refresh token 与签发它的 endpoint 绑定，只向原 endpoint 回送；服务端对客户端未声明能力的输入请求返回 -32021，不再发出请求。FastAPI Depends\(function\) 不再被当作可由客户端填写的普通参数；需要依赖注入时改用 fastmcp.dependencies 的 Depends。
 
-**「改了什么」** 相对上一版，客户端 OAuth 令牌存储加入签发端点绑定；FastAPI \`Depends\(function\)\` 参数不再注册为可调用参数，\`FileSystemProvider\` 会丢弃该文件并记录警告。\`enable\(\)\`/\`disable\(\)\` 的空 \`tags\` 或 \`components\` 集合改为不匹配任何组件；HTTP 服务器收到停止信号后等待 lifespan 清理；代理为共享后端连接的客户端隔离日志、进度和输入请求，无法归属时丢弃日志并拒绝输入请求。
+**「改了什么」** 调用 enable\(\)、disable\(\)、ctx.enable\_components\(\)、ctx.disable\_components\(\) 时，空 tags 或 components 集合不再被忽略，改成匹配不到任何组件；例如 disable\(tags=set\(\), components=\{&quot;tool&quot;\}\) 不再隐藏全部工具。停止 HTTP 服务器会先跑完 lifespan 清理再退出；代理共享后端连接时为每个客户端分别返回日志、进度和输入请求，无法区分归属时丢弃日志并拒绝输入请求；客户端未声明能力时，输入请求返回 -32021。
 
-**标签**: `#mcp`, `#permissions`, `#tools`, `#runtime`
+**标签**: `#mcp`, `#permissions`, `#tools`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [agent-lightning 登上趋势榜](https://github.com/microsoft/agent-lightning) ⭐️ 5.0/10
+### [Agent Lightning 轻量 agentic RL 框架](https://github.com/microsoft/agent-lightning) ⭐️ 5.0/10
 
-GitHub Trending 收录 microsoft/agent-lightning。该项目定位轻量 agentic RL 框架，README 称约 3,500 行代码，用真实 harness 训练 agent；v1.0 已完成整体重构，v1.0 之前的版本保留在旧分支。2026 年 11 月发布数学推理用的 Score Centering 示例，含 GRPO 与 score centering 预设、INT8 推理及 INT4 Attention。所给条目只有 README 概述，未附实现细节。
+microsoft/agent-lightning 进入 GitHub Trending，这是一个面向真实 harness 训练 agent 的轻量 Agentic RL 框架，采用 MIT 许可。README 称框架约 3,500 行，v1.0 完成整体重构，早于 v1.0 的版本移至单独分支。2026/11 新增 Score Centering 示例，覆盖数学推理，带 GRPO 与 score centering preset，并使用 INT8 推理与 INT4 Attention。以上是 README 级信息，没有代码路径或实现细节可对照。
 
-rss · GitHub Trending Daily · 12月29日 04:32
+rss · GitHub Trending Daily · 12月29日 04:46
 
-**标签**: `#eval`, `#runtime`, `#tools`
+**标签**: `#eval`, `#runtime`
+
+---
+
+<a id="item-harness-arch-4"></a>
+### [OmniParser 登上 GitHub 趋势榜](https://github.com/microsoft/OmniParser) ⭐️ 5.0/10
+
+GitHub Trending 日报收录 \`microsoft/OmniParser\`，属于趋势榜聚合条目，不是项目方发布。README 摘要写明：把界面截图解析为结构化元素，提升 GPT-4V 生成动作在界面区域上的落点准确度。仓库顶部挂出 V2 博客、Models V2 / V1.5 以及 HuggingFace Space Demo 链接。条目里没有版本号、更新日志或代码路径，无法判断相较上一版有何变化。
+
+rss · GitHub Trending Daily · 12月29日 04:46
+
+**标签**: `#tools`, `#planning`
 
 ---
 
@@ -85,136 +91,96 @@ rss · GitHub Trending Daily · 12月29日 04:32
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [SteerGen 提出 WO-TDL](https://huggingface.co/papers/2612.39241) ⭐️ 6.0/10
+### [Anthropic 移除 Claude 欺诈防护设备检查](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 于 2026-12-29 收录 SteerGen 论文，提出声明式策略语言 WO-TDL（write-once temporal data logic），用于表达多步工具调用中动作顺序及数据值之间关系的规则。作者称，现有 guardrail 会漏掉动作的后续后果，拒绝后也缺少指引，模型难以纠错，容易放弃任务或重复犯错。该工作据此用纠正性反馈引导模型避开这些失败。该条目获 16 次投票；当前材料仅为截断摘要，没有代码、完整评测数据或可复现的 benchmark 结果，影响尚无法验证。
+Anthropic 支持文档称，Claude Desktop 在 12 月 15–27 日对不到 10% 的 Free、Pro、Max、Ultra 账号运行了一项「欺诈防护」设备检查，现已移除该测试并删除所采集的数据。文档没有列出具体采集的字段，也没有给出单个用户确认自己是否在范围内的办法。该文档在 HN 上被讨论，前序两个线程分别有 768 和 245 条评论。
 
-rss · Hugging Face Daily Papers · 12月29日 04:32
+hackernews · matthieu\_bl · 12月29日 01:18 · [社区讨论](https://news.ycombinator.com/item?id=51097445)
 
-**「为什么重要」** 对做 agent harness 的人来说，它与权限和护栏设计直接相关：策略检查要覆盖多步工具调用的时序与数据关系，并在拒绝后给出可用的纠正反馈。是否真能减少重复错误，目前没有可复现评测支撑。
+**「为什么重要」** 官方公告确认客户端存在一段未公开说明的设备检查，并在测试结束后删除数据。对在开发机上装 Claude Desktop 的团队来说，采集范围和判定标准目前都不清楚，因此权限与合规评估缺少依据。
 
-**「可关注」** 可关注：把策略检查从单步拦截扩展到多步时序与数据关系，并让拒绝携带纠正反馈，而非只返回失败。
+**「可关注」** 可关注：文档只给出「少于 10% 账号」这一条范围说明，没有可自查的判定方式；在受管开发机上部署桌面客户端时，可以把这类未事先说明的本地检查纳入权限与出网审计。
 
-**标签**: `#harness`, `#permissions`, `#orchestration`, `#guardrails`, `#agents`
+**「评论」** 评论普遍不满。有人指出文档只写了采集内容「包括」哪些，没有说明是否还有其他内容；有人引用了文档里「我的账号是否受影响」这一自问自答式小节，批评官方没有正面回答；还有人认为撤下只是因为已被发现，并提到没有道歉。也有人提醒「不到 10%」仍是大量账号，而且这项检查的目的并不是保护他的账号安全。
+
+**标签**: `#permissions`, `#observability`, `#coding-agent`, `#privacy`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Anthropic 移除反欺诈测试](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) ⭐️ 5.5/10
+### [Talk2Switch 语音任务切换基准](https://huggingface.co/papers/2612.37610) ⭐️ 6.0/10
 
-Anthropic 支持文档称，一项反欺诈测试在 12 月 15–27 日运行于不到 10% 的 Claude Desktop 账号，覆盖 Free、Pro、Max 和 Ultra。文档称测试收集的数据正在删除，但没有说明具体实现，也未回答单个账号是否被纳入。HN 评论主要批评披露方式与同意流程。
+Hugging Face Daily Papers 收录预印本《Speak, Plan, Switch》（页面显示 30 个赞）。作者提出 Talk2Switch 基准，包含 LIBERO-Goal-Switch 与 Audio-Switch 两部分，考察机器人在不重置环境的前提下按语音修改目标并切换任务。评测定义两个指标：Instruction Success Rate 检查修订目标是否达成、所有指定执行约束是否满足；Interaction Success Rate 检查任务管理动作或口头应答是否正确。文中还提出 SHINE，但摘要在此处截断，方法描述不完整；所给内容未确认代码、数据或复现结果。
 
-hackernews · matthieu\_bl · 12月29日 01:18 · [社区讨论](https://news.ycombinator.com/item?id=51097445)
+rss · Hugging Face Daily Papers · 12月29日 04:46
 
-**「为什么重要」** 这关系到 Claude Desktop 的客户端权限与遥测边界，也影响开发者对 agent 客户端数据采集的信任。已发生的是测试结束与数据删除；测试细节和用户影响仍未公开。
+**「为什么重要」** 作者称现有 VLA 任务切换方法缺少语音交互，音频条件机器人系统也少计交互历史与物理约束，两个指标的拆分针对的正是这一点。对做 agent 评测的人，可借的是这种计分方式，机器人结论本身则出自未经复现的预印本。
 
-**「可关注」** 可关注：若客户端遥测无法让用户核查自己是否被纳入，比例声明「不到 10%」难以支撑信任判断。
+**「可关注」** 可关注：把目标达成、执行约束、交互管理动作分开计分，比只看最终状态更贴近多轮改需求的真实场景；但 SHINE 与指标实现细节不在摘要内，需等全文或代码确认。
 
-**「评论」** HN 评论质疑文档用「不到 10%」回避「我的账号是否被纳入」，并批评缺少道歉或承认错误；一名用户称因此考虑取消订阅。部分评论者称该测试为木马或恶意软件，此类说法来自评论，材料未证实。
-
-**标签**: `#permissions`, `#observability`, `#coding-agent`
+**标签**: `#eval`, `#harness`, `#memory`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [Astra 与 Fable 的 LLM 象棋实验](https://alexandershov.github.io/playing-chess-with-astra-and-fable/) ⭐️ 5.5/10
+### [SteerGen 用 WO-TDL 提供纠错反馈](https://huggingface.co/papers/2612.39241) ⭐️ 6.0/10
 
-Hacker News 上出现一篇个人实验记录，作者与两个模型 Astra、Fable 对弈象棋，讨论集中在两点：模型会走出非法着法，以及跨轮次保留模型推理状态对棋力的影响。帖子没有可读的正文，只能依据讨论区判断内容，具体对局数、模型版本与胜负数据无法核实。讨论者 r3muxd 认为该实验没有正确保留轮次间的推理状态，因此棋力被大幅削弱。
+Hugging Face Daily Papers 收录预印本《SteerGen: Steering LLM agents with data-temporal policies》，提出声明式策略语言 WO-TDL，用来描述工具调用的动作顺序与数据值关系。它不只拦截违规动作，还在策略被违反后向 Agent 返回纠正性反馈，帮助模型修正错误。目前能获取的只有摘要：没有评测结果、基准、代码或执行轨迹数据可验证，页面显示 16 个赞。
+
+rss · Hugging Face Daily Papers · 12月29日 04:46
+
+**「为什么重要」** 现有护栏可能忽略动作的后续后果，拒绝时也常缺少修正线索，导致任务被放弃或错误重复。SteerGen 把重点放在拒绝之后给什么反馈；这一设计能否减少失败，摘要尚未给出证据。
+
+**「可关注」** 可关注：WO-TDL 将动作顺序和数据值关系写入声明式策略；违规后的反馈是否足够具体、是否真能降低重复错误，仍需完整论文的评测与执行轨迹验证。
+
+**标签**: `#permissions`, `#orchestration`, `#eval`, `#harness`
+
+---
+
+<a id="item-agent-engineer-4"></a>
+### [EgoSandbox 评测多日日常记忆](https://huggingface.co/papers/2612.32646) ⭐️ 6.0/10
+
+Hugging Face Daily Papers 收录论文《Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences》，提出 EgoSandbox。该框架按可配置日程，用已有录制拼接出多日第一人称视角历史，并自动生成有依据的问答，用来测试记忆方法能否在相似日程不断累积时识别日常惯例、发现偏差。作者指出，现有基准依赖固定录制历史，惯例难以改动，扩展成本高。摘要未给出实验结果、对比基线、代码，社区热度为 8 个赞。
+
+rss · Hugging Face Daily Papers · 12月29日 04:46
+
+**「为什么重要」** 该基准针对的是多日相似日程下的区分与偏差检测问题，场景偏窄，集中在智能眼镜和第一人称助手。用录制素材合成历史再自动生成问答，这种构造方式本身可以借鉴到记忆评测的扩展上；论文是否真的验证了记忆方法的表现，摘要里还看不到。
+
+**「可关注」** 可关注：靠可配置日程拼接既有录制、再自动生成有依据问答，是一条低成本扩充记忆评测规模的路径；目前没有结果和代码可供核对。
+
+**标签**: `#memory`, `#eval`, `#benchmark`, `#multimodal`
+
+---
+
+<a id="item-agent-engineer-5"></a>
+### [LLM 下棋实验暴露多轮状态问题](https://alexandershov.github.io/playing-chess-with-astra-and-fable/) ⭐️ 5.5/10
+
+Hacker News 上出现一篇博客《Playing chess with Astra and Fable》，记录让模型作为棋手对弈的实验，讨论集中在模型能力与 harness 两方面。帖子没有附带可复现的基准，也未说明具体版本与棋力数字，原文没有提供摘录，因此实验细节尚无法核实。评论者给出的解释是：对局之间没有正确保留模型的推理状态，导致表现大幅退化。另有评论指出，多家 LLM 国际象棋榜单近期已测到 2000 以上的 ELO；但这一说法与这篇实验本身是否已测得同样的水平无关。
 
 hackernews · NigelTufnel · 12月28日 08:31 · [社区讨论](https://news.ycombinator.com/item?id=51083908)
 
-**「为什么重要」** 这是一次业余对弈实验，不是正式基准或产品发布，但它把两个与 harness 相关的变量放到了台面上：非法着法的出现频率，以及轮次之间是否保留推理状态。讨论者对结果成因的判断并不一致，尚无数据把差距归因到任一因素。
+**「为什么重要」** 做多轮 agent 的人会把这类实验当作 harness 的检验，而不是模型的判词：如果跨轮不把推理和局面记回上下文，测到的能力就会被 harness 缺陷拉低。上述解释只来自一条评论，帖子未确认这是失分原因。
 
-**「可关注」** 可关注：在多轮交互中是否把模型上一轮的推理状态传回上下文，可能比模型本身更能左右表现，值得在你的 harness 里作为可控变量验证。
+**「可关注」** 可关注：对局这类长程多轮任务里，先把上一轮推理、走法与工具结果完整写回上下文，再做能力评估；同时，可以让模型判定对手走法是否合法，以检查它是否真正掌握规则。
 
-**「评论」** 分歧明显：RivieraKid 认为象棋暴露了这类模型的学习效率短板——见过的棋局与棋书远超特级大师，走子却更差、非法着法也更多；yewenjie 列出多个 LLM 象棋榜单，称近期已有 ELO 超过 2000 的成绩；r3muxd 则把性能下降归因于推理状态没有正确保留。gus\_massa 提到 GothamChess 组织的聊天机器人锦标赛，称 2025 年参赛模型偏弱，2026 年的部分模型已相当不错。
+**「评论」** 分歧在归因：有评论认为模型见过的棋局和书籍远超特级大师，棋力却更差，还常见非法走法，说明学习方法本身效率低；反驳一方则称，这是未保留轮次间推理造成的性能下降。还有人补充，现有 LLM 棋力榜已测到 2000 以上 ELO；也有评论设想，让模型同时判断对手的走法是否合法。
 
 **标签**: `#eval`, `#harness`, `#memory`
 
 ---
 
-<a id="item-agent-engineer-4"></a>
-### [Chronicle 提出双脑语音评测框架](https://huggingface.co/papers/2612.41890) ⭐️ 5.5/10
-
-Chronicle 论文提出一套面向双脑语音智能体的统一框架，覆盖数据合成、后训练与评测；系统由实时全双工前脑和异步通用后脑协同。配套的 WavAgentBench 含 1,007 个实时沙箱实例，其中 749 个单轮快照、258 个端到端任务，覆盖代码与通用领域。评测采用 harness-agnostic 设计，可分别评估独立前脑、单 harness 下的跨模型泛化，以及完整系统在直接对话、本地工具调用和异步委派中的表现。提供的摘录未给出评测结果或代码证据，具体效果尚不清楚。
-
-rss · Hugging Face Daily Papers · 12月29日 00:00
-
-**「为什么重要」** 它把独立前脑、跨模型泛化和完整系统拆成三类评测，可定位问题来自模型能力还是编排链路。材料未给出结果，实际诊断效果仍待验证。
-
-**「可关注」** 可关注：WavAgentBench 的 harness-agnostic 评测接口，以及 749 个单轮快照和 258 个端到端任务的分层设计，是否能让双脑语音系统分别暴露前脑、后脑与异步委派环节的问题。
-
-**标签**: `#eval`, `#orchestration`, `#harness`, `#voice-agents`, `#benchmark`
-
----
-
-<a id="item-agent-engineer-5"></a>
-### [NumericBridge 数值差异诊断](https://huggingface.co/papers/2612.41334) ⭐️ 5.5/10
-
-HF Daily Papers 收录预印本 NumericBridge，提出一个开源框架，用于诊断并缓解 LLM 在现有 GPU 与 NPU 栈之间迁移时的数值差异，覆盖推理、SFT 和 RL。摘要称，用户给出单条自然语言请求后，agent 可自行适配两套环境、运行实验、定位原因、实现并验证修复，再起草上游 PR。当前材料只有摘要，未给仓库链接、作者机构或基准数据，效果尚未核实；该条目获 15 个赞。
-
-rss · Hugging Face Daily Papers · 12月29日 04:32
-
-**「为什么重要」** 跨 GPU 与 NPU 的数值差异直接影响推理和训练结果的可比性，复现与定位又耗时。该工作尝试把诊断和修复交给 agent，但摘要未提供可核查的基准与代码。
-
-**「可关注」** 可关注：agent 自主适配环境、跑实验、定位数值差异，再验证修复并起草 PR 的完整链路，能否在公开仓库和基准上复现。
-
-**标签**: `#eval`, `#coding-agent`, `#orchestration`, `#harness`, `#observability`
-
----
-
 <a id="item-agent-engineer-6"></a>
-### [GLM-5.4 登上 HF 趋势榜](https://huggingface.co/zai-org/GLM-5.4) ⭐️ 5.5/10
+### [NumericBridge 用 agent 诊断数值差异](https://huggingface.co/papers/2612.41334) ⭐️ 5.5/10
 
-Hugging Face 趋势榜出现 zai-org/GLM-5.4，条目为 text-generation 模型，trendingScore 968，likes 1230。仓库标签含 transformers、safetensors、glm\_loop、conversational、en/zh/ar，并挂 arXiv:2602.15763。榜单条目本身未给出基准成绩、上下文长度、许可或价格，也没有 agent 与代码能力说明。
+Hugging Face Daily Papers 收录 NumericBridge，一个开源框架，用来诊断并修复现有 GPU 与 NPU 栈之间在推理、SFT 和 RL 中的数值差异。按摘要描述，用户给出一条自然语言请求后，agent 会自行适配两侧环境、跑实验、定位原因、实现并验证修复，最后起草一份上游 PR。框架同时提出建立一个由开发者扩展的开源社区。当前只有摘要可用，没有代码仓库、复现实验、性能数据或架构细节，该条目获 15 个赞，实际效果尚未验证。
 
-rss · Hugging Face Trending Models · 12月29日 04:32
+rss · Hugging Face Daily Papers · 12月29日 04:46
 
-**「为什么重要」** zai-org 新模型上架属已发生的事实，arXiv 编号说明背后有技术报告。技术细节目前只停留在榜单元数据，尚未证实。
+**「为什么重要」** 模型跨 GPU/NPU 栈迁移时，预测结果和参数更新会变；对不熟悉 NPU 的用户，差异出现后难以判断该改什么。NumericBridge 把这一流程交给 agent 编排，覆盖推理、SFT 和 RL 三类场景，方向对 infra 与 agent 工程都有参考价值，但摘要未给出修复是否可复现的证据。
 
-**「可关注」** 可关注：标签里的 glm\_loop 与 arXiv:2602.15763 是仅有的技术线索；要判断它是否值得接入，得打开 model card 与论文确认基准、上下文长度和许可。
+**「可关注」** 可关注：跨栈数值差异的排查目前多靠人工比对版本与算子行为；这套框架把环境适配、实验和 PR 起草交给 agent，但摘要未说明验证标准与失败情形，落地前需自行确认真实 GPU/NPU 环境中的稳定性。
 
-**标签**: `#coding-agent`, `#open-weights`, `#model-release`
-
----
-
-## AI 日报
-{: #sec-ai-daily .ah-section}
-
-<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
-
-<a id="item-ai-daily-1"></a>
-### [DRBench Pro 区分调研广度与深度](https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;mid=2247724953&amp;idx=2&amp;sn=fd696973e1847679cff8ccfcebfc9376) ⭐️ 5.0/10
-
-浙江大学与腾讯提出 DRBench Pro，该工作已被 ICLR 2027 接收。基准从维基百科知识子树生成调研题和评分细则：树上每条入选的知识关系对应一条有原文依据的评分细则；基准覆盖 24 个领域、144 项调研任务和 44,102 条评分细则，并评测了 16 个深度研究智能体。它把评分细则放回知识树，区分命中数相同时报告是覆盖更多分支，还是沿少数线索挖得更深。代码与数据集均已公开。
-
-rss · PaperWeekly · 12月28日 10:07
-
-**「为什么重要」** 评分细则命中数量相同，报告查到的知识未必相同。知识树提供对照范围，可同时观察报告覆盖了哪些分支、沿线索挖到了哪一层。
-
-**「可关注」** 可关注：评测深度研究报告时，单一 rubric 计数之外，还需要检查报告在知识树上的覆盖形态和线索挖掘深度。
-
-**标签**: `#eval`, `#product`
-
----
-
-## AI 羊毛
-{: #sec-ai-deals .ah-section}
-
-<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
-
-<a id="item-ai-deals-1"></a>
-### [Fizland 免费零鉴权 MCP 数据服务](https://fizland.com/docs/ai) ⭐️ 5.0/10
-
-Fizland 在 Hacker News 发布 Show HN，提供一个免费、无需鉴权的 MCP server，覆盖 SEC 13F 持仓、Form 4 内部人交易与美国国会议员交易数据，文档在 fizland.com/docs/ai。帖子未说明配额、速率限制、适用条件或截止时间。发布时获 1 分、0 条评论。
-
-rss · HN Free API / Credits · 12月28日 16:40
-
-**「为什么重要」** 对需要接入证券披露数据做工具的开发者来说，零鉴权意味着省去密钥申请与配置这一步。帖子没有给出额度与有效期，实际是否适合生产使用还得自己核实。
-
-**「可关注」** 可关注：零鉴权适合本地调试和原型验证，但材料未写速率限制、数据更新频率与商用条款，正式接入前需读文档确认。
-
-**标签**: `#free-tier`, `#api`, `#mcp`, `#data`
+**标签**: `#eval`, `#orchestration`, `#observability`, `#coding-agent`
 
 ---
 {% endraw %}

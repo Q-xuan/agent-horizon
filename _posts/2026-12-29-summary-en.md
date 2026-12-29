@@ -6,201 +6,175 @@ lang: en
 ---
 
 {% raw %}
-> From 178 items, 11 important content pieces were selected
+> From 157 items, 10 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [pydantic-ai v2.85.0 发布](#item-harness-arch-1) ⭐️ 6.8/10
+1. [pydantic-ai v2.85.0 released](#item-harness-arch-1) ⭐️ 7.3/10
 2. [FastMCP v4.2.12 发布](#item-harness-arch-2) ⭐️ 5.5/10
-3. [microsoft/agent-lightning trends on GitHub](#item-harness-arch-3) ⭐️ 5.0/10
+3. [microsoft/agent-lightning 登 GitHub Trending](#item-harness-arch-3) ⭐️ 5.0/10
+4. [microsoft/OmniParser Trends on GitHub](#item-harness-arch-4) ⭐️ 5.0/10
 
 **AI Agent Engineer**
-1. [SteerGen: policy-checked feedback for LLM agents](#item-agent-engineer-1) ⭐️ 6.0/10
-2. [Anthropic removes Claude Desktop fraud-prevention test](#item-agent-engineer-2) ⭐️ 5.5/10
-3. [与 LLM 下棋实验：非法落子与推理状态](#item-agent-engineer-3) ⭐️ 5.5/10
-4. [Chronicle 双脑语音评测框架](#item-agent-engineer-4) ⭐️ 5.5/10
-5. [NumericBridge 诊断 GPU 与 NPU 数值差异](#item-agent-engineer-5) ⭐️ 5.5/10
-6. [GLM-5.4 登上 HF 趋势榜：新模型发布，技术细节尚待核实](#item-agent-engineer-6) ⭐️ 5.5/10
-
-**AI Daily**
-1. [ICLR 2027: DRBench Pro benchmark for deep research agents](#item-ai-daily-1) ⭐️ 5.0/10
-
-**AI Deals**
-1. [Free zero-auth MCP server for SEC filings](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Claude Desktop 移除隐藏欺诈防护测试](#item-agent-engineer-1) ⭐️ 7.0/10
+2. [Talk2Switch：语音切换任务基准](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [SteerGen 提出 WO-TDL 时序数据逻辑](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [EgoSandbox 提出日常例行记忆基准](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [Chess with Astra and Fable: reasoning state in agent turns](#item-agent-engineer-5) ⭐️ 5.5/10
+6. [NumericBridge：自动定位数值差异](#item-agent-engineer-6) ⭐️ 5.5/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [pydantic-ai v2.85.0 发布](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0) ⭐️ 6.8/10
+### [pydantic-ai v2.85.0 released](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0) ⭐️ 7.3/10
 
-pydantic-ai v2.85.0 adds an incremental runtime with deferred capability loading, compaction-scoped state, and MCP-related interfaces. \`SubAgents\` loaded mid-run with \`defer\_loading=True\` can use task control, and \`MCP\(include\_skills=True\)\` offers MCP server skills as deferred capabilities. \`DynamicWorkflow\` and \`RepoContext\` keep their run-scoped parts across a compaction with \`lifetime=&\#x27;run&\#x27;\`, while \`get\_state\` now reports \`MemoryState\` snapshots and stale files from \`ReportStaleFiles\`. The notes are PR titles plus links; there is no migration guidance or breaking-change section.
+pydantic-ai released v2.85.0, a feature-heavy release covering agent runtime state handling, compaction, deferred SubAgents, and MCP. Most of the change set is PR titles grouped by maintainers, including DouweM and mpfaffenberger; the notes state no breaking changes. The release description here is limited to PR titles and does not include implementation details.
 
 github · dsfaccini · Dec 28, 17:07
 
-**「设计要点」** Per-run state moves onto \`CapabilityState\`, and \`for\_run\` reading or changing \`CapabilityState\` now warns, becoming an error in the next major version. \`StatePart.frame\_overhead\(\)\` budgets the memory snapshot around its data frame, alongside \`DataCapabilityPart.frame\_overhead\(\)\`.
+**「设计要点」** The release extends run-scoped state handling: \`DynamicWorkflow\` and \`RepoContext\` retain their run-scoped parts across a compaction via \`lifetime=&\#x27;run&\#x27;\`, while \`Memory\` snapshots and \`ReportStaleFiles\` move onto \`StatePart\`. Those parts report frame overhead, where budgeting around memory and data frames is done for each part. It also fixes \`SubAgents\` per-run state by moving it onto \`CapabilityState\` and warns when \`for\_run\` reads or changes that state, an error planned for the next major version. On the tool layer, \`MCP\(include\_skills=True\)\` exposes MCP server skills as deferred capabilities; deferred patches are requested via \`DurableTraits.deferred\_replay\_patches\`, and a \`SubAgents\` loaded mid-run with \`defer\_loading=True\` can use task control. \`RunContext.run\_error\` lets \`on\_deactivate\` see how a run ended.
 
-**「改了什么」** New interfaces include \`DurableTraits.deferred\_replay\_patches\` for capability loaded on demand, \`RunContext.run\_error\` for \`on\_deactivate\`, \`LogfireHistorySource\` so \`ConversationSearch\` can search past runs in Logfire traces, and \`skill\_source\` in \`pydantic\_ai\_harness.skills\`. Pax gains \`/copy\`, \`/rename\`, an \`in\_context\` opt-in for \`InContextCompaction\`, and an \`agent37\` provider for \`/workspace\`.
+**「改了什么」** Compared with the previous version, this adds run-scoped retention across compaction, deferred replay patches, mid-run deferred \`SubAgents\` with task control, MCP server skills as deferred capabilities, and \`LogfireHistorySource\` so \`ConversationSearch\` can search past runs in Logfire traces. \`Agent37Sandbox\` file writes are described as faster. A \`BedrockConverseModel\` entry mentions serving &quot;OpenAI GPT-6.3 Astra&quot;; that model name comes from the PR title, and no additional detail is provided.
 
-**Tags**: `#runtime`, `#subagents`, `#mcp`, `#memory`
+**Tags**: `#runtime`, `#subagents`, `#mcp`, `#memory`, `#planning`
 
 ---
 
 <a id="item-harness-arch-2"></a>
 ### [FastMCP v4.2.12 发布](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12) ⭐️ 5.5/10
 
-FastMCP v4.2.12 is out from PrefectHQ/fastmcp. The client now stores each OAuth refresh token with the token endpoint that issued it and only sends it back there; logins saved by 4.2.10 or earlier may require one more browser login, which passing \`issuer=\` can skip, and tokens saved by 4.2.11 must be deleted because the fix cannot fully protect them. A parameter supplied only through FastAPI&\#x27;s \`Depends\(function\)\` now fails to register on FastMCP tools, resources and prompts — previously the client could send any value — while FastMCP&\#x27;s own \`Depends\`, \`@mcp.tool\` on a FastAPI route and \`from\_fastapi\(\)\` behave as before. The release also adds \`AWSCognitoMCPProvider\` and multi-algorithm \`JWTVerifier\(algorithms=\[...\]\)\`, makes HTTP servers wait for lifespan cleanup on SIGTERM or Ctrl+C, returns error \`-32021\` when a client has not declared support for a requested capability, and makes empty \`tags\` or \`components\` sets in \`enable\(\)\`/\`disable\(\)\` match nothing.
+FastMCP v4.2.12 为已保存的 OAuth 登录带来安全修复：客户端现在把每个 refresh token 和签发它的 token endpoint 一起保存，并且只向该端点发送。由 4.2.10 或更早版本保存的登录可能不包含来源端点，升级后会要求再登录一次；如果传入了 \`client\_id\`，请设置 \`issuer=\` 指向授权服务器以跳过这次登录；无人值守客户端无法完成浏览器登录，请在部署前设置 \`issuer=\` 或重新登录。用 4.2.11 保存的登录必须删除客户端已存 token 并重新登录，因为该修复无法完全保护旧版 4.2.11 已保存的登录；默认的内存存储不受影响。该版本还把依靠 FastAPI \`Depends\(function\)\` 获取参数的组件改为在注册时报错，并新增 \`AWSCognitoMCPProvider\` 和 \`JWTVerifier\(algorithms=\[...\]\)\`。
 
 github · github-actions\[bot\] · Dec 28, 22:05
 
-**「设计要点」** The auth fix lives in token storage and in registration: each refresh token is bound to its issuing token endpoint, and client-fillable FastAPI dependencies are rejected when a component registers instead of appearing as ordinary arguments. Input requests are capability-gated at the server, which requires declared \`elicitation\`, \`sampling\` or \`roots\` support before sending one.
+**「设计要点」** FastMCP 从不执行 FastAPI 依赖，于是改为在注册阶段直接拒绝，避免客户端伪造参数而不是在运行时补救。输入请求改成能力校验：当工具、资源或 prompt 向未声明支持的客户端索要输入时，服务器直接返回错误 \`-32021\` 并列出缺失能力，而不是发出请求；应答方需要声明 \`elicitation\`、\`sampling\` 或 \`roots\`。共享同一后端连接的代理现在为每个客户端单独分发日志与进度，但不同客户端的调用重叠时会丢弃日志消息并拒绝输入请求，因为无法判断归属。
 
-**「改了什么」** Relative to 4.2.11: \`Depends\(function\)\`-only parameters from FastAPI now cause a registration error, and inside a \`FileSystemProvider\` drop the whole file with a logged warning; empty tag or component filters passed to \`enable\(\)\`, \`disable\(\)\`, \`ctx.enable\_components\(\)\` or \`ctx.disable\_components\(\)\` now match nothing instead of everything; and stopping an HTTP server waits for lifespan cleanup rather than ending the process first.
+**「改了什么」** 工具、资源或 prompt 如果只从 FastAPI 的 \`Depends\(function\)\` 获取参数，现在会在注册时失败。此前该参数被当作普通参数，客户端可以自行填入任意用户。修复方式是同时从 \`fastmcp.dependencies\` 导入 \`Depends\(function\)\`，或者移除 FastAPI 的 \`Depends\`；在 \`FileSystemProvider\` 中，这类工具会带着警告日志整文件丢弃。停止 HTTP 服务器现在会先跑完 lifespan cleanup 再退出进程，慢清理必须落在平台的 stop timeout 内。空过滤器现在匹配不到任何东西：\`disable\(tags=set\(\), components=\{&quot;tool&quot;\}\)\` 过去会隐藏所有工具，现在一个都不隐藏。新增 \`AWSCognitoMCPProvider\`，支持带 DCR 与 CIMD 的 Cognito user pool；\`JWTVerifier\(algorithms=\[...\]\)\` 可接受多个签名算法。
 
-**Tags**: `#mcp`, `#permissions`, `#tools`, `#runtime`
+**Tags**: `#mcp`, `#permissions`, `#tools`
 
 ---
 
 <a id="item-harness-arch-3"></a>
-### [microsoft/agent-lightning trends on GitHub](https://github.com/microsoft/agent-lightning) ⭐️ 5.0/10
+### [microsoft/agent-lightning 登 GitHub Trending](https://github.com/microsoft/agent-lightning) ⭐️ 5.0/10
 
-microsoft/agent-lightning showed up on GitHub Trending, described in its README as a roughly 3,500-line lightweight agentic RL framework for training agents against real harnesses, under MIT License, with links to documentation and a technical report. The README states the project was completely refactored in v1.0, with releases earlier than v1.0 kept on a separate legacy branch. A dated news entry \(2026/11\) announces a score centering example for math reasoning that ships GRPO and score centering presets, INT8 inference, and an INT4 attention path, but the item text is cut off there. No changelog, PR links, release notes, or architecture detail accompany the listing, so the scope of the v1.0 refactor and what changed from earlier versions cannot be verified from this source.
+GitHub Trending 每日榜收录了微软的 microsoft/agent-lightning。该项目自称是一个 3,500 行的轻量级 Agentic RL 训练框架，定位是“用真实 harness 训练 agent”，采用 MIT 许可证，并附有文档、技术报告和微信群入口。README 声明 v1.0 完成了整体重构；v1.0 之前的旧版本已移到单独分支。News 栏列出一条 2026/11 的更新：发布用于数学推理的 Score Centering 示例，包含 GRPO 与 score centering 预设、INT8 推理和 INT4 attention。本条只有项目自述，没有代码路径、PR 或评测数字。
 
-rss · GitHub Trending Daily · Dec 29, 04:32
+rss · GitHub Trending Daily · Dec 29, 04:46
 
-**Tags**: `#eval`, `#runtime`, `#tools`
+**「设计要点」** README 强调的卖点是训练回路直接对接真实 agent harness，而不是另建一套简化环境；框架体量控制在 3,500 行。上述内容都是项目自己的描述，本条目没有可供对照的实现细节。
+
+**Tags**: `#eval`, `#runtime`
+
+---
+
+<a id="item-harness-arch-4"></a>
+### [microsoft/OmniParser Trends on GitHub](https://github.com/microsoft/OmniParser) ⭐️ 5.0/10
+
+microsoft/OmniParser appeared in GitHub Trending Daily as a screen-parsing tool for pure vision-based GUI agents. The README describes parsing interface screenshots into structured, easy-to-understand elements, which it claims improves GPT-4V&\#x27;s ability to generate actions grounded in the correct regions of the interface. The listing links a project page, a V2 blog post, V2 and V1.5 model checkpoints, and a Hugging Face Space demo, but carries no release notes, changelog, version diff, or implementation detail beyond that blurb.
+
+rss · GitHub Trending Daily · Dec 29, 04:46
+
+**Tags**: `#tools`, `#planning`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [SteerGen: policy-checked feedback for LLM agents](https://huggingface.co/papers/2612.39241) ⭐️ 6.0/10
+### [Claude Desktop 移除隐藏欺诈防护测试](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) ⭐️ 7.0/10
 
-Hugging Face Daily Papers 收录了一篇论文（arXiv 2612.39241，2026-12-29 发布，16 个赞），提出用声明式策略语言 WO-TDL（write-once temporal data logic）约束 LLM agent 的多步工具调用。该语言描述动作顺序与动作数据值之间的关系；策略检查失败时，系统给出纠正性反馈，而不是直接拒绝。作者称现有护栏看不到提议动作的未来后果，拒绝后也几乎不给指导，模型容易放弃任务或重复犯错。目前可见的只有截断后的摘要，没有代码、完整评测数据或可复现的基准结果。
+Anthropic 官方支持文档确认，Claude Desktop 于 12 月 15–27 日对不到 10% 的 Free、Pro、Max、Ultra 账号运行了一项设备层面的「欺诈防护」检查，现已移除该测试，采集到的数据正在删除。文档称采集细节「因设备而异」，只列出其中「包含」的项目，却没有说明完整清单。文档在小标题里自问「我的账号是否被包含」，正文只重复了不到 10% 的范围，没有给出账号级答复。
 
-rss · Hugging Face Daily Papers · Dec 29, 04:32
+hackernews · matthieu\_bl · Dec 29, 01:18 · [Discussion](https://news.ycombinator.com/item?id=51097445)
 
-**「为什么重要」** 对 agent harness 和权限设计而言，把策略检查从单步校验扩展到多步调用序列与数据关系，并且用反馈代替简单拒绝，是一个具体的设计方向。这一方向是否成立，取决于论文尚未公开的评测结果。
+**「为什么重要」** 这是官方一手公告，承认在客户端里跑的检查没有对用户公开，且采集范围比原本的描述更宽。在开发机或共享环境里装 Claude Desktop 的 agent 工程师，如今拿不到「我这台机器是否被测试过」的确定答案，只能靠官方这句「不到 10%」。
 
-**「可关注」** 可关注：WO-TDL 如何表达动作顺序与数据值约束，以及纠正性反馈在重复错误和任务放弃上的实测效果；当前缺少可复现数据，暂不足以作为选型依据。
+**「可关注」** 可关注：在缺少账号级确认和采集清单的情况下，依赖 Claude Desktop 的机器实际处于一段不可核对的窗口期；编辑机上装了什么、算不算合规，需要自己留证据，不能指望支持文档回答。
 
-**Tags**: `#harness`, `#permissions`, `#orchestration`, `#guardrails`, `#agents`
+**「评论」** HN 讨论里，读者的共同质疑是披露不完整：文档只说「包含」哪些项目，没说是不是全部，而自问自答的「我的账号是否被包含」正好空着。分歧在于定性：有人认定这次移除是「被发现后才做的」，要求道歉和监管介入；也有人只咬住「不到 10%」这个数字给出的口径本身就不算小。评论区以情绪化指责和链接到此前两个线程（245 条与 768 条评论）为主，没有代码级复现或技术细节。
+
+**Tags**: `#permissions`, `#observability`, `#coding-agent`, `#privacy`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Anthropic removes Claude Desktop fraud-prevention test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) ⭐️ 5.5/10
+### [Talk2Switch：语音切换任务基准](https://huggingface.co/papers/2612.37610) ⭐️ 6.0/10
 
-Anthropic published a support note on removing a fraud-prevention test from Claude Desktop. The note says the test ran on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop between December 15 and 27, and that data collected during the test is being deleted. The FAQ anticipates the question &quot;Was my account included?&quot; but answers with that aggregate share instead of telling users whether their own account was affected. The note does not describe what data was collected, how the check ran, or how it was removed.
+A robotics preprint posted to Hugging Face Daily Papers \(30 upvotes\) proposes Talk2Switch, a benchmark built from two parts: LIBERO-Goal-Switch for switching tasks without resetting the environment, and Audio-Switch for spoken interaction. It also defines two metrics: Instruction Success Rate \(Instr. SR\) checks whether the revised goal is reached and every specified execution constraint is satisfied, while Interaction Success Rate \(Inter. SR\) checks whether the agent takes the right task-management action or answers a spoken request correctly. The authors argue that existing vision-language-action task-switching methods lack spoken input, and that audio-conditioned systems account poorly for interaction history and physical constraints. The harness component, named SHINE \(Scene-memory Har…\), is only partially described in the available abstract, and no code or release is confirmed.
 
-hackernews · matthieu\_bl · Dec 29, 01:18 · [Discussion](https://news.ycombinator.com/item?id=51097445)
+rss · Hugging Face Daily Papers · Dec 29, 04:46
 
-**「Why it matters」** It is a first-party statement that a client-side check ran on a slice of Claude Desktop accounts for 13 days, which touches permission and telemetry trust for anyone shipping an agent client. What is confirmed is the scope and the deletion claim; the conduct question raised in the comments is not resolved by the note.
+**「为什么重要」** The split between achieving the revised goal under constraints and taking the correct interaction step is a concrete way to score agents that must act on mid-task user corrections. The evidence here is a preprint assertion in a robotics setting, so the transfer to coding-agent harnesses is not yet demonstrated.
 
-**「What to watch」** Watch whether Anthropic adds per-account disclosure or implementation detail: the note offers only an aggregate &quot;fewer than 10%&quot; figure, so an affected user has no way to verify inclusion from the published text alone.
+**「可关注」** 可关注：Separating Instr. SR from Inter. SR shows how a benchmark can isolate task-alignment from interaction handling; neither metric&\#x27;s behaviour has been reproduced outside the paper.
 
-**「Comments」** Commenters converged on criticism of the disclosure: the self-posed &quot;Was my account included?&quot; question is left unanswered per user, and &quot;fewer than 10%&quot; reads to several as a large population rather than reassurance. Some objected that no apology or admission accompanied the removal, with one alleging the data collection exceeded its stated purpose \(an unverified claim\), while another said the episode prompted a cancellation and a move to local models. One commenter pointed to two prior threads, one reporting that an Anthropic engineer confirmed placing a trojan in Claude Desktop \(768 comments\) and another on checking for a hidden device check \(245 comments\).
-
-**Tags**: `#permissions`, `#observability`, `#coding-agent`
+**Tags**: `#eval`, `#harness`, `#memory`, `#orchestration`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [与 LLM 下棋实验：非法落子与推理状态](https://alexandershov.github.io/playing-chess-with-astra-and-fable/) ⭐️ 5.5/10
+### [SteerGen 提出 WO-TDL 时序数据逻辑](https://huggingface.co/papers/2612.39241) ⭐️ 6.0/10
 
-An HN-linked personal experiment playing chess against LLMs \(title: &quot;Playing chess with Astra and Fable&quot;\) drew commenters who disputed what the results measure. No write-up text was supplied here, so the harness setup, model versions and move counts are not verifiable from this item. Critics argued the models made illegal moves at a high rate, while one commenter attributed the weak play to not preserving the model&\#x27;s reasoning state between turns, pointing to OpenAI&\#x27;s Responses API cookbook. Others noted LLM chess leaderboards listing ELO above 2000 and GothamChess chatbot tournaments run in 2025 and 2026, where a few entrants played well.
+Hugging Face Daily Papers 收录一篇预印本，提出 WO-TDL（write-once temporal data logic）：一种声明式策略语言，用来表达工具调用之间的动作顺序与数据值关系。作者主张现有 guardrail 看不见动作的后续后果，被拒绝后也几乎不给上下文，模型容易放弃任务或反复犯错，因此改用修正性反馈引导。目前只公开摘要，没有评测、基准、代码或 trace；该条目获 16 个赞。
+
+rss · Hugging Face Daily Papers · Dec 29, 04:46
+
+**「为什么重要」** 工具调用 agent 的 guardrail 通常只做允许/拒绝的二元判定。若把一次违规转成模型可用的修正信号，直接关系到权限与编排 harness 的设计；摘要把顺序约束和数据值约束放在同一门语言里表达，是否提高任务完成率尚无证据。
+
+**「可关注」** 可关注：把拒绝改写成反馈载荷，带上动作顺序与数据值关系，而不是只返回一个拒绝标记。摘要没有给出重试率或任务放弃率的数字，需等全文再判断。
+
+**Tags**: `#permissions`, `#orchestration`, `#eval`, `#harness`
+
+---
+
+<a id="item-agent-engineer-4"></a>
+### [EgoSandbox 提出日常例行记忆基准](https://huggingface.co/papers/2612.32646) ⭐️ 6.0/10
+
+2026-12-29 Hugging Face 日报收录论文 EgoSandbox（编号 2612.32646），给出一个可扩展的评测框架：按可配置日程把已有第一视角录像合成为跨多天的日常历史，再自动生成基于原始记录的问答。作者的理由是，现有基准依赖录好的历史，例行流程固定、扩展成本高，因此留下一个问题：相似的日子不断累积时，记忆方法能否认出日常例行、发现偏离。所给摘要里没有实验结果、对比基线、代码或实现细节，该条目获 8 个赞同。
+
+rss · Hugging Face Daily Papers · Dec 29, 04:46
+
+**「为什么重要」** 记忆评测的瓶颈常在数据：真实长程录像固定、难扩样。EgoSandbox 把“日程可配置”和“自动出题”做成基准生成流程，指向的是区分相似例行并识别偏差这一具体能力；能力提升与否尚未有证据。
+
+**「可关注」** 可关注：把评测样本的构造（日程合成 + 自动问答生成）与记忆方法解耦，是可复用的合成基准思路；前提是自动生成的题目真能区分相邻的相似日程。
+
+**Tags**: `#memory`, `#eval`, `#benchmark`, `#multimodal`
+
+---
+
+<a id="item-agent-engineer-5"></a>
+### [Chess with Astra and Fable: reasoning state in agent turns](https://alexandershov.github.io/playing-chess-with-astra-and-fable/) ⭐️ 5.5/10
+
+A blog post, &quot;Playing chess with Astra and Fable,&quot; published December 28, 2026, and discussed on Hacker News. It covers LLM agents playing chess, and it surfaces model limitations and the need to preserve reasoning state across agent turns. The supplied material includes no article text, no official release, and no reproducible benchmark, and the domain is a small test case. Commenters say the declared results look weaker because the agent harness did not carry the model&\#x27;s reasoning between turns.
 
 hackernews · NigelTufnel · Dec 28, 08:31 · [Discussion](https://news.ycombinator.com/item?id=51083908)
 
-**「为什么重要」** The disagreement separates two claims still unresolved: whether low chess strength reflects the model, or reflects a harness that drops reasoning state between turns and fails to check move legality. Leaderboard and tournament reports cited in comments suggest the gap is at least partly setup-dependent.
+**「Why it matters」** If the comments are right, the reported drop in performance cannot be attributed solely to the model&\#x27;s chess ability; it also reflects how the harness stores and passes reasoning state from one turn to the next. That is a claim from the thread, not a verified finding from the article.
 
-**「可关注」** 可关注：check whether turn-to-turn state handling and move validation are logged before reading a low score as a model limit — the same two failure modes show up in tool-using agent loops.
+**「What to watch」** What to watch: whether your multi-turn agent loop preserves the model&\#x27;s reasoning between turns; one commenter attributes the degraded play to losing that state and points to an OpenAI cookbook example.
 
-**「评论」** Commenters split between reading the result as a limit on learning efficiency \(seen far more games than a grandmaster, still plays worse and moves illegally more often than a beginner\) and reading it as an artifact of the setup. One commenter proposed a variant where the model must also judge the legality of its opponent&\#x27;s moves.
+**「Comments」** Commenters disagree about what the experiment shows. One argues that the model has seen vastly more games and books than a grandmaster, yet it plays worse and makes illegal moves more often than a beginner, which suggests inefficient learning. Another attributes the result to reasoning state lost between turns. Others point to GPT chess leaderboards with Elo above 2000, and to GothamChess chatbot tournaments in which models in 2025 were weak but in 2026 a few were good. One commenter proposes a variant in which models must also judge whether an opponent&\#x27;s move is legal.
 
 **Tags**: `#eval`, `#harness`, `#memory`
 
 ---
 
-<a id="item-agent-engineer-4"></a>
-### [Chronicle 双脑语音评测框架](https://huggingface.co/papers/2612.41890) ⭐️ 5.5/10
-
-Hugging Face Daily Papers 收录 Chronicle：一个面向双脑语音 agent 的数据合成、后训练与评测框架。它把实时全双工前脑与异步通用后脑配在一起，配套 WavAgentBench 含 1,007 个实时沙箱实例，其中 749 个单轮快照、258 个端到端任务，覆盖代码与通用领域。评测采用 harness 无关设计，可分别测独立前脑、单 harness 跨模型泛化，以及直接对话、本地工具调用、异步委派下的整系统表现。数据侧提到实时执行闭环采集管线，把离线用户行为规格按任务约束、知识边界与依赖门控拆分，原文在此处截断，资料中未见实测结果、代码仓库或复现实验。
-
-rss · Hugging Face Daily Papers · Dec 29, 00:00
-
-**「为什么重要」** 它把「前脑、harness、整系统」三层评测切开，对应了语音 agent 里常见的归属难题：失败到底出在实时层、模型还是编排。目前只有框架与数据构造的描述，缺结果和开源信号，影响范围仍待验证；HF 页面当前为 2 个赞。
-
-**「可关注」** 可关注：harness 无关的三档评测切口（独立前脑、单 harness 跨模型、整系统），以及用 1,007 个沙箱实例混编单轮快照与端到端任务的做法，可作为自建语音 agent 评测集时的切分参考。
-
-**Tags**: `#eval`, `#orchestration`, `#harness`, `#voice-agents`, `#benchmark`
-
----
-
-<a id="item-agent-engineer-5"></a>
-### [NumericBridge 诊断 GPU 与 NPU 数值差异](https://huggingface.co/papers/2612.41334) ⭐️ 5.5/10
-
-Hugging Face Daily Papers 收录了 NumericBridge 的预印本摘要：这是一个开源框架，针对 LLM 从 GPU 栈迁移到 NPU 栈时预测结果与参数更新发生变化的问题，覆盖推理、SFT 和 RL 三类负载。摘要称，用户给出单条自然语言请求后，agent 可自行适配两个环境、跑实验、定位原因、实现并验证修复，最后起草上游 pull request，作者同时提出建设社区共享扩展。当前只有摘要，未给出基准数据、仓库链接和作者机构，条目在 HF 上有 15 次 upvote。
-
-rss · Hugging Face Daily Papers · Dec 29, 04:32
-
-**「为什么重要」** 跨栈数值差异会直接影响 eval 可复现性，是 harness 与基础设施工程师的日常痛点；摘要把“诊断到提交 PR”整条链路交给 agent，思路接近把调试知识做成可复用资产。修复效果与自动化程度目前没有可核验数据。
-
-**「可关注」** 可关注：摘要提到 agent 需自行适配 GPU 与 NPU 两套环境并复现实验，这类任务对运行环境可控性和失败重试的要求，往往比推理本身更决定成败。
-
-**Tags**: `#eval`, `#coding-agent`, `#orchestration`, `#harness`, `#observability`
-
----
-
 <a id="item-agent-engineer-6"></a>
-### [GLM-5.4 登上 HF 趋势榜：新模型发布，技术细节尚待核实](https://huggingface.co/zai-org/GLM-5.4) ⭐️ 5.5/10
+### [NumericBridge：自动定位数值差异](https://huggingface.co/papers/2612.41334) ⭐️ 5.5/10
 
-The zai-org/GLM-5.4 model repo appeared on Hugging Face&\#x27;s trending list on 2026-12-29 with a trendingScore of 968 and 1230 likes. The listing tags include transformers, safetensors, a non-standard glm\_loop architecture tag, text-generation, conversational, and the languages en, zh, ar, along with the arXiv reference 2602.15763. This indicates that a new GLM text-generation release has entered the trending list, but the feed item gives no benchmarks, context length, license, or pricing. The tags on the repo point to the model card and the arXiv paper for any substantive evaluation.
+Hugging Face Daily Papers 收录论文 NumericBridge，提出一个开源框架，用于诊断并缓解 GPU 与 NPU 栈之间的数值差异，覆盖推理、监督微调和强化学习。给定一条自然语言请求，agent 可自行适配两套环境、运行实验、定位原因、实现并验证修复，再起草上游 PR。论文页面显示 15 次点赞；当前只公开摘要，没有仓库地址、复现实验或性能数据。
 
-rss · Hugging Face Trending Models · Dec 29, 04:32
+rss · Hugging Face Daily Papers · Dec 29, 04:46
 
-**「为什么重要」** The primary source here is the official zai-org repository, not a secondhand report. The arXiv reference suggests a published technical description behind the release. None of the supplied metadata mentions coding, agent, or harness claims, so it cannot yet be counted as a change relevant to coding-agent work.
+**「为什么重要」** 把大模型搬到另一套 GPU 或 NPU 栈会改变预测和参数更新，跨软件版本复现、诊断这类差异耗时，缺少 NPU 经验的用户更难判断改哪里。论文摘要给出的是这一问题的定位与 agent 流程，实际效果尚未证实。
 
-**「可关注」** Worth tracking: the glm\_loop tag, which is not a standard transformers architecture name, and arXiv:2602.15763 should be checked in the model card before treating GLM-5.4 as relevant to your stack. The trending-listing numbers alone do not measure capability.
+**「可关注」** 可关注：agent 自行改两套环境、跑实验定位差异，验证成本与修复可靠性仍是待观察项。
 
-**Tags**: `#coding-agent`, `#open-weights`, `#model-release`
-
----
-
-## AI Daily
-
-<a id="item-ai-daily-1"></a>
-### [ICLR 2027: DRBench Pro benchmark for deep research agents](https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;mid=2247724953&amp;idx=2&amp;sn=fd696973e1847679cff8ccfcebfc9376) ⭐️ 5.0/10
-
-A Zhejiang University and Tencent team introduced DRBench Pro, a knowledge-centric benchmark for professional deep research agents, accepted at ICLR 2027. It is built from Wikipedia knowledge subtrees and covers 24 domains, 144 research tasks, and 44,102 rubrics, and was used to evaluate 16 deep research agents. The authors argue that equal rubric-hit counts can hide the difference between broad coverage and deep investigation. Code and the dataset are public, but the PaperWeekly post is truncated, so detailed result tables and rankings are not visible in the supplied material.
-
-rss · PaperWeekly · Dec 28, 10:07
-
-**「为什么重要」** For teams building or evaluating deep research agents, rubric-hit counts alone can mask whether an agent surveyed many branches or followed a few lines of inquiry further. Mapping rubrics back onto a knowledge tree gives a way to separate breadth from depth.
-
-**「可关注」** Watch how DRBench Pro maps Wikipedia knowledge relations to evidence-backed rubrics; that construction is the key to diagnosing whether a research agent fails by missing branches or by stopping too early.
-
-**Tags**: `#eval`, `#product`
-
----
-
-## AI Deals
-
-<a id="item-ai-deals-1"></a>
-### [Free zero-auth MCP server for SEC filings](https://fizland.com/docs/ai) ⭐️ 5.0/10
-
-Show HN 帖子（作者 Kos\_fizland）介绍一个免费、零认证的 MCP server，文档在 fizland.com/docs/ai，覆盖 SEC 13F 持仓、Form 4 内部人交易与国会议员交易披露三类数据。帖子未给出配额、速率限制、使用资格或到期时间。HN 上该贴为 1 分、0 评论。
-
-rss · HN Free API / Credits · Dec 28, 16:40
-
-**「为什么重要」** 零认证意味着接入时不需申请 key 或注册，可以直接把披露数据挂进 MCP 客户端试用。三类监管披露数据集中在同一入口，适合先跑通工具调用链路再谈规模化。
-
-**「可关注」** 可关注：材料里没有配额、速率限制或服务期限，适合原型验证，不建议直接用于生产依赖。
-
-**Tags**: `#free-tier`, `#api`, `#mcp`, `#data`
+**Tags**: `#eval`, `#orchestration`, `#observability`, `#coding-agent`
 
 ---
 {% endraw %}
