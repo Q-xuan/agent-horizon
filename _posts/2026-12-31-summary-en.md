@@ -6,148 +6,167 @@ lang: en
 ---
 
 {% raw %}
-> From 186 items, 9 important content pieces were selected
+> From 185 items, 11 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [OpenAI 开发者 2025 年度回顾](#item-harness-arch-1) ⭐️ 6.3/10
-2. [cloudflare/agents 0.39.0 发布](#item-harness-arch-2) ⭐️ 5.8/10
-3. [OpenCode Rust 客户端 0.1.0-preview.11](#item-harness-arch-3) ⭐️ 5.8/10
+1. [cloudflare/agents 0.39.0](#item-harness-arch-1) ⭐️ 6.8/10
+2. [OpenCode Native cli-rs-v0.1.0-preview.11](#item-harness-arch-2) ⭐️ 6.8/10
+3. [gemini-cli v0.76.0 nightly 发布](#item-harness-arch-3) ⭐️ 6.3/10
 
 **AI Agent Engineer**
-1. [HF Daily Paper: Agents Edit Weights Without Gradients](#item-agent-engineer-1) ⭐️ 7.0/10
-2. [Ruler-SI：按噪声自适应分配验证预算](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [HyperCLOVA X OMNI 发布多模态 Agent 模型](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [FocalRL 长程信用分配](#item-agent-engineer-4) ⭐️ 6.0/10
+1. [HF paper: coding agents edit LLM weights without gradients](#item-agent-engineer-1) ⭐️ 6.5/10
+2. [DECAF: budget-aware agent planning on a plan graph](#item-agent-engineer-2) ⭐️ 6.0/10
+3. [CodeWorld-Bench：代码到视频管线评测](#item-agent-engineer-3) ⭐️ 5.5/10
+4. [PixelWorld: LLM code emits RGB frames directly](#item-agent-engineer-4) ⭐️ 5.5/10
+5. [Pragmatic Engineer collects 80 essays on AI and software building](#item-agent-engineer-5) ⭐️ 5.5/10
 
 **AI Daily**
-1. [Sand.ai 开源 MAGI-2 视频模型](#item-ai-daily-1) ⭐️ 5.0/10
+1. [Sand.ai 开源视频模型 MAGI-2](#item-ai-daily-1) ⭐️ 5.0/10
 
 **AI Deals**
-1. [RateZip 免费零鉴权 MCP 利率数据](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Korgino 送 30 个 Mac 终身 License](#item-ai-deals-1) ⭐️ 6.0/10
+2. [appidge: open-source Mac per-app proxy, 100% off code](#item-ai-deals-2) ⭐️ 6.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [OpenAI 开发者 2025 年度回顾](https://developers.openai.com/blog/openai-for-developers-2025) ⭐️ 6.3/10
+### [cloudflare/agents 0.39.0](https://github.com/cloudflare/agents/releases/tag/agents%400.39.0) ⭐️ 6.8/10
 
-OpenAI 开发者博客发布 2025 年度回顾：今年主线是 agent-native API 与「reasoning 成为核心旋钮」。官方点名的组件包括 Responses API、Agents SDK、AgentKit、Codex CLI、GPT-5.2-Codex，以及多模态输入输出（PDF、图像、音频、视频）和评测/grader/微调闭环。文中还提到一处变更：2026 年 9 月 5 日移除 Codex MCP server，需按迁移指引改造集成。全文停留在能力盘点层面，未给出实现细节或破坏性变更清单。
-
-rss · OpenAI Developer · Dec 30, 00:00
-
-**「设计要点」** 运行时侧给出的是抽象：Responses API 承担多模态输入输出、reasoning 控制与摘要、reasoning 期间的工具调用；状态由 Conversation state 与 Conversations API 负责可回放的持久线程，外部上下文走 Connectors 与 MCP server。Codex 侧以沙箱与审批模式保留人工介入，支持 AGENTS.md 与 MCP，并曾支持把 CLI 作为 MCP server 由 Agents SDK 编排（该 MCP server 已于 2026 年 9 月 5 日移除）。
-
-**Tags**: `#tools`, `#planning`, `#runtime`, `#agents`
-
----
-
-<a id="item-harness-arch-2"></a>
-### [cloudflare/agents 0.39.0 发布](https://github.com/cloudflare/agents/releases/tag/agents%400.39.0) ⭐️ 5.8/10
-
-cloudflare/agents 0.39.0 is an incremental compatibility release. It accepts Pi 1.12 alongside 1.11 and \`capnweb\` 0.13 alongside 0.12, so an app on the newer \`capnweb\` no longer bundles a second copy. \`ai.decision\(\)\` now suggests Clef 2 and Clef Omni; image input is no longer capped at four, and Clef Omni also takes audio and video. The release is breaking on imports: \`agents/schedule\` \(deprecated since 0.22.0\) must move to \`agents/schedules/parser\`, four chat paths that only threw since 0.3.2 are gone in favor of \`@cloudflare/ai-chat\`, and the experimental \`agents/experimental/webmcp\` entry point and \`registerWebMcp\(\)\` are removed.
+cloudflare/agents 0.39.0 adds Pi 1.12 support beside Pi 1.11 and accepts capnweb 0.13 alongside 0.12, so an app on 0.13 no longer bundles a second copy. \`ai.decision\(\)\` now suggests Clef 2 and Clef Omni, accepts more than four images, and Clef Omni also takes audio and video. Workers AI replies through \`agents/models/pi-ai\` and the Pi harness no longer stop at 256 tokens when \`maxTokens\` is unset, and \`WorkersAINova3STT\` no longer drops or merges utterances that Deepgram never marks final. The release is breaking: it removes \`agents/schedule\`, four old chat import paths and \`agents/experimental/webmcp\`, and tells Think and AI Chat users to pair it with \`@cloudflare/think\` 0.26.2 and \`@cloudflare/ai-chat\` 0.13.1.
 
 github · github-actions\[bot\] · Dec 30, 14:50
 
-**「设计要点」** Model calls go through \`ai.decision\(\)\` and AI Gateway dynamic routes; a dynamic route whose targets are all Workers AI now applies Workers AI request settings only when opted in via \`ai\(&quot;dynamic/&lt;route&gt;&quot;, \{ workersAI: true \}\)\`. WebMCP tool registration moves out of the SDK and into page code via \`document.modelContext.registerTool\(\)\`, following the draft&\#x27;s shift from \`navigator.modelContext\`.
+**「Design notes」** Model access runs through \`ai.decision\(\)\` and \`agents/models/pi-ai\`; AI Gateway dynamic routes can opt into Workers AI request settings with \`ai\(&quot;dynamic/&lt;route&gt;&quot;, \{ workersAI: true \}\)\`. Chat lives in the separate \`@cloudflare/ai-chat\` package, where 0.13.1 preserves reply text, attachments and annotations when converting chats stored by AI SDK v4.
 
-**「改了什么」** Beyond the compatibility bumps, Workers AI replies via \`agents/models/pi-ai\` and the Pi harness no longer stop at 256 tokens when \`maxTokens\` is unset \(Llama, Mistral, gpt-oss, Granite, Qwen 2.5\). \`WorkersAINova3STT\` keeps utterances that Deepgram never marks final, and MCP sign-in links are issued to every concurrent authorization request. Chat fixes: stopping a Think turn hands \`onChatResponse\` the stored partial reply instead of an empty message, per-chunk metadata no longer copies the message each time, and long tool output is no longer truncated mid-emoji. \`Browser.close\(\)\` now ends an in-progress launch, so a waiting \`resolve\(\)\` or \`connect\(\)\` rejects. \`sanitizeMessageForPersistence\(\)\` runs on incoming user messages again, \`@modelcontextprotocol/sdk\` moves to exact peer 1.32.3, and pre-upgrade \`Last-Event-ID\` values get a 400 from \`WorkerTransport\` with an \`eventStore\`.
+**「What changed」** Adds Pi 1.12 and capnweb 0.13 compatibility, Clef 2 and Clef Omni in \`ai.decision\(\)\`, and removes the 256-token default cap for Workers AI models on the Pi path. Breaking: \`agents/schedule\`, the old \`agents/ai-chat-agent\`, \`agents/ai-react\`, \`agents/ai-types\` and \`agents/ai-chat-v5-migration\` paths, and \`agents/experimental/webmcp\` are gone; \`Browser.close\(\)\` now cancels an in-progress launch; \`@modelcontextprotocol/sdk\` is pinned at peer version 1.32.3, and a pre-upgrade \`Last-Event-ID\` now gets a 400.
 
 **Tags**: `#runtime`, `#tools`, `#models`
 
 ---
 
-<a id="item-harness-arch-3"></a>
-### [OpenCode Rust 客户端 0.1.0-preview.11](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11) ⭐️ 5.8/10
+<a id="item-harness-arch-2"></a>
+### [OpenCode Native cli-rs-v0.1.0-preview.11](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11) ⭐️ 6.8/10
 
-Anomaly 发布 \`opencode-native\` 的 \`cli-rs-v0.1.0-preview.11\`，这是 OpenCode 的 Rust 终端客户端预览版，复用同一套 server，包内自带 \`opencode 2.7.0\`（preview.10 为 2.6.7）。本版集中在登录与引导：\`/connect\` picker 支持搜索关键词、OAuth 项加 \`Recommended\` 徽标、控制台 API key 链接、在非 SSH/headless Linux 下自动打开浏览器，并新增 Claude Agent 的配置对话框和就绪检查；检查已连接 provider 时忽略 MCP 与出错的连接。TUI 侧，同一步骤中工具仍在运行时先显示已完成的回复文本，支持撤销消息但保留文件改动，\`/side\` 作为 \`/btw\` 的别名，并把 server 创建的 \`/btw\` 侧线程从会话列表、\`/open\` 和置顶中隐藏。官方说明目前只在 Linux x64 上做过交互测试，macOS、Windows 与 arm64/musl 包仅在 CI 中构建与签名。
+OpenCode ships \`cli-rs-v0.1.0-preview.11\`, a preview of \`opencode-native\`, a Rust terminal client that mirrors the \`opencode\` TUI and talks to the same server, bundled here at opencode 2.7.0 \(up from 2.6.7\). The changelog is mostly sign-in and onboarding work: a reworked OpenCode connect picker and device auth flow, a Claude Agent setup dialog with readiness check, a signed-out \`/connect\` tip on Home, and a \`sign in\` action in \`/usage\`. Provider connectivity checks now ignore MCP and errored connections. It is still a preview: run interactively on Linux x64 only, with the full test suite in Linux and Windows CI; macOS, Windows, and Linux arm64/musl builds are signed and verified but not interactively tested. Upgrades from \`0.1.0-preview.5\` or newer run in place via \`opencode-native update\`.
 
 github · github-actions\[bot\] · Dec 30, 21:05
 
-**「设计要点」** 客户端与 \`opencode\` 共享会话、设置和后台 server，两者可以同时使用。版本不一致时，启动各自会用自带版本重启 server，正在跑的会话会自行续上，但模型可能重复执行上一步，导致命令跑两次。存储目录无法创建时，UI 状态退回内存保存。
+**「设计要点」** The client is a Rust-native TUI over the existing OpenCode server, sharing sessions, settings, and the background server with the separate \`opencode\` install; the download ships both binaries and they must stay in one folder. Version skew between the two restarts the server on launch, and a session continues but the model may repeat its current step, so a command can run twice. Server-created \`/btw\` side threads are kept out of session lists, \`/open\`, and pins; the update check sends its \`User-Agent\` only to \`opencode.ai\`.
 
-**「改了什么」** 相对 preview.10，新增 Claude Agent 配置对话框与就绪检查、Home 未登录时的 \`/connect\` 提示、\`/usage\` 里的 \`sign in\` 动作，以及仅向 \`opencode.ai\` 发送的 update-check \`User-Agent\`。\`opencode login\` 重新可见，\`auth\` 输出增加 \`console\`/\`zen\`/\`go\` 别名、凭证标签与 \`active\`、\`re-auth required\` 标记；secret flag 值不再写入日志；插件加载超时时改为失败，不再打印残缺目录。ACP 侧同步 \`opencode://\` API fetch、\`tool\_updates\`、\`side\_threads\` 和 opt-in 的 \`remote\_gui\_plugins\` 类型与开关。
+**「改了什么」** Since \`0.1.0-preview.10\`: bundled server moves to opencode 2.7.0; the provider check skips MCP and errored connections; the TUI shows finished reply text while tools in the same step still run, and reverts messages while keeping file changes; \`/side\` becomes an alias for \`/btw\`; always-allow permission patterns scroll instead of collapsing. ACP changes send session modes alongside the mode config option, report the default agent&\#x27;s pinned model variant for new sessions, give each assistant text part its own message ID, and remove a closed session&\#x27;s MCP servers.
 
-**Tags**: `#tools`, `#mcp`, `#runtime`
+**Tags**: `#runtime`, `#mcp`
+
+---
+
+<a id="item-harness-arch-3"></a>
+### [gemini-cli v0.76.0 nightly 发布](https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb) ⭐️ 6.3/10
+
+google-gemini/gemini-cli ships nightly v0.76.0-nightly.20261230.g4b0312ccb, a bundle of permission and sandbox fixes plus build and CI changes. The listed PRs synchronize initial IDE trust before workspace trust is evaluated, apply folder trust to project sandbox files and adjust launch defaults, harden local subagent execution with better failure feedback, and require confirmation for shell file reads outside the workspace. Two more core fixes stop headless exit\_plan\_mode from escalating to YOLO and extend shell policy checks to ANSI-C quoting and parsed substitutions. The release note is PR titles only, with no code paths, design detail, or breaking-change notes.
+
+github · gemini-cli-robot · Dec 31, 00:15
+
+**「设计要点」** Trust is evaluated as an ordered gate: IDE trust syncs first, then workspace trust, and folder trust now feeds into project sandbox files and launch defaults. Shell policy checks parse ANSI-C quoting and command substitutions, and out-of-workspace reads route through explicit confirmation rather than silent approval.
+
+**「改了什么」** Against v0.76.0-nightly.20261218.gd2cc59adf, this build adds folder-trust gating on project sandbox files, confirmation for out-of-workspace shell reads, hardened subagent execution, blocked YOLO escalation from headless exit\_plan\_mode, and ANSI-C quoting handling in shell policy checks. It also clears bundle/ before esbuild and moves npm publishing to an OSS Exit Gate workflow.
+
+**Tags**: `#permissions`, `#sandbox`, `#subagents`, `#runtime`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [HF Daily Paper: Agents Edit Weights Without Gradients](https://huggingface.co/papers/2612.44245) ⭐️ 7.0/10
+### [HF paper: coding agents edit LLM weights without gradients](https://huggingface.co/papers/2612.44245) ⭐️ 6.5/10
 
-A Hugging Face Daily Papers listing \(86 upvotes\) for a preprint that tests coding agents editing model weights directly, with no gradients. Agents largely succeeded at format control, training-fault repair and architecture restructuring, but not at improving reasoning: the authors report that much of a previously reported MATH-500 gain came from fixing a repetition bug. Concrete numbers in the abstract: GPT-6.3 reached 95.6% mean compliance across five output rules; across twelve damaged RL runs agents recovered 78.2% of the lost score versus 23.5% for a fixed script; in an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. The authors say the capability appeared only in recent months — an earlier frontier model \(GPT-5.6\) failed almost completely without gradients. Caveats: aggregator-hosted, non-peer-reviewed, abstract-level detail only, and model identifiers that cannot be independently verified from this item.
+An HF Daily Papers abstract \(89 upvotes, published 2026-12-31\) reports that coding agents edited LLM weights directly, without gradients, and improved format compliance, training-fault repair, and architecture restructuring. GPT-6.3 reached 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score against 23.5% for a fixed script; in an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. The same abstract walks back an earlier MATH-500 reasoning gain, attributing much of it to a fixed repetition bug, and says GPT-5.6 failed almost completely without gradients, so the ability reportedly emerged only in recent months. The snippet carries no code, artifacts, hyperparameters, or harness detail, truncates mid-sentence, and the GPT-6.3 and GPT-5.6 labels are not independently verifiable from what is supplied.
 
-rss · Hugging Face Daily Papers · Dec 30, 00:00
+rss · Hugging Face Daily Papers · Dec 31, 03:20
 
-**「Why It Matters」** For eval-minded engineers the cautionary finding may matter more than the capability claim: a reported reasoning gain traced back to a repetition bug is a measurement artifact, not an ability increase. The same abstract argues weight editing is now a workable agent tool surface rather than a hypothetical one, and that the ability is recent and model-dependent.
+**「Why it matters」** The negative result is the sharper part: a reported reasoning improvement shrinks once a repetition bug is accounted for, which is a reminder to check eval deltas for harness-level artifacts before crediting weight edits. The positive results on format compliance and RL fault repair are self-reported in an abstract and have not been reproduced here.
 
-**「What to Watch」** Watch for: gains reported from agent-driven weight edits — check whether the baseline already had a decoding or repetition bug before reading a score delta as reasoning progress.
+**「What to watch」** What to watch: recovery of 78.2% lost score across twelve damaged RL runs, versus 23.5% for a fixed script, is a concrete baseline to test against — but only once the harness and hyperparameters are published.
 
-**Tags**: `#eval`, `#coding-agent`, `#harness`
+**Tags**: `#coding-agent`, `#eval`, `#harness`, `#research`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Ruler-SI：按噪声自适应分配验证预算](https://huggingface.co/papers/2612.43788) ⭐️ 6.0/10
+### [DECAF: budget-aware agent planning on a plan graph](https://huggingface.co/papers/2612.47551) ⭐️ 6.0/10
 
-Hugging Face Daily Papers 收录 Ruler-SI（2026-12-30，45 个 upvote）。摘要指出，现有验证策略依赖预设的接受标准或固定评估预算，但评估噪声随模型与基准变化，同一设置下不同候选所需的任务数也差别很大。作者提出的方案是可插拔验证框架：按已观察到的分数差与评估噪声分配评估预算，提前淘汰没有希望的候选，再用一个学习到的门控在继续评估不太可能改变结论时停止比较。所给材料只有摘要，没有实验结果、代码、基准或实现细节，摘要本身在句子中途截断。
+A Hugging Face Daily Papers entry \(arXiv 2612.47551, dated 31 Dec 2026\) presents DECAF, a plan-graph controller that makes three decisions under one budget: it reserves funds for execution before expanding the graph, prices feasible paths, and asks for repairs when progress falls far enough behind its own predictions. On five benchmarks, DECAF is compared with baselines that received an equal tuning budget. In this comparison, controllers see only public tasks, observations and their own histories, and every online call is charged. DECAF reports lower spend, with native success gains on four benchmarks and a tie on the fifth; in a separate uncapped comparison against fixed-breadth TAPE, it reports a 4.2-point mean accuracy gain at 0.65 times TAPE&\#x27;s token cost. The item had 0 upvotes, and the provided material is abstract-only: the benchmarks are unnamed, and neither the method details nor any code are available.
 
-rss · Hugging Face Daily Papers · Dec 30, 00:00
+rss · Hugging Face Daily Papers · Dec 31, 00:00
 
-**「为什么重要」** 自改进 agent 的迭代判断依赖评估，而固定预算与固定阈值默认噪声稳定；该文把“评估多少任务”也当作待决策量。是否真能降低评估开销或减少误判，材料尚未给出证据。
+**「为什么重要」** For anyone building harnesses that plan and then act, the stated tension is concrete: searching for a cheaper plan can consume the budget needed to execute it. DECAF&\#x27;s framing keeps spending inside the controller&\#x27;s accounting, charging every online call and equalizing tuning budgets across baselines, which is stricter than comparing raw accuracy. The reported gains remain unverified, because the supplied material contains only the abstract, with no benchmark names and no implementation.
 
-**「可关注」** 可关注：既然噪声随模型和基准波动、候选所需任务数也不同，可以先估计当前设置的评估噪声，再决定验证样本量，而不是沿用统一的接受阈值。
+**「可关注」** 可关注：摘要称，重放 100 个 AppWorld 决策显示选择性修复优于全量重规划。值得注意的对比设计是分开报告 capped 与 uncapped 两组基线。
 
-**Tags**: `#eval`, `#self-improvement`, `#validation`, `#orchestration`, `#agent`
+**Tags**: `#orchestration`, `#eval`, `#agent-planning`, `#cost-control`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [HyperCLOVA X OMNI 发布多模态 Agent 模型](https://huggingface.co/papers/2612.43893) ⭐️ 6.0/10
+### [CodeWorld-Bench：代码到视频管线评测](https://huggingface.co/papers/2612.45348) ⭐️ 5.5/10
 
-HyperCLOVA X OMNI 是一个多模态 Agent 模型，能接收文本、图像、视频和音频，输出文本和工具调用。在自建的 K-OnlineWebArena 上，它视觉模式完成 88.3%，比论文对比的最强商用 API 模型低 3.9 个百分点；该基准含 692 个任务，覆盖 24 个韩国在线站点。论文称，其混合专家架构与视觉输入将单任务成本压到 0.46 美分（按 GPU 租用价算），是所测六个模型里最低。同类开源模型中，它在 12 个韩语基准中的 10 个、10 个工具调用基准中的 6 个上得分最高。摘录未附代码、产物或详细架构说明，以上成绩均为作者自报，无法复现。
+Hugging Face Daily Papers 收录 CodeWorld-Bench（2026-12-31，23 赞）。该工作面向代码到视频生成：coding agent 先写场景程序，再由渲染结果引导视频合成。基准把目标镜头的录制画面与可编辑的参考程序配对，覆盖六个任务族；同一镜头的程序渲染同一份 guide，便于用相同条件比较各生成器。Replay 用来检查请求的动作是否发生、相机在采样时刻拍到什么；最终视频分别按任务完成度和与 guide 的保真度评分。评测覆盖 12 种 coding agent 配置和 10 个视频生成器；关于其中 6 个支持直接生成的生成器的说法，在给出的摘要里被截断。目前材料中没有代码链接、结果表或完整方法说明。
 
-rss · Hugging Face Daily Papers · Dec 30, 00:00
+rss · Hugging Face Daily Papers · Dec 31, 03:20
 
-**「为什么重要」** 88.3% 来自 692 道题的内部韩语网页基准，任务和评测脚本未公开，因此不能当作跨模型对比。今天值得看的是成本：0.46 美分/任务按 GPU 租用价计算，且模型同时处理视觉输入。
+**「为什么重要」** 代码到视频这条路线把「写场景程序」和「渲染成视频」两段拆开评分，可以区分任务没有完成和画面偏离 guide 这两类失败。对做 coding-agent harness 的人，它提供了一个把可执行中间产物纳入评测框架的样例；不过只有摘要片段，尚未证实其在真实配置上的区分度。
 
-**「可关注」** 把 0.46 美分/任务视为作者自有环境下的 GPU 租金成本，把 88.3% 视为无公开任务的内部基准成绩，两者不要合并成通用的成本—性能结论。
+**「可关注」** 可关注：任务完成度与 guide 保真度分开打分，加上对场景程序做 replay，这类检查观察点可迁移到其他「先产出代码、再产出非代码产物」的 agent 评测；在代码和结果公布前，先不要引用它的数值。
 
-**Tags**: `#eval`, `#orchestration`, `#tool-use`, `#multimodal-agent`
+**Tags**: `#eval`, `#coding-agent`, `#benchmark`, `#multimodal`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [FocalRL 长程信用分配](https://huggingface.co/papers/2612.37570) ⭐️ 6.0/10
+### [PixelWorld: LLM code emits RGB frames directly](https://huggingface.co/papers/2612.47147) ⭐️ 5.5/10
 
-Hugging Face Daily Papers 上的一条论文摘要（16 个赞）提出 FocalRL，用来处理长程 LLM agent 的信用分配问题。摘要指出，GRPO 把同一条轨迹级优势赋给所有动作，忽略了各动作对任务成功的不同贡献；作者通过策略梯度分析识别出两处错配：来自前序历史的价值漂移，以及后续交互中的随机性。作者还报告，剧烈的价值变化集中在少数动作上，因此用基于 LLM 的定位器找出关键动作，再做局部动作修复。这里只有被截断的摘要，没有给出结果、基线、代码或实现细节。
+The Hugging Face Daily Papers entry \(posted 2026-12-31, 21 upvotes\) covers PixelWorld, a training-free &quot;pixel programming&quot; framework: an LLM writes and executes Python code that computes scene dynamics and outputs raw RGB frames directly, with no external physics engine, 3D renderer, or diffusion model. The abstract frames this as a response to hybrid pipelines that decouple 3D simulation from diffusion rendering, where scene construction can distort geometry or materials and the diffusion stage can still alter prescribed motion. The abstract states evaluation &quot;across 9 benchmarks covering physical video&quot; and then truncates; the item contains no benchmark numbers, no code or project link, and no runtime or cost figures.
 
-rss · Hugging Face Daily Papers · Dec 30, 00:00
+rss · Hugging Face Daily Papers · Dec 31, 03:20
 
-**「为什么重要」** 它把长程 agent 训练中的信用分配问题具体归纳为两个可分析的来源，并给出一种用定位器缩小修补范围的做法；对做 outcome-based RL 的人，这个诊断思路比结论本身更可读。目前尚无实验证据支撑。
+**「Why it matters」** If the claim holds, code execution would replace both the simulation and rendering stages of the video pipeline, which shifts the reliability question onto code the model writes. That link is stated in the abstract only; no measurements back it up yet.
 
-**「可关注」** 可关注：摘要缺少结果和代码，局部动作修复是否真能改善信用分配仍未验证；同时，LLM 定位器带来的额外推理开销，在超长轨迹下会占多少成本，也还需要查看。
+**「Takeaway」** Watch: whether the 9-benchmark results and any released code appear, since the current entry gives no numbers, failure cases, or per-frame cost to check physical consistency against the diffusion baselines it describes.
 
-**Tags**: `#agentic-rl`, `#credit-assignment`, `#long-horizon`, `#training`
+**Tags**: `#coding-agent`, `#eval`, `#video-generation`, `#simulation`
+
+---
+
+<a id="item-agent-engineer-5"></a>
+### [Pragmatic Engineer collects 80 essays on AI and software building](https://blog.pragmaticengineer.com/how-is-ai-changing-the-way-we-build-software-essays-from-software-engineers/) ⭐️ 5.5/10
+
+The Pragmatic Engineer published a roundup of roughly 80 engineer essays submitted for its fifth-anniversary contest on how AI is changing software building. Neil Kakkar’s “How software engineering changed: a tale of two eras” won the $10,000 grand prize, while six category winners received $2,500 each. The roundup’s stated themes include teams spending 2026 learning to use AI agents, rising PR and code volume, more documentation and refactors, blurred PM, engineer, and designer roles, and few mentions of top-down AI mandates—though the author notes possible self-selection. The post collects practitioner anecdotes rather than toolchain or evaluation data.
+
+rss · The Pragmatic Engineer · Dec 30, 13:10
+
+**「为什么重要」** It offers practitioner-level signal on how agentic coding changes team workflows and role boundaries. The evidence is anecdotal and self-selected, not a benchmark.
+
+**「可关注」** Watch for: essays describing shifts in PR volume, documentation practice, and unblocking behavior as workflow signals—not measured outcomes.
+
+**Tags**: `#coding-agent`, `#workflow`, `#orchestration`, `#practitioner-essays`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [Sand.ai 开源 MAGI-2 视频模型](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084024&amp;idx=1&amp;sn=5ad4d020dd93269779be1b3c017ad01c) ⭐️ 5.0/10
+### [Sand.ai 开源视频模型 MAGI-2](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651084024&amp;idx=1&amp;sn=5ad4d020dd93269779be1b3c017ad01c) ⭐️ 5.0/10
 
-Sand.ai 于 12 月 29 日开放 MAGI-2 基础模型权重与推理代码，仓库在 github.com/SandAI-org/MAGI-2 和 huggingface.co/sand-ai/MAGI-2。模型共 4800 亿参数，单次推理激活约 270 亿，BF16 精度下主模型权重约 965 GB，支持多模态参考与音画同步生成。它比 8 月的 Preview 版约 1140 亿参数扩大了四个多倍，预训练数据拓到 4 万亿 Token。文中给出的 Artificial Analysis 盲测 Elo 从预览版 998.5 升至正式版 1150.3、11 月 25 日发布后连续十余天居有声图生视频榜首、截至 12 月 28 日排第七，这些数据来自 Sand.ai 自己的统计。
+据机器之心报道，Sand.ai 于 12 月 29 日开放 MAGI-2 基础模型权重和推理代码。该模型有 4800 亿参数，单次推理激活约 270 亿参数，BF16 主模型权重约 965 GB，支持多模态参考与音画同步生成。报道还称，正式版参数规模是今年 8 月预览版（约 1140 亿）的四倍多，预训练数据扩展至 4 万亿 Token。报道未附官方发布博文，细节以机器之心转述为准。
 
 rss · 机器之心 · Dec 30, 04:00
 
-**「为什么重要」** 参数达到数千亿级、开源权重并可继续训练的视频基础模型目前仍很少。文中最直接的例子：英伟达打造实时渲染方案时让 Claude Code 逐层删减 MiniMax H3 解码器的层数，从 36 层减到 24 层，配合蒸馏与算子优化把 720p 解码速度提升 13.7 倍；其中还定位到分段首帧出现变暗，给特殊 Token 补上时间标记后画面亮度偏差从约 20 个灰度级降到 2 以内。这类需要查看模型变暗原因并动手验证的内部调试，通过 API 调用无法完成。
+**「为什么重要」** 同时具备多模态参考、音画同步生成和数千亿参数规模，并开放权重与推理代码的视频模型仍然有限。研究者可在此基础上做推理加速、模型修改和继续训练，不必从零训练基础模型。
 
-**「可关注」** 可关注：能否直接复现这些关于解码器裁剪和亮度偏差修正的结论；另需注意 965 GB 的 BF16 权重已超出单卡范围，做推理加速实验前要先估算显存与卡间通信。Sand.ai 此前开源的 MagiAttention 已被英伟达集成进训练框架，MiniMax 也基于它做了 M4 的稀疏注意力并行框架。
+**「可关注」** 可关注：4800 亿总参数、单次激活约 270 亿参数、BF16 权重约 965 GB，意味着推理与实验对显存和 GPU 基础设施要求很高，更偏向研究团队和基础设施团队，而非轻量本地部署。
 
 **Tags**: `#model`, `#open-source`, `#industry`
 
@@ -156,15 +175,32 @@ rss · 机器之心 · Dec 30, 04:00
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [RateZip 免费零鉴权 MCP 利率数据](https://mcp.ratezip.com/) ⭐️ 5.0/10
+### [Korgino 送 30 个 Mac 终身 License](https://www.v2ex.com/t/1268781#reply67) ⭐️ 6.0/10
 
-Height 用户在 Show HN 发布 RateZip：mcp.ratezip.com 提供一个免费的 MCP 服务器，返回美国银行、房贷与车贷的实时利率数据。服务器零鉴权，客户端无需申请 key 即可接入。帖子没有给出配额、条款、可用性承诺或截止时间，数据范围仅限美国。发布时该条目 1 分、0 条评论。
+开发者 irvinglove 在 V2EX 发帖，Korgino 此前在 TestFlight 分发，现推出公证版本并正式上架，同时送出 30 个终身 License，先到先得。每个 License 可绑定 3 台 Mac；超出绑定数量时，会移除最先绑定的机器，也可以自行解绑。激活码请在购买页 https://store.sliuu.app/products/korgino 兑换；如果都兑完了，可以在帖里留下邮箱，或通过应用账号页的联系方式联系作者。帖子未说明失效时间。
 
-rss · HN Free API / Credits · Dec 30, 22:28
+rss · V2EX Hot · Dec 30, 06:46
 
-**「可关注」** 可关注：零鉴权便于在本地直接接进 agent 试用，但材料未写配额、条款与下线时间；数据只覆盖美国市场，非美国利率场景不适用。
+**「为什么重要」** 门槛低：30 个终身码直接贴在帖子里，先到先得。Korgino 为纯 Swift 原生应用，支持 40+ 服务和 Ollama 离线运行，官网写明无遥测、无统计，仅保留激活验证所需的传输。
 
-**Tags**: `#free-tier`, `#api`, `#mcp`, `#region-us`
+**「可关注」** 可关注：一个码绑 3 台 Mac，超限会移除最先绑定的机器；多机用户需手动解绑。码无标注截止时间，兑完即止。
+
+**Tags**: `#limited-free`, `#promo`, `#license`, `#ai-tool`
+
+---
+
+<a id="item-ai-deals-2"></a>
+### [appidge: open-source Mac per-app proxy, 100% off code](https://www.v2ex.com/t/1268737#reply43) ⭐️ 6.0/10
+
+V2EX user jojow released appidge, a Mac tool that routes traffic per app, described as Proxifier-like and built because configuring proxies one tool at a time was tedious and Proxifier was paid and opaque. The author open-sourced the full stack: the website, the macOS app, the Creem payment integration, and the Cloudflare deployment. Advertised features include a no-trace mode, per-app call-chain visibility, abnormal-traffic notifications, no performance or user-behavior reporting, and published CPU, memory, and latency benchmarks. The post offers 10 coupons at 100% off with code 100OFF10; no expiry date is stated, and availability is limited to 10 uses.
+
+rss · V2EX Hot · Dec 30, 04:29
+
+**「为什么重要」** The stated pain point is local tooling: configuring proxies for coding agents such as Codex and Claude, and knowing whether the processes those agents spawn actually go through the proxy. The source is public, so the routing logic and the absence of telemetry can be checked directly rather than taken on trust.
+
+**「可关注」** 可关注：the discount is 10 coupons at 100% off with code 100OFF10, published in the thread with no expiry given, so validity needs to be checked before relying on it. The tool targets Mac users who need per-app proxy routing for agent workflows; benchmarks are self-published by the author.
+
+**Tags**: `#promo`, `#coupon`, `#limited-free`, `#open-source`
 
 ---
 {% endraw %}
