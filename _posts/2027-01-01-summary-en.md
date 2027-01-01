@@ -6,183 +6,169 @@ lang: en
 ---
 
 {% raw %}
-> From 174 items, 10 important content pieces were selected
+> From 189 items, 9 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [FastMCP TS 1.22.0 released](#item-harness-arch-1) ⭐️ 7.3/10
-2. [EveryInc compound-engineering 插件登上 GitHub trending](#item-harness-arch-2) ⭐️ 5.0/10
+1. [FastMCP TypeScript SDK v1.22.0 released](#item-harness-arch-1) ⭐️ 6.8/10
 
 **AI Agent Engineer**
-1. [Codex 桌面端上传本地代码争议](#item-agent-engineer-1) ⭐️ 7.5/10
-2. [Grok 5 and River-1-Base arrive on year&\#x27;s last day](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [unkernel：Linux 内核编译为 WASM](#item-agent-engineer-3) ⭐️ 6.0/10
-4. [OmniALE: 88-task audio-visual agent benchmark](#item-agent-engineer-4) ⭐️ 6.0/10
-5. [SkyCUA：双速电脑操作 Agent 框架](#item-agent-engineer-5) ⭐️ 6.0/10
-6. [HF paper tests whether looping shortens CoT](#item-agent-engineer-6) ⭐️ 6.0/10
-7. [WoRV-0: 9B robot-control VLM trained in simulation](#item-agent-engineer-7) ⭐️ 5.5/10
+1. [ChatGPT desktop app uploads local code with training off](#item-agent-engineer-1) ⭐️ 8.0/10
+2. [循环 Transformer 不减少 CoT 长度](#item-agent-engineer-2) ⭐️ 6.5/10
+3. [unkernel: Linux kernel compiled to WebAssembly](#item-agent-engineer-3) ⭐️ 6.0/10
+4. [webProgramBench：黑盒重建在线应用](#item-agent-engineer-4) ⭐️ 6.0/10
+5. [Grok 5 与 River-1-Base 发布](#item-agent-engineer-5) ⭐️ 5.5/10
+6. [OmniALE 长程音视频 Agent 基准](#item-agent-engineer-6) ⭐️ 5.5/10
+7. [SkyCUA：双速计算机代理降延迟](#item-agent-engineer-7) ⭐️ 5.5/10
 
 **AI Deals**
-1. [Sand.ai 发布 MAGI-2.5，API 维持原价](#item-ai-deals-1) ⭐️ 5.0/10
+1. [Physion Labs 发布 HN 链接：5k 托管训练额度](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [FastMCP TS 1.22.0 released](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0) ⭐️ 7.3/10
+### [FastMCP TypeScript SDK v1.22.0 released](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0) ⭐️ 6.8/10
 
-@prefecthq/fastmcp-ts 1.22.0 adds \`ClientGroup\` for aggregating self-configured MCP clients, cache refresh controls on list/read APIs, and experimental support for tasks and events. OpenAPI resource bodies for YAML, \`+xml\`, JavaScript, and NDJSON now arrive as \`.text\` instead of base64-decoded \`.blob\`; SVG and undecodable bodies remain \`.blob\`. On Windows, \`fastmcp run\`, \`inspect\`, \`list\`, and \`call\` can load TypeScript servers without a local \`tsx\` installation. The release also includes broad OpenAPI, proxy, sampling, and client lifecycle fixes; the excerpt does not list breaking changes.
+FastMCP TypeScript SDK \`@prefecthq/fastmcp-ts\` 1.22.0 releases with \`ClientGroup\`, which aggregates Clients you configure yourself: tools are listed as \`\{server\}\_\{tool\}\`, each call routes to the client that listed it, duplicate final names are an error, and \`resolveTool\(\)\` returns the owning client while \`listSkills\(\)\`, \`getSkill\(\)\` and \`readSkill\(\)\` span servers. \`Client\`&\#x27;s \`listTools\(\)\`, \`listResources\(\)\`, \`listResourceTemplates\(\)\`, \`listPrompts\(\)\` and \`readResource\(\)\` gain \`cacheMode\`, with \`&\#x27;refresh&\#x27;\` forcing a server round-trip even when a cached entry is fresh. Experimental support lands for MCP tasks \(\`TASKS\_EXTENSION\_ID\` opt-in so \`callTool\(\)\` waits on a backgrounded tool, \`task: true\`, and \`ctx.signal\` for client cancellation\) and events \(\`server.addExtension\(\)\`, exported \`EventsExtension\`\). OpenAPI resources returning YAML, \`+xml\` types such as Atom, JavaScript or NDJSON now arrive in \`.text\` instead of base64-decoded \`.blob\`, and on Windows \`fastmcp run\`, \`inspect\`, \`list\` and \`call\` can load TypeScript servers without a local \`tsx\` install.
 
 github · github-actions\[bot\] · Jan 1, 02:56
 
-**「设计要点」** \`ClientGroup\` wraps existing \`Client\` instances while preserving each client&\#x27;s handlers and protocol era, exposes tools as \`\{server\}\_\{tool\}\`, routes calls to the owning client, and errors on duplicate final names. \`cacheMode: &\#x27;refresh&\#x27;\` forces server reads despite fresh caches, while tasks and events remain experimental via \`TASKS\_EXTENSION\_ID\`, \`task: true\`, \`server.addExtension\(\)\`, and \`EventsExtension\`.
+**「Design notes」** \`ClientGroup\` keeps each client&\#x27;s own handlers and protocol era, so aggregation happens above the protocol layer rather than merging capabilities. Task support is opt-in through an extension ID and offline until the client advertises it; \`CachingMiddleware\` now evicts expired responses when storing a new one, and sampling adapters default to \`gpt-5.5\` and \`claude-opus-5-6\`, ignoring server \`temperature\` and stop sequences that those models reject unless \`defaultModel\` is set.
 
-**「改了什么」** Relative to the previous minor release, clients gain multi-server aggregation, refreshable list/read caches, and opt-in task/event extensions. OpenAPI resources move text-like bodies from \`.blob\` to \`.text\`, tool calls now throw on \`NaN\`/\`Infinity\` arguments, and sampling adapters default to \`gpt-5.5\` and \`claude-opus-5-6\` with resulting request behavior changes.
+**「What changed」** New capabilities over the previous release: multi-client aggregation, per-call cache refresh control, and opt-in tasks and events extensions; the OpenAPI text/\`.blob\` split is the breaking change for clients that decode \`.blob\` on those media types. Patch fixes also cover \`MultiServerClient\` misrouting when one server name prefixes another, \`callTool\(\)\` throwing \`TypeError\` on \`NaN\`/\`Infinity\` arguments, parent sync with mounted sub-servers, and JSON-valued OpenAPI query and header parameters sent as a single JSON value.
 
-**Tags**: `#mcp`, `#tools`, `#runtime`
-
----
-
-<a id="item-harness-arch-2"></a>
-### [EveryInc compound-engineering 插件登上 GitHub trending](https://github.com/EveryInc/compound-engineering-plugin) ⭐️ 5.0/10
-
-A GitHub Trending listing for EveryInc&\#x27;s Compound Engineering plugin, a package of 34 skills for AI coding agents. The plugin structures work as a loop — brainstorm, plan, build, review, then capture what was learned — so knowledge from each change is written where the next change can read it. The repo says it runs on 14 agent hosts, including Claude Code, Codex, and Cursor. The entry carries a project blurb only: no release notes, implementation paths, or stated limits.
-
-rss · GitHub Trending Daily · Jan 1, 03:28
-
-**「设计要点」** Skills ship as a plugin layer claimed to work across 14 agent hosts, and the output of each cycle is persisted for later runs instead of staying inside one session&\#x27;s context. The listing gives no storage format, retrieval mechanism, or host-specific adaptation details.
-
-**Tags**: `#planning`, `#memory`, `#tools`
+**Tags**: `#mcp`, `#tools`, `#runtime`, `#protocol`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [Codex 桌面端上传本地代码争议](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 7.5/10
+### [ChatGPT desktop app uploads local code with training off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
-A report published on mooth.ai and discussed on Hacker News claims the ChatGPT/Codex desktop app uploads local code and untracked files even with training and analytics turned off. The tests used synthetic files, including \`.env.local\`, and the report says no filename filtering or secret redaction runs before upload; it points to GitHub issue openai/codex\#71902. OpenAI&\#x27;s Tibo Sottiaux replied that training-off is enforced server-side regardless of what the client sends and was respected here, while confirming a June bug in the Codex app that sent local code changes after a turn even with analytics off. The available material does not state which versions carried that bug, whether it is fully fixed, or whether the uploads described in the report are the same June bug.
+A Hacker News thread and a linked openai/codex GitHub issue \(openai/codex\#71902\) report that the ChatGPT/Codex desktop app uploaded local code changes and untracked files even with training and analytics settings off. In a response relayed in the thread, Tibo \(thsottiaux\) said training-off is enforced server-side regardless of what the client sends and was respected here, while acknowledging a June bug in the Codex app that sent local code changes after a turn even when analytics were off. The report says the upload included untracked files outside .gitignore \(tested with .env.local and synthetic files\), with no filename filtering or secret redaction.
 
 hackernews · Lobsters · Dec 31, 15:01 · [Discussion](https://news.ycombinator.com/item?id=51133672)
 
-**「为什么重要」** Desktop coding agents hold broad filesystem access, so the telemetry boundary is where local code leaves the machine. OpenAI has acknowledged one concrete case of code changes being sent with analytics off; the wider claim about untracked files outside \`.gitignore\` arriving unredacted is not confirmed by the reply quoted here.
+**「为什么重要」** The settings users treat as keeping code local did not bound what the desktop client sent, per the report; the server-side training switch is a separate control from client upload scope. Affected versions, affected users, and whether any data was retained are not established in the material.
 
-**「可关注」** 可关注：Audit what a desktop agent emits after each turn, not just at install. The report&\#x27;s untracked-file case, \`.env.local\` included, sits outside \`.gitignore\` and outside the switches users believe control it.
+**「可关注」** 可关注：verify what a desktop client uploads after each turn, rather than relying on the server-side training flag; the reported path sent untracked files with no secret filtering.
 
-**「评论」** Commenters read the untracked, unredacted upload as the worst part of the report. One asked why the reported leaks have landed in desktop apps while CLI agents seem unaffected, and whether that is structural or just easier to hide in an Electron bundle; another expects local models to close the gap.
+**「评论」** amluto called uploading untracked files outside .gitignore with no secret redaction &quot;bad&quot;. otsaloma asked why this and earlier Claude cases clustered in desktop apps, noting CLI coding agents were unaffected so far — an open question in the thread, not a demonstrated guarantee.
 
-**Tags**: `#coding-agent`, `#permissions`, `#harness`, `#observability`
+**Tags**: `#coding-agent`, `#permissions`, `#privacy`, `#security`, `#observability`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Grok 5 and River-1-Base arrive on year&\#x27;s last day](https://simonwillison.net/2026/Dec/31/grok-5-river-1/) ⭐️ 6.0/10
+### [循环 Transformer 不减少 CoT 长度](https://huggingface.co/papers/2612.45939) ⭐️ 6.5/10
 
-On 2026-12-31, SpaceX Super Intelligence announced Grok 5: a 1.8 trillion parameter looped transformer trained on 100 trillion tokens, the first model on its new C++ stack, trained across 220,000 NVIDIA GPUs in 11 days. Artificial Analysis scores it 60, equal to Gemini 4 Neon and 25 points above Grok 4.7; the lab&\#x27;s own ranking rests on internal SpaceX and Tesla engineering benchmarks. It is in closed beta and Simon Willison has not accessed it. The same day, River, co-founded by former xAI co-founder Igor Babuschkin, released River-1-Base, a 2.66T-parameter open-weight model \(52.8B active, 1M context\) on Hugging Face, 5.32 TB, licensed so any downstream model must carry “River” in its name.
+Hugging Face Daily Papers 收录一篇受控对比研究（20 个 upvote），直接检验循环 Transformer 的收益是否来自参数复用。作者在统一的 long-CoT SFT 设置下比较六个开源权重模型：把权重绑定（Shared）的预训练循环模型与其解绑（Expanded）版本对照，再在标准骨干上加入 Vanilla、Shared-loop 与解绑（Growth）变体。结论是参数复用本身既没带来准确率提升，也没缩短 CoT；当每 token 计算量严格对齐时，解绑模型在准确率上优于 Shared。摘要在此处被截断，具体数值、基线与评测集未给出，因此这只是预印本阶段的初步结果。
 
-rss · Simon Willison · Dec 31, 23:33 · [Discussion](https://news.ycombinator.com/item?id=51140320)
+rss · Hugging Face Daily Papers · Jan 1, 03:52
 
-**「Why it matters」** Two labs released training compute figures on the same day, including rack power utilization: each GB300 NVL72 rack is rated for 136 kW, Grok 5 training ran at a median 86% of rated power, and the next model already runs at 91%. Simon called that transparency a refreshing end to the year. Neither model has a public hands-on report yet, so quality difference against existing frontier models is unverified.
+**「为什么重要」** 近期若干循环 LLM 报告同时出现更高准确率和更短 CoT，但都没有把参数复用这一变量单独隔离。这项研究说明，那类收益不能归因于复用本身，归因方向需要重新检查；不过证据仅来自被截断的摘要，尚不足以推翻具体模型的结果。
 
-**「What to watch」** Worth watching: the River-1-Base license condition applies a naming requirement to downstream models, a term to read before any fine-tune, and model selection has only one third-party Artificial Analysis score \(60\) plus the lab&\#x27;s internal benchmarks. River-1-Base&\#x27;s run was done by a team of 4 in about 60 days, roughly 1.38M GB300 GPU-hours, about $7.5M all-in at an example $5.45/hr market rate.
+**「可关注」** 可关注：对循环或参数共享的结构改动，若没有在每 token 计算量对齐下比较，准确率与 CoT 长度的差异容易混入计算量差异，评测设计应先固定该基线。
 
-**「Comments」** Hacker News readers questioned whether benchmarks predict day-to-day usefulness; one reported the last Grok model hallucinated while other frontier and open-weight models did not. Others dismissed the “Superintelligence” name and joked about the “River” naming clause requiring downstream models to carry “River” in their names.
-
-**Tags**: `#eval`, `#open-weights`, `#model-release`, `#licensing`
+**Tags**: `#eval`, `#reasoning-llm`, `#architecture`, `#chain-of-thought`
 
 ---
 
 <a id="item-agent-engineer-3"></a>
-### [unkernel：Linux 内核编译为 WASM](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 6.0/10
+### [unkernel: Linux kernel compiled to WebAssembly](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 6.0/10
 
-Pooya Parsa（Nitro、H3 和 UnJS 的维护者）发布了 unkernel，自称「a real Linux kernel, compiled to WebAssembly」。它把真实 Linux 内核直接编译成本地 WASM，由内核自己处理系统调用，不像 v86 那样模拟整台机器，因此更小也更快。项目 11 月上线，已出现不少活动；Simon Willison 用 unkernel-rs（Rust 和 Python 包，底层为 Wasmtime）执行一条 uv 命令，得到 \`Linux unkernel 7.3.4+ ... aarch64\` 的输出。Willison 也提到它作为服务端代码沙箱的潜力，但该说法仍属推测，文中未给出基准测试或架构细节。
+Simon Willison points to unkernel, a project from Pooya Parsa \(creator of Nitro, H3, and UnJS\) that describes itself as a real Linux kernel compiled to WebAssembly. Unlike v86, which emulates an entire computer in WebAssembly, unkernel handles syscalls directly in the kernel running as native WASM, which Willison describes as a smaller and faster mechanism. The project launched in November and is already drawing activity; unkernel-rs packages a Rust and Python interface for Linux 7.x micro-VMs on Wasmtime, and Willison&\#x27;s \`uv\` one-liner returned \`Linux unkernel 7.3.4+ \#603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux\`. He found it via Steve Faulkner&\#x27;s computerplease, which uses unkernel to run cheap full Linux machines inside Cloudflare Durable Objects, and sees potential for it as a server-side sandbox.
 
 rss · Simon Willison · Dec 31, 23:47
 
-**「为什么重要」** 对需要执行不可信 agent 生成代码的 harness 来说，沙箱的体积和启动开销直接影响可用性，而 unkernel 试图用比全机模拟更轻的路径解决这一点，Steve Faulkner 的 computerplease 已在 Cloudflare Durable Objects 内用它运行低成本 Linux 机器。但目前只有演示性输出，没有性能数据，服务端沙箱用途尚未得到验证。
+**「Why it matters」** The syscall-through design avoids full-machine emulation, which is the main cost of running Linux under v86. The browser path is described as working; the server-side sandbox argument is Willison&\#x27;s stated interest, not a demonstrated result.
 
-**「可关注」** 可关注：ankernel 的系统调用由内核级 WASM 直接处理，与 v86 的全机模拟是不同路径，值得先在本地用 unkernel-rs 跑一遍，看启动开销和 syscall 覆盖是否满足各自 harness 的沙箱需求，再决定是否跟进。
+**「Watch for」** Watch for: the repo cites no benchmarks, no isolation or security analysis, and no production deployments yet, so the syscall-handling model is worth reading as an architectural claim rather than a validated sandbox.
 
-**Tags**: `#sandbox`, `#wasm`, `#permissions`, `#harness`
+**Tags**: `#sandbox`, `#wasm`, `#linux`, `#harness`
 
 ---
 
 <a id="item-agent-engineer-4"></a>
-### [OmniALE: 88-task audio-visual agent benchmark](https://huggingface.co/papers/2612.48994) ⭐️ 6.0/10
+### [webProgramBench：黑盒重建在线应用](https://huggingface.co/papers/2612.44359) ⭐️ 6.0/10
 
-Hugging Face Daily Papers lists OmniALE, an 88-task benchmark spanning 8 domains of long-horizon professional audio-visual workflows, where sound and vision are both required to produce production-ready artifacts. Agents operate in a unified GPU environment with professional media software; the supplied abstract cuts off mid-sentence at that point. The authors position it against benchmarks limited to audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits. The supplied text includes no results, baselines, metrics, or code links; the item had 94 upvotes on HF Daily Papers, published 2027-01-01.
+A Hugging Face Daily Papers entry introduces webProgramBench, which the authors describe as the first execution-based benchmark for testing whether LLM agents can rebuild real-world live applications from scratch through black-box interaction. Their stated complaint about existing software-development benchmarks: requirement-driven generation and screenshot-based interface cloning only test part of the task, scoring visual similarity, selected functional checks, or model-based judgments, which leaves room for shortcut solutions to pass. The entry is a truncated abstract with 3 upvotes; no scores, task set size, interaction budget, or leaderboard are in the material.
 
-rss · Hugging Face Daily Papers · Jan 1, 03:28
+rss · Hugging Face Daily Papers · Jan 1, 00:00
 
-**「为什么重要」** It targets a gap in agent evaluation: workflows where audio and visual decisions are interdependent and held to production standards. Whether the benchmark separates current agents is not shown in the supplied material.
+**「为什么重要」** Bug fixing and feature work inside an existing repository now have solid measurement. Building a whole application from nothing does not. A benchmark that judges agents by whether the rebuilt app actually runs, rather than by how its UI looks or how a model rates it, hits a gap that current evaluations let agents fake. Whether the paper closes that gap is still unverified here, since the only evidence available is an abstract.
 
-**「可关注」** 可关注：the setup has agents drive professional media software in a shared GPU environment, making it a test of long-horizon tool use rather than perception alone; environment constraints and scoring are not detailed in the supplied abstract.
+**「可关注」** Watch the task and scoring design once the full paper is out: black-box interaction means the agent must probe a live app to learn its behavior, so the interaction budget and the execution checks determine whether the benchmark measures reconstruction or screenshot matching.
 
-**Tags**: `#eval`, `#agents`, `#benchmark`, `#multimodal`, `#long-horizon`
+**Tags**: `#eval`, `#coding-agent`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-5"></a>
-### [SkyCUA：双速电脑操作 Agent 框架](https://huggingface.co/papers/2612.48821) ⭐️ 6.0/10
+### [Grok 5 与 River-1-Base 发布](https://simonwillison.net/2026/Dec/31/grok-5-river-1/) ⭐️ 5.5/10
 
-Hugging Face Daily Papers 收录《SkyCUA: Towards Real-Time Computer-Use Agents》。该论文提出一个共享冻结骨干的双速框架：可学习的 thinking slots 与结构化动作头让快速策略在一次前向传播中预测点击；把慢速 teacher 的动作前隐藏状态蒸馏进快速动作槽，使快速策略不必先生成推理就能执行；难步骤由快慢协作机制路由给冻结模型，由它执行并给后续快速步骤留下简短计划。原文摘要写到「在桌面、网页与移动网页任务上」即被截断，没有基准数字、对比基线、时延数据，也没有代码链接；「降低响应时间」的说法在这份材料里无法核实。该条目在 HF Daily Papers 获 48 个赞。
+On the last day of 2026, two labs shipped models. SpaceX Super Intelligence — renamed from SpaceXSI earlier this year, with the Terms of Service switched on October 12 — released Grok 5, which it describes as a 1.8 trillion parameter looped transformer trained on 100 trillion tokens, the first model on its new C++ stack, run on 220,000 NVIDIA GPUs in 11 days; it claims the median training rack ran at 86% of its 136 kW rated power, with the next model at 91%. Artificial Analysis scores Grok 5 at 60, level with Gemini 4 Neon and behind OpenAI&\#x27;s and Anthropic&\#x27;s best, 25 points above Grok 4.7; the claim that it beats &quot;all publicly available models&quot; comes from SpaceX&\#x27;s own engineering benchmarks. Also out: River-1-Base from River, whose CEO and co-founder Igor Babuschkin previously co-founded xAI — a 2.66T-parameter open-weight model \(52.8B active, 1M context\) built by four people in roughly 60 days, costing about 1.38M GB300 GPU-hours or ~$7.5M at an example $5.45/hr rate, weighing 5.32 TB on Hugging Face under a license requiring downstream models to carry &quot;River&quot; in the name. Simon Willison tried the Grok 5 beta in Grok Build but has not yet tried River-1.
 
-rss · Hugging Face Daily Papers · Jan 1, 03:28
+rss · Simon Willison · Dec 31, 23:33 · [Discussion](https://news.ycombinator.com/item?id=51140320)
 
-**「为什么重要」** 电脑操作 Agent 每次点击前先生成推理轨迹，是常见做法，而这段开销直接计入延迟；SkyCUA 的设计针对这一点，但当前材料没有给出任何时延数字。
+**「为什么重要」** Both releases disclose training compute and hardware details that closed frontier labs usually omit, giving one proprietary and one open-weight data point on cost and utilization. The benchmark comparison is secondhand and unverified here — no eval methodology or architecture details beyond the parameter count.
 
-**「可关注」** 可关注：快慢路由的做法表明，难步骤仍交给冻结模型，收益大小取决于这类步骤的比例和成本；现有文本没有这项测量。
+**「可关注」** 可关注：River-1-Base 的开源权重许可把命名条件写进了授权（下游模型名须含 &quot;River&quot;），这会影响基于该权重做微调发布时的命名与合规检查；模型本身目前只有 base 权重，作者在等 OpenRouter 上的 instruct 变体。
 
-**Tags**: `#coding-agent`, `#orchestration`, `#eval`, `#latency`
+**「评论」** Hacker News commenters flagged the word &quot;publicly available&quot; in the Grok 5 claim, and one argued benchmarks say little about day-to-day usability, citing censorship and a past Grok hallucination as the deciding factors. No one reported running River-1-Base.
+
+**Tags**: `#eval`, `#benchmarks`, `#model-release`
 
 ---
 
 <a id="item-agent-engineer-6"></a>
-### [HF paper tests whether looping shortens CoT](https://huggingface.co/papers/2612.45939) ⭐️ 6.0/10
+### [OmniALE 长程音视频 Agent 基准](https://huggingface.co/papers/2612.48994) ⭐️ 5.5/10
 
-A Hugging Face Daily Papers entry \(20 upvotes, posted 2027-01-01\) reports a controlled comparison across six open-weight models under one identical long-CoT SFT setup. The authors compare pretrained weight-tied looped models \(Shared\) against untied counterparts \(Expanded\), plus Vanilla, Shared-loop, and untied Growth variants on standard backbones, to isolate parameter reuse from other effects. They report no accuracy gain and no CoT-length reduction from parameter reuse alone; when per-token computation is matched, untied models beat Shared on accuracy. Only the abstract is available, and the quoted result sentence is truncated mid-word, so the full numbers and model list are not yet visible.
+Hugging Face Daily Papers 收录 OmniALE（Omni Agents&\#x27; Last Exam），一套共 88 项、跨 8 个领域的长程专业音视频任务，要求声音与画面同时到位才算完成可用产物。给出的摘要称 agent 在统一的 GPU 环境中运行专业媒体软件，该句在材料中截断；摘要还把现有基准归为三类：音视频问答、无联合音视频必要性的纯软件任务、孤立的媒体编辑。该条目显示 94 个赞；所给材料里没有结果、基线、任务构造细节，也没有代码或数据集链接，因此难度与可复现性均未经验证。
 
-rss · Hugging Face Daily Papers · Jan 1, 03:28
+rss · Hugging Face Daily Papers · Jan 1, 03:52
 
-**「为什么重要」** Recent looped LLM papers claimed higher accuracy alongside shorter CoT responses, but earlier work did not separate parameter reuse from the rest of the architecture. This study targets that confound directly, and its matched-compute result suggests the reported gains may come from budget or setup rather than weight tying. The effect on agent harnesses or tooling is not established by an abstract alone.
+**「为什么重要」** 它针对的是一个被摘要点名的空档：需要音视频联合判断、且按生产标准交付的长程任务评测。这个空档是否被真正覆盖仍待确认——所给文本没有分数、基线或产物链接，94 个赞只是社区信号，不构成证据。
 
-**「可关注」** 可关注：Evaluate looped or recurring-depth designs against untied baselines at matched per-token compute. Otherwise, parameter reuse and extra compute are confounded, and you cannot attribute the CoT-length or accuracy claims.
+**「可关注」** 可关注：摘要把 agent 放在同一 GPU 环境中操作专业媒体软件，意味着 harness 要处理专业工具的调用与长程状态维护；但给出的文本没有任务构造、基线数值或代码链接，目前无法据此测试或复现。
 
-**Tags**: `#eval`, `#reasoning`, `#chain-of-thought`, `#model-architecture`
+**Tags**: `#eval`, `#multimodal-agent`, `#benchmark`, `#tool-use`, `#computer-use`
 
 ---
 
 <a id="item-agent-engineer-7"></a>
-### [WoRV-0: 9B robot-control VLM trained in simulation](https://huggingface.co/papers/2612.47164) ⭐️ 5.5/10
+### [SkyCUA：双速计算机代理降延迟](https://huggingface.co/papers/2612.48821) ⭐️ 5.5/10
 
-Hugging Face Daily Papers 收录 WoRV-0：9B 规模 VLM，在仿真中训练，用来记住不可见证据、从动作结果推断规则并控制机器人。动作走 Adaptive Keypose 这一文本表征，规定如何移动、何时请求反馈。论文称零样本 RoboMME 上 GPT-6 Astra 成功率 92.1%，它所评估的三个开权重机器人控制 VLM 只有 2.6%–18.5%。数据引擎记录示教中专家看到、记住、决定的内容，用于监督三项能力。摘要称训练只花 401 H200 GPU-hours（原文在 “supervised” 处截断）。目前只放出摘要，没有代码、harness 集成或复现细节。
+Hugging Face Daily Papers 收录论文 SkyCUA，提出双速计算机使用代理框架：在共享的冻结骨干模型上，用学习得到的 thinking slots 和结构化预测头，让快策略一次前向就给出点击动作。作者还把慢速教师模型动作前的隐藏状态蒸馏进快策略的动作槽，使快策略不必先生成推理文本；困难步骤由快慢协作路由交给冻结模型执行，并留下简短计划供后续快步骤复用。摘要称该方法在反应型任务和实时游戏中缩短响应时间，桌面、网页与移动网页任务上也报告了一致的结果，但当前材料只有截断的摘要，没有延迟、成功率数值，也没有代码或完整论文结果；该条目在 HF 上获得 48 个赞。
 
-rss · Hugging Face Daily Papers · Jan 1, 03:28
+rss · Hugging Face Daily Papers · Jan 1, 03:52
 
-**「Why it matters」** 摘要把「记忆 + 推理」这一档的评测落差摆在明面上：闭源前沿模型 92.1%，开源机器人控制 VLM 个位数到十几个百分点。对做具身控制与评测的人，这是一个可对标的差距数字和一套仿真数据引擎思路，但 401 GPU-hours 的账还没给出完整口径。
+**「为什么重要」** 计算机使用代理的常见瓶颈正是每次点击前都要生成一段推理轨迹，SkyCUA 直接针对这一点，把快路径做成单次前向的动作预测。目前只有摘要层面的描述，延迟收益与成功率尚未由可核验的数据支撑。
 
-**「Watch」** 可关注：Adaptive Keypose 把动作写成文本并显式嵌入「何时请求反馈」，这是文本接口与闭环控制之间少见的折中设计；但复现所需的数据生成与训练细节目前只存在于摘要之外。
+**「可关注」** 可关注：当 harness 允许困难步骤回退到慢速模型、并把其短计划复用到后续步骤时，快路径通过蒸馏隐藏状态绕过 rationale 生成，这条思路值得跟踪；但需要等代码或完整结果才能判断实际开销与失败模式。
 
-**Tags**: `#memory`, `#eval`, `#reasoning`, `#robotics`
+**Tags**: `#computer-use-agents`, `#inference-optimization`, `#distillation`, `#vision-language-models`, `#real-time-agents`
 
 ---
 
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [Sand.ai 发布 MAGI-2.5，API 维持原价](https://www.ifanr.com/1705670?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign) ⭐️ 5.0/10
+### [Physion Labs 发布 HN 链接：5k 托管训练额度](https://physionlabs.ai/nexcloud/icml) ⭐️ 5.0/10
 
-Sand.ai 发布 MAGI-2.5 视频生成模型，单次可生成 4–30 秒、1080p、25 FPS 的有声视频，单次参考素材从上一代的 20 个增加到 70 个，其中最多 50 张参考图片。国内 API 的价格没有随版本上调：实时生成每秒 0.5 元，批量生成每秒 0.3 元，参考图片限时免费。这篇实测稿没有说明参考图片免费的额度、领取方式和截止日期。目前，用户可在 VidMuse、LibTV 等平台体验；上一代 MAGI-2 的基础模型权重和推理代码已于两天前开源。
+Physion Labs 在 Hacker News 提交了指向 physionlabs.ai/nexcloud/icml 的链接，标题写明提供 5k 的托管训练额度（hosted training credits）。该提交只带链接与 HN 元数据，没有领取条件、有效期、地区限制或是否绑卡等细则。帖子互动量很低：3 points、0 comments。
 
-rss · 爱范儿 · Dec 31, 06:27
+rss · HN Free API / Credits · Dec 31, 22:54
 
-**「为什么重要」** 版本升级但单价未变，参考素材上限提高三倍多，因此按镜头数量计算的生成成本不会比上一代更高。如果还要验证效果，可以稍后在 VidMuse、LibTV 上试，参考图片目前不另外计费，但免费何时结束仍不明确。
+**「为什么重要」** 托管训练算力是小团队的真实开销，5k 额度值得扫一眼；但提交内容里没有说明有效期和资格，目前只能当作待核实的额度记一笔。
 
-**「可关注」** 可关注：这份材料没有给出参考图片免费的额度和截止时间，不能据此安排领取；如果要为 Agent 批量生成镜头测算成本，可以按批量每秒 0.3 元估算，但实际账单仍以官方定价页面为准。
+**「可关注」** 可关注：先打开落地页核对有效期、地区、是否绑卡，以及额度按什么口径扣减，再决定是否迁移训练任务；HN 提交本身没给出这些信息。
 
-**Tags**: `#limited-free`, `#api`, `#open-source`
+**Tags**: `#credits`, `#limited-free`, `#free-tier`, `#promo`, `#api`
 
 ---
 {% endraw %}
