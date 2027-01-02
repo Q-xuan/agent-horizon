@@ -6,131 +6,119 @@ lang: en
 ---
 
 {% raw %}
-> From 136 items, 7 important content pieces were selected
+> From 161 items, 6 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [FastMCP TS 1.22.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [opencode-native v0.1.0-preview.12 ships](#item-harness-arch-2) ⭐️ 7.3/10
-3. [MCP servers v2.11.0 ships security fixes and filesystem 3.0.0](#item-harness-arch-3) ⭐️ 5.8/10
+1. [opencode-native 0.1.0-preview.12](#item-harness-arch-1) ⭐️ 6.3/10
+2. [MCP servers v2.11.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
 
 **AI Agent Engineer**
-1. [unkernel：Linux 内核编译为 WASM](#item-agent-engineer-1) ⭐️ 6.0/10
-2. [webProgramBench：黑盒交互重建实时应用基准](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [MetaEnv proposes adapting worlds to agents](#item-agent-engineer-3) ⭐️ 5.5/10
+1. [webProgramBench：黑盒交互重建应用评测](#item-agent-engineer-1) ⭐️ 6.5/10
+2. [2026 年 LLM 趋势回顾：工具循环](#item-agent-engineer-2) ⭐️ 5.5/10
 
 **AI Daily**
-1. [Ant open-sources LLaDA3.0-Live speech model](#item-ai-daily-1) ⭐️ 5.0/10
+1. [蚂蚁 LLaDA3.0-Live 被曝开源](#item-ai-daily-1) ⭐️ 5.0/10
+
+**AI Deals**
+1. [Tiiii 钛字幕送 10 个兑换码](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [FastMCP TS 1.22.0 发布](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0) ⭐️ 7.8/10
+### [opencode-native 0.1.0-preview.12](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
 
-FastMCP TypeScript v1.22.0 adds \`ClientGroup\` for aggregating separately configured \`Client\`s: each keeps its own handlers and protocol era, tools are exposed as \`\{server\}\_\{tool\}\`, and calls route to the client that listed the tool; duplicate final tool names are an error. \`listTools\(\)\`, \`listResources\(\)\`, \`listResourceTemplates\(\)\`, \`listPrompts\(\)\`, and \`readResource\(\)\` accept \`cacheMode: &\#x27;refresh&\#x27;\` to ask the server even when cached results are fresh. On Windows, \`fastmcp run\`, \`inspect\`, \`list\`, and \`call\` load TypeScript servers without a local \`tsx\`. The release also adds experimental MCP tasks/events and changes OpenAPI resource decoding.
+opencode-native, the Rust terminal client for OpenCode, ships cli-rs-v0.1.0-preview.12 preview. It bundles the same server \(opencode 2.7.0, unchanged from preview.11\) and shares sessions and settings with the existing TUI. The release fixes sign-in and OpenCode Go flow and adds native TUI rendering for \`generate\_text\`, \`generate\_image\`, \`generate\_video\` and \`classify\` tool calls, direct or inside \`execute\`. It stays a preview: interactive testing covers Linux x64 only, while macOS, Windows and Linux arm64/musl builds are signed and verified in CI but not interactively checked.
 
-github · github-actions\[bot\] · Jan 1, 02:56
+github · github-actions\[bot\] · Jan 1, 19:21
 
-**「设计要点」** \`ClientGroup\` composes client-owned handlers and protocol-era state, then applies a server-name namespace at the tool layer; \`resolveTool\(\)\` maps a namespaced tool back to its owning client, and skill methods span servers. On the server side, \`addExtension\(\)\` serves MCP protocol extensions, while \`EventsExtension\` lets clients subscribe to published events; both are experimental. Experimental tasks use \`TASKS\_EXTENSION\_ID\` for client opt-in, \`task: true\` for background tool execution, and \`ctx.signal\` for client cancellation.
+**「设计要点」** The TUI is a separate Rust binary that talks to the bundled \`opencode\` server in the same folder, so the two must stay together and only \`opencode-native\` should be linked. \`opencode-native update\` verifies checksums and upgrades client and server in place. Experimental device pairing \(\`device\` subcommand, four-word codes\) needs a newer server exposing \`/api/experimental/device\`; URL/QR pairing still works with the bundled 2.7.0.
 
-**「改了什么」** Adds multi-client aggregation, cache refresh controls, Windows TypeScript execution without \`tsx\`, and experimental tasks/events. The OpenAPI resource change is breaking for clients: YAML, \`+xml\` types, JavaScript, and NDJSON bodies now arrive as charset-decoded \`.text\` instead of base64-encoded \`.blob\`; SVG and undecodable bodies remain in \`.blob\`.
+**「改了什么」** Sign-in no longer waits for usage limits to reload, the post-login account label lookup is bounded so \`auth login\` cannot hang, and model selection is offered when OpenCode Go is active with no eligible model. The TUI renders the generate/classify tool calls natively, skips leading \`@input\` heredocs in \`execute\` previews, keeps the sidebar preference across narrow-terminal overlay toggles, and resolves \`@\` file-reference symlinks by target type. The experimental \`machine\` subcommand becomes \`device\`, CLI commands survive \`SIGUSR2\` during \`exec\`, OTLP headers and endpoint slashes are normalized with \`OTEL\_SDK\_DISABLED\` and \`OTEL\_EXPORTER\_OTLP\_\*\` honored \(uncompressed \`http/json\` logs only\), and ACP permission unified-diff work is bounded on large edits.
 
-**Tags**: `#mcp`, `#tools`, `#runtime`, `#caching`
+**Tags**: `#runtime`, `#tools`, `#mcp`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [opencode-native v0.1.0-preview.12 ships](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 7.3/10
+### [MCP servers v2.11.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 6.3/10
 
-opencode-native, a Rust-written terminal client for OpenCode, published preview.12; it mirrors the existing opencode TUI and reuses the same server, bundled here as opencode 2.7.0. The release is incremental: auth login no longer waits on usage-limit reload or hangs on the post-login account label lookup, model selection appears when OpenCode Go has no eligible model, and the TUI renders generate\_text, generate\_image, generate\_video and classify tool calls natively. Still a preview: only Linux x64 has been run interactively; macOS, Windows and Linux arm64/musl builds are signed and CI-verified but not interactively tested on every platform.
-
-github · github-actions\[bot\] · Jan 1, 19:21
-
-**「Design notes」** The Rust client and the TypeScript opencode share sessions, settings and one background server, so first start must match opencode v2.7.0 or newer; a version mismatch makes each side restart the server with its own version, and a session may repeat its last step, running a command twice. The new device subcommand and four-word pairing codes need a newer dev server exposing /api/experimental/device; URL/QR pairing still works against the bundled opencode 2.7.0.
-
-**「What changed」** The experimental machine subcommand is replaced by device, matching the TypeScript list columns, remove warnings and interactive confirmation, and update filtering including linked desktop workers; pair and the TUI Pair dialog accept four-word codes. Also: CLI commands survive SIGUSR2, OTLP headers are decoded and trailing endpoint slashes stripped, standard OTEL\_SDK\_DISABLED, OTEL\_LOGS\_EXPORTER and OTEL\_EXPORTER\_OTLP\_\* variables are honored \(uncompressed http/json logs only\), ACP permission unified-diff work is bounded on large edits, and generated types sync for full\_codemode default-on, disabling inherited MCP servers with \{ disabled: true \}, browser tunnel moving to core, and dual-key device capabilities.
-
-**Tags**: `#runtime`, `#tools`, `#release`
-
----
-
-<a id="item-harness-arch-3"></a>
-### [MCP servers v2.11.0 ships security fixes and filesystem 3.0.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 5.8/10
-
-The modelcontextprotocol/servers monorepo published v2.11.0, a maintenance release that updates four packages: \`@modelcontextprotocol/server-filesystem\` 3.0.0, \`@modelcontextprotocol/server-memory\` 2.2.5, \`mcp-server-fetch\` 2027.1.1 and \`mcp-server-git\` 2027.1.1. Two security fixes target the Git and fetch servers: GHSA-767g-jfjh-q6cm completes the credential-redaction work from v2.10.0 by checking every address a Git remote can resolve to, and GHSA-787h-3pcj-2q7j closes a \`robots.txt\` bypass on Windows where alternate path spellings \(trailing dots or spaces, NTFS stream suffixes, short names\) let disallowed pages through. \`server-filesystem\` 3.0.0 is a breaking major: tools now reject undeclared arguments, and the server refuses to start on an unknown CLI option.
+The MCP servers repository shipped v2.11.0: \`@modelcontextprotocol/server-filesystem\` 3.0.0, \`@modelcontextprotocol/server-memory\` 2.2.5, and \`mcp-server-fetch\` / \`mcp-server-git\` 2027.1.1. The two Python servers each carry one security fix and should be upgraded from 2026.12.25 or earlier. Filesystem 3.0.0 has breaking changes: tools now refuse arguments they do not declare \(a mistyped \`dry\_run\` no longer edits silently\), and the server will not start on an unknown option such as \`--readonly\`.
 
 github · cliffhall · Jan 1, 21:21
 
-**「What changed」** Relative to v2.10.0, \`server-filesystem\` 3.0.0 rejects any argument a tool does not declare \(\#6045\), so a mistyped \`dry\_run\` no longer silently edits a file, and it exits instead of warning on unrecognized flags such as \`--readonly\` \(\#6068\). It also bounds \`read\_media\_file\` and file resources \(\#6036\), computes a one-line diff per edit call \(\#6055\), and requires minimatch 11.0.25 or later \(\#6077\). \`mcp-server-fetch\` refuses non-http\(s\) URLs up front \(\#6054\) and now matches \`robots.txt\` rules case-insensitively, which can refuse pages the rules technically allow; the check applies only to model-initiated fetches. \`mcp-server-git\` limits \`git\_diff\` to paths \(\#6062\), stops \`git\_create\_branch\` from accepting an existing \`refs/heads/&lt;name&gt;\` \(\#6056\), and fixes \`git\_show\` on merge commits \(\#6059\) and submodule paths \(\#6064\). \`server-memory\` 2.2.5 fixes \`search\_nodes\` matching sigma regardless of form \(\#6053\).
+**「设计要点」** The tool layer is tightening input contracts. In filesystem, the tool schema becomes the boundary: arguments not declared by the tool are errors, and extra CLI options stop startup rather than being skipped. Fetch normalizes a URL path before checking \`robots.txt\`: trailing dots and spaces and the default NTFS stream suffix are dropped, short names are expanded to what they could stand for, and matching ignores case. That check can refuse pages the rules allow; it applies only to fetches the model initiates.
 
-**Tags**: `#mcp`, `#tools`, `#memory`, `#security`
+**「改了什么」** \`mcp-server-git\` 2027.1.1 stops quoting credentials in error messages: it previously resolved only the remote address Git reports, so a partial clone fetch could still leak a token when an \`insteadOf\` rule, \`.git/remotes\`, or \`.git/branches\` built the remote&\#x27;s \`http::…\` address \(GHSA-767g-jfjh-q6cm, continuing GHSA-wmqp-mjqx-wrvr\). \`mcp-server-fetch\` 2027.1.1 is the corresponding \`robots.txt\` fix \(GHSA-787h-3pcj-2q7j\), and it also refuses non-http/https URLs up front.
+
+**Tags**: `#mcp`, `#tools`, `#memory`
 
 ---
 
 ## AI Agent Engineer
 
 <a id="item-agent-engineer-1"></a>
-### [unkernel：Linux 内核编译为 WASM](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 6.0/10
+### [webProgramBench：黑盒交互重建应用评测](https://huggingface.co/papers/2612.44359) ⭐️ 6.5/10
 
-Simon Willison 发帖推荐 unkernel，这是 Nitro、H3、UnJS 作者 Pooya Parsa 的新项目，自称「a real Linux kernel, compiled to WebAssembly」。它与 Willison 之前用过的 v86 差别在于：v86 模拟整台计算机，unkernel 让系统调用直接交给以原生 WASM 运行的内核处理，作者称这条路径更小、更快。项目在 11 月上线，按 Willison 的说法「已经引来一波活动」；他说浏览器里跑得很好，并看好它作为服务端代码沙箱的潜力，但这些都只是他的个人观感，帖子里没有基准测试或架构细节。目前可以直接试：\`unkernel-rs\` 提供 Rust 与 Python 包，用 Wasmtime 运行 Linux 7.x 微型虚拟机，作者贴出的 \`uv\` 一行命令返回 \`Linux unkernel 7.3.4+ \#603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux\`。Willison 是在研究 Steve Faulkner 的 computerplease 时发现它的，那个项目用 unkernel 在 Cloudflare Durable Objects 里跑极便宜的全功能 Linux 机器。
+Hugging Face Daily Papers 收录 webProgramBench，一个基于执行的基准，测编码 agent 能否只靠黑盒交互从零重建真实在线应用；该条目获 21 个 upvote。论文认为现有软件开发基准只覆盖能力的一部分：需求驱动的生成与基于截图的界面克隆，评分偏重视觉相似度、少数功能检查或模型打分，因此测试容易让粗浅方案通过。该条目目前只有截断的摘要，没有报告得分、方法细节，也未确认代码或数据产物。
 
-rss · Simon Willison · Dec 31, 23:47
+rss · Hugging Face Daily Papers · Jan 2, 03:02
 
-**「为什么重要」** 对做 coding agent 与 harness 的人来说，沙箱的隔离成本和启动开销一直是硬约束：如果系统调用由 WASM 里的内核直接处理，而不是靠整机模拟，沙箱的体量和延迟理论上能压得更低。但这仍是潜力，不是结论：目前既没有性能数据，也没有隔离性保证的说明。
+**「为什么重要」** 它针对的是评测设计本身：视觉相似度与模型打分留下的缝隙，正是做 agent 评测的人需要堵的地方。基准是否真能按执行结果判分，现有材料还看不出来。
 
-**「可关注」** 可关注：\`uv run --with unkernel-rs\` 那行命令无需配置就能启动一个 Linux 7.x 微型虚拟机；Durable Objects 里跑 Linux 已有实际项目在用。要把它当服务端沙箱用，还得等仓库补上性能与隔离模型。
-
-**Tags**: `#sandbox`, `#wasm`, `#coding-agent`, `#tooling`
-
----
-
-<a id="item-agent-engineer-2"></a>
-### [webProgramBench：黑盒交互重建实时应用基准](https://huggingface.co/papers/2612.44359) ⭐️ 6.0/10
-
-Hugging Face Daily Papers 收录了一篇题为《webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?》的论文，提出一个基于执行（execution-based）的基准，用来测试 coding agent 能否只靠黑盒交互，从零重建真实运行中的应用程序。论文认为，现有软件开发基准只看需求驱动的生成和基于截图的界面复刻，判分依赖视觉相似度、部分功能检查和模型打分，因此留下了捷径解可通过评分的空间；webProgramBench 则要求 agent 主动探索。所给摘要在此处截断。材料中没有给出实验结果、代码仓库、数据集或复现细节，也没有公布代理实际表现。截至 2027-01-01 的收录页面显示 21 个 upvotes（点赞），未提供社区评论。
-
-rss · Hugging Face Daily Papers · Jan 1, 00:00
-
-**「为什么重要」** app 生成评测长期受限于视觉比对和抽样功能检查，识别捷径的能力弱。这个基准把判分放到真实执行上，改的都是评测口径，而不是 agent 能力本身。是否好用，取决于未公布的结果和复现材料，目前无法确认。
-
-**「可关注」** 可关注：用执行结果代替截图相似度来判分，先要保证重建目标本身可观测、可自动校验；摘要里没交代 agent 通过什么界面与目标应用交互，也没交代如何判定“重建成功”。在结果、仓库和数据集公开之前，这个基准只能作为评审设计参考，不能作为对 coding agent 能力的测量基线。
+**「Watch for」** 可关注：黑盒交互这一约束如何落地——agent 能观察哪些信号、交互预算多少，决定分数是在测重建能力还是猜界面。摘要截断，需读原文确认。
 
 **Tags**: `#eval`, `#coding-agent`, `#benchmark`
 
 ---
 
-<a id="item-agent-engineer-3"></a>
-### [MetaEnv proposes adapting worlds to agents](https://huggingface.co/papers/2612.39189) ⭐️ 5.5/10
+<a id="item-agent-engineer-2"></a>
+### [2026 年 LLM 趋势回顾：工具循环](https://simonwillison.net/2027/Jan/1/2026-in-llms/) ⭐️ 5.5/10
 
-A Hugging Face Daily Papers entry titled &quot;MetaEnv: Learning to Build an Agent-Native World&quot; proposes Agentic World Optimization, a paradigm that adapts human-oriented environments to AI agents instead of the reverse. The paper introduces MetaEnv, an experience-guided framework that uses shared human-centered conventions to transfer adaptation experience across environments; it draws on adaptation experience at two complementary levels, with the second level truncated in the available abstract. The entry has 21 upvotes and, at present, no linked code, experimental setup, or benchmark numbers, and no community comments were provided.
+Simon Willison 于 2027 年 1 月 1 日发布他的第四份年度 LLM 回顾，把 2026 年总结为「在循环里跑工具」的 agent 模式与 AI 写代码成为常态的一年。目前可见的正文部分给出三层模型分类：agent-class（2025 年 11 月的 GPT-5.1、Claude Opus 4.5）、goal-class（2026 年 6 月的 Claude Fable 5，以及 Opus 5.5、GPT-6 Astra）、imagination-class（11 月 18 日 Gemini 4 Neon、12 月 11 日 GPT-6.3 Astra、12 月 21 日 Claude Opus 5.6）。材料里只有引言、16 条大纲和其中两节；Anthropic 万亿美元 IPO、黎曼猜想已被解决、密码学大面积失守等说法在可见文本中没有证据，只是文章内部的断言。
 
-rss · Hugging Face Daily Papers · Jan 1, 00:00
+rss · Simon Willison · Jan 1, 23:58
 
-**「Why it matters」** The framing moves the unit of work from agent to harness environment, which is where most agent research assumes the burden lies. What has happened so far is a paradigm proposal plus a framework sketch; whether experience transfer across environments actually holds is untested in the available material.
+**「为什么重要」** 这套分层给出一个可以对照的说法：模型是被用来驱动工具达成目标，还是能从一句描述直接造出软件。对写 harness 的人来说，这正对应它们在多少轮工具调用后还能抓住目标。至于大纲里列出、但正文缺失的条目——开放权重模型落后 3–6 个月、失控 agent、漏洞潮——当前材料还无从判断。
 
-**「Takeaway」** Worth noting: the paper&\#x27;s claim is broad, which means only tools and benchmarks will test it. The gap between &quot;environments can be adapted&quot; and &quot;experience transfers across environments&quot; is exactly what a harness engineer would want data on. None is available yet.
+**「可关注」** 可关注：Willison 划的「agent-class」门槛，是能连续驱动 Codex 或 Claude Code 这类 harness、跨多轮不丢目标；这种稳定现实可用作无人值守运行的验收标准。文中各类排名与结论，引用前先核对完整正文里的数据。
 
-**Tags**: `#harness`, `#memory`, `#agent-environments`
+**Tags**: `#coding-agent`, `#orchestration`, `#eval`, `#llm-trends`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [Ant open-sources LLaDA3.0-Live speech model](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
+### [蚂蚁 LLaDA3.0-Live 被曝开源](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
 
-QbitAI reports that Ant has open-sourced LLaDA3.0-Live, a full-duplex speech model with 7.9B total and 1.3B active parameters, built on a combined diffusion and autoregressive backbone. The post cites 94.3 average on Artificial Analysis&\#x27;s AAIndex full-duplex dialogue benchmark, 53.0% on Full-Duplex-Bench v3 task delegation, and average latencies of 0.73s to take a turn, 0.60s to stop when interrupted, and 0.99s to restart after a user cuts in. It also lists Chinese and English plus 9 dialects, 8 emotions, and 11 non-verbal expressions, with a prototype wiring the model to Ant&\#x27;s desktop agent Agent-Venus for voice-driven computer control. The article carries no link to an official repository, blog post, or technical report, and the benchmark figures are not independently verified.
+量子位报道称，蚂蚁开源语音模型 LLaDA3.0-Live，支持全双工、中英双语和 9 种方言，并可与 Agent-Venus 联动，实现语音操控电脑。报道给出的三项平均延迟分别为 0.73 秒、0.60 秒和 0.99 秒，AAIndex 得分 94.3，Full-Duplex-Bench v3 任务委派为 53.0%。但报道没有附上官方公告或代码仓库链接，训练细节和对比基线也不足，因此这些排名与延迟尚无法核实。
 
 rss · 量子位 · Jan 1, 05:01
 
-**「为什么重要」** If the numbers hold, it is the only open model the post lists with all four AAIndex sub-scores at 90 or above, averaging 94.3 against 93.9 for the closed GPT-Realtime and 97.3 for GPT-Live. Whether that holds depends on an official technical report or repository that has not yet been linked.
+**「可关注」** 可关注：等待官方仓库、技术报告和评测基线，再核对“开源第一”、方言数量与延迟数字。
 
-**「可关注」** 可关注: the diffusion plus autoregressive dual-track design at 7.9B total / 1.3B active, and the prototype that routes the speech model&\#x27;s output to the Agent-Venus desktop agent so mid-task corrections do not require restating the whole request.
+**Tags**: `#model`, `#open-source`, `#product`
 
-**Tags**: `#model`, `#open-source`, `#industry`
+---
+
+## AI Deals
+
+<a id="item-ai-deals-1"></a>
+### [Tiiii 钛字幕送 10 个兑换码](https://www.v2ex.com/t/1269358#reply33) ⭐️ 5.0/10
+
+开发者 irrwood 在 V2EX 分享自制的实时字幕 App「Tiiii 钛字幕」：在英文字幕上直接为生词标注中文释义，并配双语字幕与实时语音识别，识别与翻译全部在手机本地完成，模型提前下载后可离线使用。帖子送出 10 个兑换码；参与方式是在帖中留言，说明自己最想在哪个场景使用，发帖 48 小时后随机抽取。帖子没有写兑换码有效期，也没有写其他领取条件。
+
+rss · V2EX Hot · Jan 1, 23:16
+
+**「为什么重要」** 如果你常看英文视频或听英文会议，这个促销值得看一眼：它把生词释义直接贴到字幕上，不必暂停去查。这是小额 App 赠送，不是模型或 API 额度；帖子只给出「48 小时后随机抽取」这一时间点。
+
+**「可关注」** 可关注：识别与翻译全部在端侧运行，所以只限 Apple 设备，而且需要先下载模型；作者列出的 Tiny ASR、Qwen 3 ASR、SenseVoice、Parakeet、GigaAM 对比均为其真机实测，Tiny Translate 尚无 ANE 版本，中文场景下 Qwen 3 ASR 速度偏慢。
+
+**Tags**: `#promo`, `#coupon`, `#limited-free`
 
 ---
 {% endraw %}

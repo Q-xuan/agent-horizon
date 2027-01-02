@@ -6,24 +6,25 @@ lang: zh
 ---
 
 {% raw %}
-> 从 136 条内容中筛选出 7 条重要资讯。
+> 从 161 条内容中筛选出 6 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">3条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [FastMCP TS 1.22.0 发布](#item-harness-arch-1) ⭐️ 7.8/10
-2. [opencode-native 预览 .12](#item-harness-arch-2) ⭐️ 7.3/10
-3. [MCP servers v2.11.0 发布](#item-harness-arch-3) ⭐️ 5.8/10
+1. [opencode-native .12 发布](#item-harness-arch-1) ⭐️ 6.3/10
+2. [MCP servers v2.11.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [unkernel 把 Linux 内核编成 WASM](#item-agent-engineer-1) ⭐️ 6.0/10
-2. [webProgramBench 黑盒重建应用评测](#item-agent-engineer-2) ⭐️ 6.0/10
-3. [MetaEnv 提出环境适配 Agent](#item-agent-engineer-3) ⭐️ 5.5/10
+1. [webProgramBench：黑盒重建线上应用](#item-agent-engineer-1) ⭐️ 6.5/10
+2. [Willison 年度回顾：工具循环成主线](#item-agent-engineer-2) ⭐️ 5.5/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [蚂蚁开源全双工语音模型 LLaDA3.0-Live](#item-ai-daily-1) ⭐️ 5.0/10
+1. [蚂蚁开源语音模型 LLaDA3.0-Live](#item-ai-daily-1) ⭐️ 5.0/10
+
+**[AI 羊毛](#sec-ai-deals)**
+1. [Tiiii 钛字幕送 10 个兑换码](#item-ai-deals-1) ⭐️ 5.0/10
 
 ---
 
@@ -33,45 +34,30 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [FastMCP TS 1.22.0 发布](https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0) ⭐️ 7.8/10
+### [opencode-native .12 发布](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
 
-FastMCP 的 TypeScript 包 @prefecthq/fastmcp-ts 发布 1.22.0：新增 ClientGroup 聚合多个自配置 Client，各客户端保留各自的 handler 与协议 era，工具按 \{server\}\_\{tool\} 命名并路由到所属客户端，同名工具直接报错。客户端列表与读取接口加入 cacheMode=&\#x27;refresh&\#x27;，Windows 上 fastmcp run、inspect、list、call 无需本地 tsx 即可加载 TypeScript 服务器，另加实验性 tasks/events 与 server.addExtension\(\)。OpenAPI 资源返回 YAML、+xml 等 XML、JavaScript 或 NDJSON 时改为读取 .text，SVG 与无法解码的响应仍走 .blob，客户端需迁移原先 base64 解码 .blob 的代码。
+opencode-native 是 OpenCode 的 Rust 终端客户端，界面与 opencode TUI 一致，复用同一 server，并随包附带 opencode 2.7.0。v0.1.0-preview.12 修复登录与 OpenCode Go 流程：登录不再等待用量限制刷新，post-login 账号标签查询加了超时限制，OpenCode Go 激活但无可用模型时可选模型。TUI 原生渲染 generate\_text、generate\_image、generate\_video（含 generate.\*）与 classify 调用，覆盖直接调用和 execute 内调用；新增实验性 device 子命令与四词配对码，但需更新的 server 提供 /api/experimental/device。发布说明称仅在 Linux x64 上交互运行，完整测试套件在 Linux 与 Windows 的 CI 中运行，macOS、Windows、Linux arm64/musl 包已构建并校验但未逐平台交互测试。
 
-github · github-actions\[bot\] · 1月1日 02:56
+github · github-actions\[bot\] · 1月1日 19:21
 
-**「设计要点」** ClientGroup 不接管你已配置的 Client：各客户端保留自己的 handler 与协议 era，工具以 \{server\}\_\{tool\} 暴露，调用按工具归属路由；resolveTool\(\) 可返回所属客户端。缓存层用 cacheMode=&\#x27;refresh&\#x27; 跳过新鲜缓存；实验性 tasks 让 callTool\(\) 等待后台工具结果，ctx.signal 随客户端取消而中止。
+**「设计要点」** 客户端与服务端分离：opencode-native 只做界面，后端使用随包附带的 opencode 2.7.0，与已有 OpenCode 共用会话、设置和后台 server。安装时要求两个程序放在同一目录，升级时一起替换，避免版本不一致引发 server 反复重启、会话步骤被重复执行。
 
-**「改了什么」** 相对上一版，1.22.0 加入 ClientGroup 多客户端聚合、cacheMode 刷新控制、Windows 无本地 tsx 运行 TypeScript 服务器，以及实验性 tasks/events 和 addExtension\(\)。OpenAPI 资源体从 .blob 迁到 .text，并修复查询/头部 JSON 参数、$ref 转义、代理同步、Client.close\(\) 竞态等一批问题。
+**「改了什么」** 相对 preview.11，主要变化在登录与 TUI：sign-in 不再等用量限制刷新即完成；execute 脚本预览会跳过开头的 @input heredoc；窄终端浮层开关保留侧边栏偏好；@ 文件引用的符号链接按目标类型解析。实验性 machine 子命令改为 device，对齐 TypeScript 版的列、交互确认和过滤，并支持四词配对码。CLI 与遥测侧保留 SIGUSR2 下的命令存续、解码 OTLP header、去掉 endpoint 尾斜杠，并遵循 OTEL\_SDK\_DISABLED 等标准环境变量，日志仅支持未压缩的 http/json。
 
-**标签**: `#mcp`, `#tools`, `#runtime`, `#caching`
+**标签**: `#runtime`, `#tools`, `#mcp`
 
 ---
 
 <a id="item-harness-arch-2"></a>
-### [opencode-native 预览 .12](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 7.3/10
+### [MCP servers v2.11.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 6.3/10
 
-opencode-native 发布 cli-rs-v0.1.0-preview.12。它是 Rust 重写的 OpenCode 终端客户端，TUI 行为对齐 opencode，复用同一 server，安装包内置 opencode 2.7.0。此版修复登录与 OpenCode Go 流程：登录不再等用量限额重载，账号标签查询设上限，无可用模型时提供选择；TUI 原生渲染 generate\_text、generate\_image、generate\_video 与 classify 调用。仍是预览：Linux x64 经过实际运行，Linux 与 Windows 跑全量 CI；macOS、Windows 与 Linux arm64/musl 已构建签名，但未逐平台交互测试。
-
-github · github-actions\[bot\] · 1月1日 19:21
-
-**「设计要点」** opencode-native 用 Rust 重写终端客户端，TUI 外观与操作对齐 opencode，复用同一 OpenCode server；安装包同时携带 server 程序，二者共用会话、设置和后台 server。升级命令校验 checksum，并原地更新客户端与内置 opencode。
-
-**「改了什么」** 登录不再等待用量限额重载，账号标签查询有界，OpenCode Go 无可用模型时提供模型选择。TUI 原生渲染 generate\_text、generate\_image、generate\_video（含 generate.\*）和 classify，直接调用与 execute 内调用都覆盖；实验性 device 子命令取代 machine，支持四词配对码，但需更新到带 /api/experimental/device 的 dev server；CLI 在 SIGUSR2 下保持存活，OTLP 头部解码并去掉 endpoint 末尾斜杠，遵守 OTEL\_SDK\_DISABLED 等 OTEL 环境变量；ACP 对大编辑的权限 diff 计算加界。
-
-**标签**: `#runtime`, `#tools`, `#release`
-
----
-
-<a id="item-harness-arch-3"></a>
-### [MCP servers v2.11.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 5.8/10
-
-modelcontextprotocol/servers 发布 v2.11.0，属常规维护版本，发布 server-filesystem 3.0.0、server-memory 2.2.5，以及 mcp-server-git、mcp-server-fetch 2027.1.1。安全修复有两处：mcp-server-git 不再让失败 fetch 的错误消息带出 remote helper 地址中的凭据；mcp-server-fetch 在匹配 robots.txt 前归一化 Windows 路径写法，堵住尾部点、空格、NTFS 流后缀和短文件名绕过，该检查仅对模型发起的 fetch 生效。server-filesystem 3.0.0 带破坏性变更：工具拒绝未声明的参数，服务器拒绝未知启动选项。
+\`modelcontextprotocol/servers\` 发布 v2.11.0，聚合发布 \`server-filesystem\` 3.0.0、\`server-memory\` 2.2.5，以及 PyPI 上的 \`mcp-server-fetch\`、\`mcp-server-git\` 2027.1.1。两个 Python server 各修复一个安全漏洞：\`mcp-server-git\` 在部分克隆、\`insteadOf\` 规则和 \`.git/remotes\` 等远程地址场景下，报错可能带出凭据；\`mcp-server-fetch\` 的 \`robots.txt\` 检查可被 Windows 路径写法绕过。发布说明要求将两者升级到 2027.1.1，其余包为版本刷新与常规修复。
 
 github · cliffhall · 1月1日 21:21
 
-**「改了什么」** 相对 v2.10.0，server-filesystem 3.0.0 把未声明参数从忽略改为报错（\`dry\_run\` 拼错过去仍会改文件），未知启动选项从警告跳过改为拒绝启动（拼错的 \`--readonly\` 过去会以可写模式启动），并给每次 \`edit\_file\` 生成单行 diff。mcp-server-git 2027.1.1 新增 \`git\_diff\` 路径限制、修正 \`git\_show\` 合并提交与子模块目录处理，mcp-server-fetch 2027.1.1 提前拒绝非 http/https URL 并修正 robots.txt 的大小写与 Windows 路径匹配，server-memory 2.2.5 修正 \`search\_nodes\` 对 sigma 不同形式的匹配。
+**「改了什么」** \`server-filesystem\` 3.0.0 改为拒绝工具未声明的参数：此前多余参数会被忽略，导致 \`dry\_run: true\` 误写为 \`dryRun: true\` 时仍会编辑文件；同时未知启动选项不再被跳过，服务器直接拒绝启动。\`mcp-server-fetch\` 提前拒绝非 http/https URL，并在匹配 \`robots.txt\` 前丢弃 Windows 路径的尾点、尾空格和 NTFS 流后缀，规则忽略大小写，短文件名按候选名检查；\`mcp-server-git\` 让 \`git\_diff\` 支持按路径过滤，\`git\_create\_branch\` 拒绝已存在的 \`refs/heads/&lt;existing&gt;\`。
 
-**标签**: `#mcp`, `#tools`, `#memory`, `#security`
+**标签**: `#mcp`, `#tools`, `#memory`
 
 ---
 
@@ -81,47 +67,32 @@ github · cliffhall · 1月1日 21:21
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [unkernel 把 Linux 内核编成 WASM](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 6.0/10
+### [webProgramBench：黑盒重建线上应用](https://huggingface.co/papers/2612.44359) ⭐️ 6.5/10
 
-Pooya Parsa（Nitro、H3、UnJS 的作者）推出新项目 unkernel，自称是「真实 Linux 内核，编译到 WebAssembly」。Simon Willison 对比了他此前试过的 v86：v86 模拟整台电脑，unkernel 让内核以原生 WASM 运行、直接处理系统调用，机制更小更快。项目今年 11 月发布，已有 unkernel-rs 提供 Rust 和 Python 包，用 Wasmtime 运行 Linux 7.x micro-VM；他用一行 uv 命令跑出 aarch64 内核输出 \`uname -a\`。他认为浏览器里体验很好，也看好用作服务端代码沙箱的潜力，但目前没有基准测试或隔离保证的细节。
+Hugging Face Daily Papers 收录 webProgramBench，一个执行式 benchmark，测 coding agent 能否只靠黑盒交互，从零重建真实线上应用。它针对现有软件开发的评测缺口：需求驱动生成和按截图克隆界面只覆盖部分能力，判分偏向视觉相似、少量功能点或模型打分，给捷径留了空间。当前条目只是截断的摘要，没有结果、分数，也没有确认的代码或数据产物；页面显示 21 个赞。
 
-rss · Simon Willison · 12月31日 23:47
+rss · Hugging Face Daily Papers · 1月2日 03:02
 
-**「为什么重要」** coding agent 的沙箱多依赖容器或整机模拟，启动与隔离成本都不低。若内核本身能跑在 WASM 运行时里，这条路可能更轻，但目前的说法只是作者本人的体验和判断，尚无数据支撑。
+**「为什么重要」** 做 agent 评测的人，正在从截图比对和 LLM 打分转向执行式判分；这类判分更难被捷径通过。该基准提出的问题成立，但尚无公开数据说明实际难度和区分度。
 
-**「可关注」** 可关注：一行 \`uv run --with unkernel-rs\` 就能复现最小验证；真要拿它跑不可信代码，先看仓库是否给出性能基线，以及 WASM 边界上的逃逸如何界定。
-
-**标签**: `#sandbox`, `#wasm`, `#coding-agent`, `#tooling`
-
----
-
-<a id="item-agent-engineer-2"></a>
-### [webProgramBench 黑盒重建应用评测](https://huggingface.co/papers/2612.44359) ⭐️ 6.0/10
-
-Hugging Face Daily Papers 收录论文 webProgramBench，提出一个基于执行的基准，用来测试 LLM 能否通过黑盒交互，从零重建真实在线应用。论文称这是首个此类基准，指向既有应用生成评测的弱点：需求驱动生成与截图克隆偏重视觉相似度、少量功能检查或模型判分，容易留下捷径。当前提供的摘要在此处截断，未见实验结果、代码仓库、数据集或复现细节。
-
-rss · Hugging Face Daily Papers · 1月1日 00:00
-
-**「为什么重要」** 既有评测只覆盖从零构建应用能力的一部分，判分方式可能让捷径通过。该基准把黑盒交互与执行结果作为评测核心，为 coding agent 的端到端重建能力提供另一种衡量口径；材料未给出结果，尚无法判断其区分度与可复现性。
-
-**「可关注」** 可关注：黑盒交互重建的评测如何减少视觉相似或模型判分带来的捷径，但当前材料没有公开结果，先作为评测设计思路看待。
+**「可关注」** 可关注：黑盒交互重建把评测从「长得像」推到「跑得起来」，但公开摘要里既没有评分标准，也没有用例数量；读原文时先看它怎么判定重建结果，以及交互预算如何设定。
 
 **标签**: `#eval`, `#coding-agent`, `#benchmark`
 
 ---
 
-<a id="item-agent-engineer-3"></a>
-### [MetaEnv 提出环境适配 Agent](https://huggingface.co/papers/2612.39189) ⭐️ 5.5/10
+<a id="item-agent-engineer-2"></a>
+### [Willison 年度回顾：工具循环成主线](https://simonwillison.net/2027/Jan/1/2026-in-llms/) ⭐️ 5.5/10
 
-Hugging Face 日榜论文提出 Agentic World Optimization 范式与 MetaEnv 框架，主张改造面向人类的环境生态，以适配 AI Agent，而不是只让 Agent 适应现实世界。MetaEnv 以共享的人类约定为线索，在环境之间迁移适应经验；摘要称，它从两个互补层面汲取经验并提炼通用原则。当前条目只提供截断摘要，未见代码链接、实验设置或基准结果，共 21 个赞。
+Simon Willison 于 2027 年 1 月 1 日发布第四份年度回顾，主张 2026 年 LLM 的核心能力是「把工具放进循环、围绕目标多轮调用」。他把 2025 年 11 月的 GPT-5.1 与 Claude Opus 4.5 称为 agent-class 模型，把 2026 年 6 月的 Claude Fable 5 及之后的 Opus 5.5、GPT-6 Astra 称为 goal-class，把年末的 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon 称为「能想象出的软件就能造出来」的 imagination-class。文章开头称这类循环带来了大量新漏洞、解决了黎曼猜想、可能暗中削弱了现代密码学，并把 Anthropic 的「万亿美元 IPO」引为 AI 实验室找到商业模式的证据。当前可见文本只有开篇与目录，缺少基准数据、代码或可复现材料，上述说法在文中均未给出证据。
 
-rss · Hugging Face Daily Papers · 1月1日 00:00
+rss · Simon Willison · 1月1日 23:58
 
-**「为什么重要」** 对做 harness 的人来说，这条思路把优化对象从 Agent 转到环境。材料目前仍停留在范式提案，尚无证据说明经验迁移的实际效果。
+**「为什么重要」** 对做 coding agent harness 的人来说，这份回顾把「能否在多轮里守住目标并驱动工具」当作模型分档的分界线，而不是单轮回答质量，并把 Codex、Claude Code 这类 harness 的可靠性列为 agent-class 模型的判定依据。分档来自作者个人使用经验，尚无公开评测支撑。
 
-**「可关注」** 可关注：若后续公开全文与代码，可进一步核对经验迁移在多个环境间的具体机制；在此之前，无法据此评估工程收益。
+**「可关注」** 可关注：作者用「目标丢失」解释 agent 为何时好时坏，并把 harness 与模型的配合视为能力上限的一部分；这套分级目前只有叙事，未见可复现指标。
 
-**标签**: `#harness`, `#memory`, `#agent-environments`
+**标签**: `#coding-agent`, `#orchestration`, `#eval`, `#llm-trends`
 
 ---
 
@@ -131,17 +102,37 @@ rss · Hugging Face Daily Papers · 1月1日 00:00
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [蚂蚁开源全双工语音模型 LLaDA3.0-Live](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
+### [蚂蚁开源语音模型 LLaDA3.0-Live](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
 
-蚂蚁开源全双工语音模型 LLaDA3.0-Live。量子位转述称，模型总参数 7.9B、激活 1.3B，采用扩散加自回归双轨并行处理听说，支持中英双语、9 种方言、8 种情绪与 11 种非语言表达。评测数据称：AAIndex 全双工对话动态评测 94.3 分，超过 GPT-Realtime 的 93.9 分，距 GPT-Live 的 97.3 分约 3 分；Full-Duplex-Bench v3 任务委派 53.0%；三项平均延迟为接话 0.73 秒、被打断 0.60 秒、插话续聊 0.99 秒。报道称其可与桌面智能体 Agent-Venus 连接做语音操控电脑原型；但稿件仅覆盖导语部分，未附官方仓库或博客链接，相关分数与延迟未经核实。
+量子位在 1 月 1 日报道称，蚂蚁开源语音模型 LLaDA3.0-Live，支持全双工、中英双语和 9 种方言。报道称该模型总参数 7.9B、激活参数 1.3B，在正常接话、被打断、用户插话三种场景下的平均延迟分别为 0.73 秒、0.60 秒和 0.99 秒，在 AAIndex 全双工对话动态评测中得 94.3 分。报道还称它可以接入桌面智能体 Agent-Venus，让用户边聊边用语音操控电脑。但报道未提供官方公告或代码仓库链接，因此这些评测、延迟数据和方言数量都无法核实。
 
 rss · 量子位 · 1月1日 05:01
 
-**「为什么重要」** 语音 agent 的体验瓶颈在打断与接话延迟。该模型给出的三项延迟都压到 1 秒以内，还把方言指令遵循成功率做到 58.4%，并称达到 GPT-Realtime-2 的两倍多；不过这些数字目前只有一篇公众号转述，需要官方材料复核。
+**「为什么重要」** 全双工语音交互的关键在于边说边听，并实时判断该停顿、接话还是改口。如果报道中的数字成立，LLaDA3.0-Live 可以作为观察开源语音模型与闭源语音助手差距的参照，但仍需官方数据验证。
 
-**「可关注」** 可关注：7.9B 总参数、1.3B 激活，却用扩散与自回归两条路径同时支撑听说和任务委派，这是语音 harness 里少见的路线组合。
+**「可关注」** 可关注：报道称 LLaDA3.0-Live 采用扩散与自回归并行的双轨结构，以 7.9B 总参数、1.3B 激活参数运行全双工语音，并可以通过 Agent-Venus 执行语音操控电脑；但架构细节与一手评测结果仍需等待官方材料确认。
 
-**标签**: `#model`, `#open-source`, `#industry`
+**标签**: `#model`, `#open-source`, `#product`
+
+---
+
+## AI 羊毛
+{: #sec-ai-deals .ah-section}
+
+<p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
+
+<a id="item-ai-deals-1"></a>
+### [Tiiii 钛字幕送 10 个兑换码](https://www.v2ex.com/t/1269358#reply33) ⭐️ 5.0/10
+
+开发者 irrwood 在 V2EX 分享自制 App「Tiiii 钛字幕」，支持实时语音识别、按上下文给英文生词标注中文释义、双语字幕，识别与翻译全在手机本地跑，提前下载模型后断网可用。作者准备 10 个兑换码，留言说明最想在哪个场景使用即可参与，发帖 48 小时后随机抽取，帖中未写开奖方式与兑换码有效期。App 已在 App Store 上架。
+
+rss · V2EX Hot · 1月1日 23:16
+
+**「为什么重要」** 名额只有 10 个，参与方式是在帖子里留言，窗口是发帖后 48 小时。对经常看英文视频、听英文播客的人，这是少数把生词释义直接压在字幕行上的本地化工具。
+
+**「可关注」** 可关注：作者真机实测，Tiny ASR 与 Apple 端侧模型效果接近且支持流式，等 ANE 版本落地后可替换自带端侧模型；Tiny Translate 仍在测，尚无 ANE 版本。中文场景用 Qwen 3 ASR 效果最好但更慢，SenseVoice 做二次矫正，Parakeet 英文最平衡。
+
+**标签**: `#promo`, `#coupon`, `#limited-free`
 
 ---
 {% endraw %}
