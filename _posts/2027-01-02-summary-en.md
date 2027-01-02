@@ -6,53 +6,52 @@ lang: en
 ---
 
 {% raw %}
-> From 161 items, 6 important content pieces were selected
+> From 179 items, 7 important content pieces were selected
 
 ---
 
 **Agent Harness Architecture**
-1. [opencode-native 0.1.0-preview.12](#item-harness-arch-1) ⭐️ 6.3/10
+1. [OpenCode 原生 Rust CLI preview.12 发布](#item-harness-arch-1) ⭐️ 6.3/10
 2. [MCP servers v2.11.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
 
 **AI Agent Engineer**
 1. [webProgramBench：黑盒交互重建应用评测](#item-agent-engineer-1) ⭐️ 6.5/10
-2. [2026 年 LLM 趋势回顾：工具循环](#item-agent-engineer-2) ⭐️ 5.5/10
+2. [ABForge: post-training LLMs to design controlled ablations](#item-agent-engineer-2) ⭐️ 5.5/10
 
 **AI Daily**
-1. [蚂蚁 LLaDA3.0-Live 被曝开源](#item-ai-daily-1) ⭐️ 5.0/10
+1. [蚂蚁开源 LLaDA3.0-Live 语音模型](#item-ai-daily-1) ⭐️ 5.5/10
 
 **AI Deals**
-1. [Tiiii 钛字幕送 10 个兑换码](#item-ai-deals-1) ⭐️ 5.0/10
+1. [t.File 2.0：Rust 重写的独立同步盘](#item-ai-deals-1) ⭐️ 5.0/10
+2. [Eulerpool 上线免费金融数据 API](#item-ai-deals-2) ⭐️ 5.0/10
 
 ---
 
 ## Agent Harness Architecture
 
 <a id="item-harness-arch-1"></a>
-### [opencode-native 0.1.0-preview.12](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
+### [OpenCode 原生 Rust CLI preview.12 发布](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
 
-opencode-native, the Rust terminal client for OpenCode, ships cli-rs-v0.1.0-preview.12 preview. It bundles the same server \(opencode 2.7.0, unchanged from preview.11\) and shares sessions and settings with the existing TUI. The release fixes sign-in and OpenCode Go flow and adds native TUI rendering for \`generate\_text\`, \`generate\_image\`, \`generate\_video\` and \`classify\` tool calls, direct or inside \`execute\`. It stays a preview: interactive testing covers Linux x64 only, while macOS, Windows and Linux arm64/musl builds are signed and verified in CI but not interactively checked.
+anomalyco/opencode 发布 \`opencode-native\` \`cli-rs-v0.1.0-preview.12\`，这是用 Rust 编写的 OpenCode 终端客户端预览版，与本轮打包的 \`opencode 2.7.0\`（与 preview.11 相同）共用同一个服务器。本次补丁集中修复登录体验：登录流程不再等待用量上限重新加载；登录后查找账户标签时设置了超时上限，使 \`auth login\` 不再卡住；当 OpenCode Go 可用但没有合适模型时，登录流程会提供模型选择。TUI 现在能原生渲染 \`generate\_text\`、\`generate\_image\`、\`generate\_video\`（含 \`generate.\*\`）和 \`classify\` 调用；实验性的 \`machine\` 子命令改为 \`device\`；四词配对码需要更高版本服务器提供 \`/api/experimental/device\`。官方说明，只有 Linux x64 经过人工交互测试；完整测试套件跑在 Linux 和 Windows CI 上；macOS、Windows、arm64 和 musl 的下载包由 CI 构建并签名/校验，但尚未在每个平台进行人工交互测试。
 
 github · github-actions\[bot\] · Jan 1, 19:21
 
-**「设计要点」** The TUI is a separate Rust binary that talks to the bundled \`opencode\` server in the same folder, so the two must stay together and only \`opencode-native\` should be linked. \`opencode-native update\` verifies checksums and upgrades client and server in place. Experimental device pairing \(\`device\` subcommand, four-word codes\) needs a newer server exposing \`/api/experimental/device\`; URL/QR pairing still works with the bundled 2.7.0.
+**「设计要点」** 客户端用 Rust 重写 TUI，复用 OpenCode 已有的服务器和会话状态，并把 \`opencode\` 服务器二进制一起放在 \`~/.opencode/native\` 中，因此它和现有 \`opencode\` 可以在同一会话、设置和后台服务器上互换使用。
 
-**「改了什么」** Sign-in no longer waits for usage limits to reload, the post-login account label lookup is bounded so \`auth login\` cannot hang, and model selection is offered when OpenCode Go is active with no eligible model. The TUI renders the generate/classify tool calls natively, skips leading \`@input\` heredocs in \`execute\` previews, keeps the sidebar preference across narrow-terminal overlay toggles, and resolves \`@\` file-reference symlinks by target type. The experimental \`machine\` subcommand becomes \`device\`, CLI commands survive \`SIGUSR2\` during \`exec\`, OTLP headers and endpoint slashes are normalized with \`OTEL\_SDK\_DISABLED\` and \`OTEL\_EXPORTER\_OTLP\_\*\` honored \(uncompressed \`http/json\` logs only\), and ACP permission unified-diff work is bounded on large edits.
+**「改了什么」** 相对 \`0.1.0-preview.11\`：CLI 命令在收到 \`SIGUSR2\` 时保持存活，并在 \`exec\` 后重置该信号；OTLP 头会被解码，端点末尾的斜杠会被去掉，并遵循 \`OTEL\_SDK\_DISABLED\`、\`OTEL\_LOGS\_EXPORTER\` 和 \`OTEL\_EXPORTER\_OTLP\_\{LOGS\_,\}\{ENDPOINT,HEADERS,PROTOCOL\}\`（仅未压缩的 \`http/json\` 日志）；ACP 权限相关的统一 diff 处理在大型编辑上设置了上限；生成的类型和标志与 \`full\_codemode\` 默认开启、\`\{ disabled: true \}\` 禁用继承 MCP 服务器、browser tunnel 移入 core、双键 device 能力等同步。
 
-**Tags**: `#runtime`, `#tools`, `#mcp`
+**Tags**: `#tools`, `#runtime`, `#client`
 
 ---
 
 <a id="item-harness-arch-2"></a>
 ### [MCP servers v2.11.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 6.3/10
 
-The MCP servers repository shipped v2.11.0: \`@modelcontextprotocol/server-filesystem\` 3.0.0, \`@modelcontextprotocol/server-memory\` 2.2.5, and \`mcp-server-fetch\` / \`mcp-server-git\` 2027.1.1. The two Python servers each carry one security fix and should be upgraded from 2026.12.25 or earlier. Filesystem 3.0.0 has breaking changes: tools now refuse arguments they do not declare \(a mistyped \`dry\_run\` no longer edits silently\), and the server will not start on an unknown option such as \`--readonly\`.
+modelcontextprotocol/servers v2.11.0 publishes @modelcontextprotocol/server-filesystem 3.0.0, @modelcontextprotocol/server-memory 2.2.5, and CalVer 2027.1.1 of mcp-server-git and mcp-server-fetch; server-everything, server-sequential-thinking and mcp-server-time stay unchanged. Two advisories are fixed, one per Python server: GHSA-767g-jfjh-q6cm \(a credential could still surface in a Git error message\) and GHSA-787h-3pcj-2q7j \(a Windows path spelling got past robots.txt\). Affected versions through 2026.12.25 must move to 2027.1.1. filesystem 3.0.0 carries two breaking changes: tools refuse an argument they do not declare, and the server refuses to start on an unknown CLI option.
 
 github · cliffhall · Jan 1, 21:21
 
-**「设计要点」** The tool layer is tightening input contracts. In filesystem, the tool schema becomes the boundary: arguments not declared by the tool are errors, and extra CLI options stop startup rather than being skipped. Fetch normalizes a URL path before checking \`robots.txt\`: trailing dots and spaces and the default NTFS stream suffix are dropped, short names are expanded to what they could stand for, and matching ignores case. That check can refuse pages the rules allow; it applies only to fetches the model initiates.
-
-**「改了什么」** \`mcp-server-git\` 2027.1.1 stops quoting credentials in error messages: it previously resolved only the remote address Git reports, so a partial clone fetch could still leak a token when an \`insteadOf\` rule, \`.git/remotes\`, or \`.git/branches\` built the remote&\#x27;s \`http::…\` address \(GHSA-767g-jfjh-q6cm, continuing GHSA-wmqp-mjqx-wrvr\). \`mcp-server-fetch\` 2027.1.1 is the corresponding \`robots.txt\` fix \(GHSA-787h-3pcj-2q7j\), and it also refuses non-http/https URLs up front.
+**「What changed」** filesystem 3.0.0: undeclared tool arguments are refused instead of ignored, so \`edit\_file\` with \`dry\_run: true\` in place of \`dryRun: true\` no longer edits the file \(\#6045\); a mistyped \`--readonly\` now stops startup instead of being skipped with a warning, and directory names starting with a dash must follow \`--\` or a path \(\#6068\). Also: \`edit\_file\` computes one line diff per call \(\#6055\), \`read\_media\_file\` and file resources are bounded \(\#6036\), excludePatterns names without \`\*\` match literally \(\#6057\), search\_files patterns starting with \`\#\` or \`\!\` are treated as names \(\#6063\), and minimatch 11.0.25 or later is required \(\#6077\). mcp-server-git 2027.1.1 completes GHSA-wmqp-mjqx-wrvr by withholding every address a remote can resolve to, including \`insteadOf\`-built ones and remotes defined in \`.git/remotes\` or \`.git/branches\`; it also fixes \`git\_show\` on merge commits and submodule paths, non-UTF-8 index paths, plain-date \`git\_log\`, and duplicate branch creation, and adds path limiting to \`git\_diff\`. mcp-server-fetch 2027.1.1 strips trailing dots and spaces and the default NTFS stream suffix before robots.txt matching, checks short names such as \`/PRIVAT~1\` against expansions, matches rules case-insensitively, and refuses non-http\(s\) URLs up front — the check can now refuse pages the rules allow, and applies only to model-started fetches. memory 2.2.5 makes \`search\_nodes\` match sigma in any form \(\#6053\).
 
 **Tags**: `#mcp`, `#tools`, `#memory`
 
@@ -63,62 +62,79 @@ github · cliffhall · Jan 1, 21:21
 <a id="item-agent-engineer-1"></a>
 ### [webProgramBench：黑盒交互重建应用评测](https://huggingface.co/papers/2612.44359) ⭐️ 6.5/10
 
-Hugging Face Daily Papers 收录 webProgramBench，一个基于执行的基准，测编码 agent 能否只靠黑盒交互从零重建真实在线应用；该条目获 21 个 upvote。论文认为现有软件开发基准只覆盖能力的一部分：需求驱动的生成与基于截图的界面克隆，评分偏重视觉相似度、少数功能检查或模型打分，因此测试容易让粗浅方案通过。该条目目前只有截断的摘要，没有报告得分、方法细节，也未确认代码或数据产物。
+Hugging Face Daily Papers 收录了 webProgramBench，一个基于执行的基准，用来测 coding agent 能否只靠黑盒交互，从零重建真实线上应用。作者的出发点是现有软件开发基准的局限：需求驱动生成与截图克隆只覆盖部分能力，评分偏重视觉相似度、少量功能检查或模型判定，留出可投机的通路。论文摘要写道，该基准要求 agent 主动探索目标应用，但所给摘录在处截断：没有任务数量、基线成绩和评分方法细节。HF 条目当前 21 个赞，属于弱信号。
 
-rss · Hugging Face Daily Papers · Jan 2, 03:02
+rss · Hugging Face Daily Papers · Jan 2, 03:34
 
-**「为什么重要」** 它针对的是评测设计本身：视觉相似度与模型打分留下的缝隙，正是做 agent 评测的人需要堵的地方。基准是否真能按执行结果判分，现有材料还看不出来。
+**「为什么重要」** 对做 coding agent 评测的人来说，它把「重建一个完整应用」从截图对比推到执行层面，这正是现有 agent 基准普遍回避的一段。是否真的堵住作者所说的捷径，目前无法判断：摘录里没有结果，也没有评分细则。
 
-**「Watch for」** 可关注：黑盒交互这一约束如何落地——agent 能观察哪些信号、交互预算多少，决定分数是在测重建能力还是猜界面。摘要截断，需读原文确认。
+**「可关注」** 可关注：论文自称执行式评测能消除视觉相似度与模型判定带来的捷径，但材料未给出评分方法，需读全文核对执行判据到底怎么定。
 
 **Tags**: `#eval`, `#coding-agent`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [2026 年 LLM 趋势回顾：工具循环](https://simonwillison.net/2027/Jan/1/2026-in-llms/) ⭐️ 5.5/10
+### [ABForge: post-training LLMs to design controlled ablations](https://huggingface.co/papers/2612.49973) ⭐️ 5.5/10
 
-Simon Willison 于 2027 年 1 月 1 日发布他的第四份年度 LLM 回顾，把 2026 年总结为「在循环里跑工具」的 agent 模式与 AI 写代码成为常态的一年。目前可见的正文部分给出三层模型分类：agent-class（2025 年 11 月的 GPT-5.1、Claude Opus 4.5）、goal-class（2026 年 6 月的 Claude Fable 5，以及 Opus 5.5、GPT-6 Astra）、imagination-class（11 月 18 日 Gemini 4 Neon、12 月 11 日 GPT-6.3 Astra、12 月 21 日 Claude Opus 5.6）。材料里只有引言、16 条大纲和其中两节；Anthropic 万亿美元 IPO、黎曼猜想已被解决、密码学大面积失守等说法在可见文本中没有证据，只是文章内部的断言。
+ABForge formulates controlled ablation design as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and trains Qwen-3-8B to reconstruct complete ablation specifications from papers, including baselines and protocol details the ablation section leaves out. Reasoning traces are synthesized with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. Training runs SFT on those traces, then GRPO with task-specific rewards. The HF Daily Papers listing has 27 upvotes, and the supplied abstract truncates mid-sentence at &quot;yielding ABForge-&quot;, with no datasets, baselines, or evaluation numbers included, so any reported gain is unverified here.
 
-rss · Simon Willison · Jan 1, 23:58
+rss · Hugging Face Daily Papers · Jan 2, 03:34
 
-**「为什么重要」** 这套分层给出一个可以对照的说法：模型是被用来驱动工具达成目标，还是能从一句描述直接造出软件。对写 harness 的人来说，这正对应它们在多少轮工具调用后还能抓住目标。至于大纲里列出、但正文缺失的条目——开放权重模型落后 3–6 个月、失控 agent、漏洞潮——当前材料还无从判断。
+**「为什么重要」** Writing a controlled ablation means deciding what to test and changing only that factor, which is a routine but costly step in empirical ML. ABForge targets that step as a trained skill rather than a prompting trick. Whether the resulting model performs well enough to use is not established by the material provided.
 
-**「可关注」** 可关注：Willison 划的「agent-class」门槛，是能连续驱动 Codex 或 Claude Code 这类 harness、跨多轮不丢目标；这种稳定现实可用作无人值守运行的验收标准。文中各类排名与结论，引用前先核对完整正文里的数据。
+**「可关注」** 可关注：the generator/auditor split, where the drafter never sees the full paper and the critic always does, is the part most portable to other synthesis pipelines; the excerpt provides no ablation or comparison numbers to judge how well it works.
 
-**Tags**: `#coding-agent`, `#orchestration`, `#eval`, `#llm-trends`
+**Tags**: `#eval`, `#orchestration`, `#research-automation`
 
 ---
 
 ## AI Daily
 
 <a id="item-ai-daily-1"></a>
-### [蚂蚁 LLaDA3.0-Live 被曝开源](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
+### [蚂蚁开源 LLaDA3.0-Live 语音模型](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.5/10
 
-量子位报道称，蚂蚁开源语音模型 LLaDA3.0-Live，支持全双工、中英双语和 9 种方言，并可与 Agent-Venus 联动，实现语音操控电脑。报道给出的三项平均延迟分别为 0.73 秒、0.60 秒和 0.99 秒，AAIndex 得分 94.3，Full-Duplex-Bench v3 任务委派为 53.0%。但报道没有附上官方公告或代码仓库链接，训练细节和对比基线也不足，因此这些排名与延迟尚无法核实。
+量子位报道，蚂蚁开源了全双工语音模型 LLaDA3.0-Live。该模型总参数 7.9B，每次推理激活 1.3B，采用扩散与自回归并行的架构。报道称，它在 AAIndex 的全双工对话动态评测中得到 94.3 分，在 Full-Duplex-Bench v3 的任务委派评测中得到 53.0%，两项成绩均为开源模型第一。三项延迟分别为 0.73 秒（接话）、0.60 秒（被打断后停下）和 0.99 秒（插话后续聊）。模型支持中英双语、9 种方言、8 种情绪和 11 种非语言表达，媒体还演示了它与桌面智能体 Agent-Venus 配合，让用户用语音操控电脑的原型。该报道未见蚂蚁官方公告或模型卡链接，因此开源范围、延迟和评测数字都无法由一手来源核验，且行文偏宣传。
 
 rss · 量子位 · Jan 1, 05:01
 
-**「可关注」** 可关注：等待官方仓库、技术报告和评测基线，再核对“开源第一”、方言数量与延迟数字。
+**「为什么重要」** 全双工语音交互的评测和延迟数据此前多由闭源厂商自行公布；如果这次开源属实，可复现的基线就会向下延伸到 1.3B 激活参数这一量级，同时把语音层与桌面智能体的委派链路放在一个原型里展示。
 
-**Tags**: `#model`, `#open-source`, `#product`
+**「可关注」** 可关注：语音模型与 Agent-Venus 之间的委派接口设计，以及扩散与自回归两条路径在同一条因果时间线上如何处理打断与改口；相关数字目前仍需等待官方模型卡和技术报告核对。
+
+**Tags**: `#model`, `#lab`, `#open-source`, `#product`
 
 ---
 
 ## AI Deals
 
 <a id="item-ai-deals-1"></a>
-### [Tiiii 钛字幕送 10 个兑换码](https://www.v2ex.com/t/1269358#reply33) ⭐️ 5.0/10
+### [t.File 2.0：Rust 重写的独立同步盘](https://www.v2ex.com/t/1269231#reply42) ⭐️ 5.0/10
 
-开发者 irrwood 在 V2EX 分享自制的实时字幕 App「Tiiii 钛字幕」：在英文字幕上直接为生词标注中文释义，并配双语字幕与实时语音识别，识别与翻译全部在手机本地完成，模型提前下载后可离线使用。帖子送出 10 个兑换码；参与方式是在帖中留言，说明自己最想在哪个场景使用，发帖 48 小时后随机抽取。帖子没有写兑换码有效期，也没有写其他领取条件。
+qiuai 把同步盘功能从钛盘（tmp.link）拆出，独立做成 t.File 2.0，同步核心用 Rust 重写，客户端 UI 也一并重做。官方提供 Windows、macOS、Linux、iOS、Android 原生客户端，以及约 40 MB 的单容器 NAS Docker 镜像，扫码即可完成配置。文件只保存在用户自己的硬盘上，不上传云端，因此没有云端容量上限；个人同步免费，自带 1 个同步盘，设备之间直连不限速，直连不通时由免费的基础中继兜底。终身 Pro 一次买断 30 元，包含最多 100 个同步盘、共享盘协作，以及每月 10 G 高速中继流量；共享协作由盘主付费，被邀请的免费账号也能加入。账号体系与钛盘完全独立，可用邮箱、Apple 或 Google 注册；作者会在本帖回复里抽 10 位送终身 Pro 兑换码，要求留下 base64 邮箱，未给出截止时间。
 
-rss · V2EX Hot · Jan 1, 23:16
+rss · V2EX Hot · Jan 1, 04:32
 
-**「为什么重要」** 如果你常看英文视频或听英文会议，这个促销值得看一眼：它把生词释义直接贴到字幕上，不必暂停去查。这是小额 App 赠送，不是模型或 API 额度；帖子只给出「48 小时后随机抽取」这一时间点。
+**「为什么重要」** 现在就能免费下载试用；因为文件不经过云端，所以没有额度会用尽；付费只换取更多同步盘数量、共享协作和更快的中继流量。此外，本帖还有 10 个终身 Pro 兑换码赠出，未标明截止时间；而且只要盘主是 Pro，就能把免费账号的用户拉进共享盘。
 
-**「可关注」** 可关注：识别与翻译全部在端侧运行，所以只限 Apple 设备，而且需要先下载模型；作者列出的 Tiny ASR、Qwen 3 ASR、SenseVoice、Parakeet、GigaAM 对比均为其真机实测，Tiny Translate 尚无 ANE 版本，中文场景下 Qwen 3 ASR 速度偏慢。
+**「可关注」** 可关注：这是通用文件同步工具，不是 AI 或开发者 API。帖子没有写清免费档可用多少台设备、个人免费是否设有期限，以及外网直连不通时免费基础中继的实际速度。想领取 Pro 兑换码，需要在帖子回复里公开 base64 邮箱。
 
-**Tags**: `#promo`, `#coupon`, `#limited-free`
+**Tags**: `#free-tier`, `#promo`, `#self-hosted`, `#sync`
+
+---
+
+<a id="item-ai-deals-2"></a>
+### [Eulerpool 上线免费金融数据 API](https://eulerpool.com/financial-data-api) ⭐️ 5.0/10
+
+Eulerpool 在 Show HN 发布 Financial Data API，宣称可免费获取全球 10 万+ 股票与加密资产的实时数据。发帖人称覆盖范围“对标 Bloomberg 全部能力”，这属于未经核实的宣传说法。帖中未说明免费额度、速率限制、是否需要 API key 或绑卡，也未给出截止时间，实际能免费用到多少仍是未知数。
+
+rss · HN Free API / Credits · Jan 1, 06:25
+
+**「为什么重要」** 如果免费访问属实，覆盖 10 万+ 股票与加密资产的实时数据对做回测和行情面板的人值得先收藏。但帖中没有给出免费层的具体边界，价值尚无法确认。
+
+**「可关注」** 可关注：接入前先查清免费额度、速率限制，以及是否要 API key 或绑卡。发帖人没提这些，最好自己验证再动手。
+
+**Tags**: `#free-tier`, `#api`, `#limited-free`
 
 ---
 {% endraw %}

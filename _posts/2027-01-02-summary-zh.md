@@ -6,25 +6,26 @@ lang: zh
 ---
 
 {% raw %}
-> 从 161 条内容中筛选出 6 条重要资讯。
+> 从 179 条内容中筛选出 7 条重要资讯。
 
-<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">1条</span></a></li></ul></nav>
+<nav id="ah-toc" class="ah-toc" aria-label="目录"><span class="ah-toc-title">目录</span><ul><li><a href="#sec-harness-arch"><span class="ah-toc-name">Harness 架构</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-agent-engineer"><span class="ah-toc-name">Agent 工程师日报</span><span class="ah-toc-count">2条</span></a></li><li><a href="#sec-ai-daily"><span class="ah-toc-name">AI 日报</span><span class="ah-toc-count">1条</span></a></li><li><a href="#sec-ai-deals"><span class="ah-toc-name">AI 羊毛</span><span class="ah-toc-count">2条</span></a></li></ul></nav>
 
 ---
 
 **[Harness 架构](#sec-harness-arch)**
-1. [opencode-native .12 发布](#item-harness-arch-1) ⭐️ 6.3/10
+1. [OpenCode 原生 CLI 预览版 12](#item-harness-arch-1) ⭐️ 6.3/10
 2. [MCP servers v2.11.0 发布](#item-harness-arch-2) ⭐️ 6.3/10
 
 **[Agent 工程师日报](#sec-agent-engineer)**
-1. [webProgramBench：黑盒重建线上应用](#item-agent-engineer-1) ⭐️ 6.5/10
-2. [Willison 年度回顾：工具循环成主线](#item-agent-engineer-2) ⭐️ 5.5/10
+1. [webProgramBench 黑盒重建应用](#item-agent-engineer-1) ⭐️ 6.5/10
+2. [ABForge 训练 8B 模型补全消融实验](#item-agent-engineer-2) ⭐️ 5.5/10
 
 **[AI 日报](#sec-ai-daily)**
-1. [蚂蚁开源语音模型 LLaDA3.0-Live](#item-ai-daily-1) ⭐️ 5.0/10
+1. [蚂蚁开源 LLaDA3.0-Live 全双工语音模型](#item-ai-daily-1) ⭐️ 5.5/10
 
 **[AI 羊毛](#sec-ai-deals)**
-1. [Tiiii 钛字幕送 10 个兑换码](#item-ai-deals-1) ⭐️ 5.0/10
+1. [t.File 2.0：Rust 重写的同步盘](#item-ai-deals-1) ⭐️ 5.0/10
+2. [Eulerpool 开放免费金融数据 API](#item-ai-deals-2) ⭐️ 5.0/10
 
 ---
 
@@ -34,28 +35,28 @@ lang: zh
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-harness-arch" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-harness-arch-1"></a>
-### [opencode-native .12 发布](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
+### [OpenCode 原生 CLI 预览版 12](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) ⭐️ 6.3/10
 
-opencode-native 是 OpenCode 的 Rust 终端客户端，界面与 opencode TUI 一致，复用同一 server，并随包附带 opencode 2.7.0。v0.1.0-preview.12 修复登录与 OpenCode Go 流程：登录不再等待用量限制刷新，post-login 账号标签查询加了超时限制，OpenCode Go 激活但无可用模型时可选模型。TUI 原生渲染 generate\_text、generate\_image、generate\_video（含 generate.\*）与 classify 调用，覆盖直接调用和 execute 内调用；新增实验性 device 子命令与四词配对码，但需更新的 server 提供 /api/experimental/device。发布说明称仅在 Linux x64 上交互运行，完整测试套件在 Linux 与 Windows 的 CI 中运行，macOS、Windows、Linux arm64/musl 包已构建并校验但未逐平台交互测试。
+anomalyco/opencode 发布 \`cli-rs-v0.1.0-preview.12\`，即 \`opencode-native\` 的第十三个预览版。这是用 Rust 重写的 OpenCode 终端客户端，界面与行为对齐 \`opencode\` TUI，连接同一个服务端，下载包内置 \`opencode 2.7.0\`（与上一版一致）。平台覆盖有限：只在 Linux x64 上做过交互测试，完整测试套件在 Linux 和 Windows 的 CI 跑过；macOS、Windows、Linux arm64/musl 的包虽已在 CI 构建并签名校验，但尚未逐平台交互验证，官方请使用者注明用的是 \`opencode-native\` 再报 issue。
 
 github · github-actions\[bot\] · 1月1日 19:21
 
-**「设计要点」** 客户端与服务端分离：opencode-native 只做界面，后端使用随包附带的 opencode 2.7.0，与已有 OpenCode 共用会话、设置和后台 server。安装时要求两个程序放在同一目录，升级时一起替换，避免版本不一致引发 server 反复重启、会话步骤被重复执行。
+**「设计要点」** 客户端与服务端分离：\`opencode-native\` 和同目录下的 \`opencode\` 共用会话、设置与后台服务，可与原 TUI 混用。若本地 \`opencode\` 版本低于 2.7.0，两边启动时会各按自己的版本重启服务端，正在进行的会话能续上，但模型可能重复上一步，导致命令执行两次。
 
-**「改了什么」** 相对 preview.11，主要变化在登录与 TUI：sign-in 不再等用量限制刷新即完成；execute 脚本预览会跳过开头的 @input heredoc；窄终端浮层开关保留侧边栏偏好；@ 文件引用的符号链接按目标类型解析。实验性 machine 子命令改为 device，对齐 TypeScript 版的列、交互确认和过滤，并支持四词配对码。CLI 与遥测侧保留 SIGUSR2 下的命令存续、解码 OTLP header、去掉 endpoint 尾斜杠，并遵循 OTEL\_SDK\_DISABLED 等标准环境变量，日志仅支持未压缩的 http/json。
+**「改了什么」** 相对 \`0.1.0-preview.11\`：登录流程不再等用量限额刷新，登录后账号标签查询加时限，\`auth login\` 不再挂死；OpenCode Go 无可用模型时给出选型提示。TUI 原生渲染 \`generate\_text\`、\`generate\_image\`、\`generate\_video\`（含 \`generate.\*\`）与 \`classify\` 调用，含 \`execute\` 内嵌调用，脚本预览跳过开头的 \`@input\` heredoc，\`@\` 文件引用按目标类型解析符号链接。实验性的 \`machine\` 子命令换成 \`device\`，\`pair\` 与 TUI 配对对话框支持四词配对码，但需要带 \`/api/experimental/device\` 的更新服务端，标准 URL/QR 配对仍兼容内置的 \`opencode 2.7.0\`。CLI 在 \`SIGUSR2\` 下保持存活、按标准 OTEL 环境变量配置日志（仅未压缩 \`http/json\`），ACP 对大型编辑的 unified diff 权限计算加时限。
 
-**标签**: `#runtime`, `#tools`, `#mcp`
+**标签**: `#tools`, `#runtime`, `#client`
 
 ---
 
 <a id="item-harness-arch-2"></a>
 ### [MCP servers v2.11.0 发布](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0) ⭐️ 6.3/10
 
-\`modelcontextprotocol/servers\` 发布 v2.11.0，聚合发布 \`server-filesystem\` 3.0.0、\`server-memory\` 2.2.5，以及 PyPI 上的 \`mcp-server-fetch\`、\`mcp-server-git\` 2027.1.1。两个 Python server 各修复一个安全漏洞：\`mcp-server-git\` 在部分克隆、\`insteadOf\` 规则和 \`.git/remotes\` 等远程地址场景下，报错可能带出凭据；\`mcp-server-fetch\` 的 \`robots.txt\` 检查可被 Windows 路径写法绕过。发布说明要求将两者升级到 2027.1.1，其余包为版本刷新与常规修复。
+MCP servers 发布 v2.11.0：npm 侧新发 server-filesystem 3.0.0 与 server-memory 2.2.5，PyPI 侧将 mcp-server-git、mcp-server-fetch 升至 2027.1.1，各修一个漏洞。Git 不再在失败 fetch 的错误消息中回显 remote-helper 地址里的凭据，补完 GHSA-wmqp-mjqx-wrvr；fetch 在匹配 robots.txt 前归一化 Windows 路径拼写，只作用于模型发起的抓取。server-filesystem 3.0.0 带破坏性变更：工具拒绝未声明参数，未知启动选项直接不启动。
 
 github · cliffhall · 1月1日 21:21
 
-**「改了什么」** \`server-filesystem\` 3.0.0 改为拒绝工具未声明的参数：此前多余参数会被忽略，导致 \`dry\_run: true\` 误写为 \`dryRun: true\` 时仍会编辑文件；同时未知启动选项不再被跳过，服务器直接拒绝启动。\`mcp-server-fetch\` 提前拒绝非 http/https URL，并在匹配 \`robots.txt\` 前丢弃 Windows 路径的尾点、尾空格和 NTFS 流后缀，规则忽略大小写，短文件名按候选名检查；\`mcp-server-git\` 让 \`git\_diff\` 支持按路径过滤，\`git\_create\_branch\` 拒绝已存在的 \`refs/heads/&lt;existing&gt;\`。
+**「改了什么」** server-filesystem 3.0.0 拒绝工具未声明参数（此前 edit\_file 把 dry\_run 当成 dryRun 会真的改文件），未知启动选项不再警告跳过而是拒绝启动；同时给 read\_media\_file 与文件资源设限、每次 edit\_file 调用计算单行 diff、要求 minimatch 11.0.25 以上。server-memory 2.2.5 让 search\_nodes 匹配不同形态的 sigma；mcp-server-git 增加 git\_diff 路径过滤，修 git\_show 的 merge/submodule 与 git\_log 纯日期解析；mcp-server-fetch 直接拒绝非 http/https URL。
 
 **标签**: `#mcp`, `#tools`, `#memory`
 
@@ -67,32 +68,32 @@ github · cliffhall · 1月1日 21:21
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-agent-engineer" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-agent-engineer-1"></a>
-### [webProgramBench：黑盒重建线上应用](https://huggingface.co/papers/2612.44359) ⭐️ 6.5/10
+### [webProgramBench 黑盒重建应用](https://huggingface.co/papers/2612.44359) ⭐️ 6.5/10
 
-Hugging Face Daily Papers 收录 webProgramBench，一个执行式 benchmark，测 coding agent 能否只靠黑盒交互，从零重建真实线上应用。它针对现有软件开发的评测缺口：需求驱动生成和按截图克隆界面只覆盖部分能力，判分偏向视觉相似、少量功能点或模型打分，给捷径留了空间。当前条目只是截断的摘要，没有结果、分数，也没有确认的代码或数据产物；页面显示 21 个赞。
+Hugging Face Daily Papers 收录 webProgramBench，当前 21 个赞。该基准按执行结果判分，要求 coding agent 只通过黑盒交互获取信息，从零重建真实线上应用；论文称这是首个此类执行式基准。作者指出既有软件开发基准只覆盖能力的一部分：需求驱动的生成、基于截图的界面克隆，评测侧重视觉相似度、抽取的功能检查或模型打分，给捷径解法留下通过空间。给出的摘录被截断，任务数量、基线成绩与判分方法细节都未出现，可复现性暂时无法确认。
 
-rss · Hugging Face Daily Papers · 1月2日 03:02
+rss · Hugging Face Daily Papers · 1月2日 03:34
 
-**「为什么重要」** 做 agent 评测的人，正在从截图比对和 LLM 打分转向执行式判分；这类判分更难被捷径通过。该基准提出的问题成立，但尚无公开数据说明实际难度和区分度。
+**「为什么重要」** 判分依据从截图像素和模型评判转到实际运行结果，针对的是重建整应用时容易被捷径绕过的评估漏洞。该基准是否站得住，还要等完整论文的任务规模与基线数据。
 
-**「可关注」** 可关注：黑盒交互重建把评测从「长得像」推到「跑得起来」，但公开摘要里既没有评分标准，也没有用例数量；读原文时先看它怎么判定重建结果，以及交互预算如何设定。
+**「可关注」** 可关注：在无源码、无完整规格的条件下，用黑盒交互加执行判分来考察 agent 探索能力，这类任务设计可作为自建评测的参照。
 
 **标签**: `#eval`, `#coding-agent`, `#benchmark`
 
 ---
 
 <a id="item-agent-engineer-2"></a>
-### [Willison 年度回顾：工具循环成主线](https://simonwillison.net/2027/Jan/1/2026-in-llms/) ⭐️ 5.5/10
+### [ABForge 训练 8B 模型补全消融实验](https://huggingface.co/papers/2612.49973) ⭐️ 5.5/10
 
-Simon Willison 于 2027 年 1 月 1 日发布第四份年度回顾，主张 2026 年 LLM 的核心能力是「把工具放进循环、围绕目标多轮调用」。他把 2025 年 11 月的 GPT-5.1 与 Claude Opus 4.5 称为 agent-class 模型，把 2026 年 6 月的 Claude Fable 5 及之后的 Opus 5.5、GPT-6 Astra 称为 goal-class，把年末的 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon 称为「能想象出的软件就能造出来」的 imagination-class。文章开头称这类循环带来了大量新漏洞、解决了黎曼猜想、可能暗中削弱了现代密码学，并把 Anthropic 的「万亿美元 IPO」引为 AI 实验室找到商业模式的证据。当前可见文本只有开篇与目录，缺少基准数据、代码或可复现材料，上述说法在文中均未给出证据。
+Hugging Face Daily Papers 收录 ABForge，论文把消融实验设计拆成两个任务：确定测试目标，以及给出只改变目标因子的对照实验。框架从论文重建完整消融规格，补回常被省略的基线与协议，并用 generator/auditor 审计环合成推理轨迹：生成器只看任务输入，审计器看全文后给出批评。作者用这些轨迹，以 SFT 后接 GRPO、配合任务特定奖励训练 Qwen-3-8B；摘要在此处截断，未给出基线、数据集或评测数字，尚无法判断相对基线的效果。
 
-rss · Simon Willison · 1月1日 23:58
+rss · Hugging Face Daily Papers · 1月2日 03:34
 
-**「为什么重要」** 对做 coding agent harness 的人来说，这份回顾把「能否在多轮里守住目标并驱动工具」当作模型分档的分界线，而不是单轮回答质量，并把 Codex、Claude Code 这类 harness 的可靠性列为 agent-class 模型的判定依据。分档来自作者个人使用经验，尚无公开评测支撑。
+**「为什么重要」** 若该方法成立，消融实验中常被省略的基线选择与协议补全，可由模型先给出候选，再交给审计环节核验；目前只能确认任务形式化与训练流程，效果尚未由摘要中的数字支撑。
 
-**「可关注」** 可关注：作者用「目标丢失」解释 agent 为何时好时坏，并把 harness 与模型的配合视为能力上限的一部分；这套分级目前只有叙事，未见可复现指标。
+**「可关注」** 可关注：generator 只看任务输入、auditor 看全文的审计环，把信息隔离写进训练数据合成流程；这套拆分是否可复用到别的代码或评测任务，摘要没有给出证据。
 
-**标签**: `#coding-agent`, `#orchestration`, `#eval`, `#llm-trends`
+**标签**: `#eval`, `#orchestration`, `#research-automation`
 
 ---
 
@@ -102,17 +103,17 @@ rss · Simon Willison · 1月1日 23:58
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-daily" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-daily-1"></a>
-### [蚂蚁开源语音模型 LLaDA3.0-Live](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.0/10
+### [蚂蚁开源 LLaDA3.0-Live 全双工语音模型](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975313&amp;idx=1&amp;sn=dfdfc81ef09c1760e8567c1fbbaec036) ⭐️ 5.5/10
 
-量子位在 1 月 1 日报道称，蚂蚁开源语音模型 LLaDA3.0-Live，支持全双工、中英双语和 9 种方言。报道称该模型总参数 7.9B、激活参数 1.3B，在正常接话、被打断、用户插话三种场景下的平均延迟分别为 0.73 秒、0.60 秒和 0.99 秒，在 AAIndex 全双工对话动态评测中得 94.3 分。报道还称它可以接入桌面智能体 Agent-Venus，让用户边聊边用语音操控电脑。但报道未提供官方公告或代码仓库链接，因此这些评测、延迟数据和方言数量都无法核实。
+量子位报道称，蚂蚁开源语音模型 LLaDA3.0-Live，支持全双工对话、中英双语加 9 种方言，还能与多模态智能体 Agent-Venus 连接，进行语音操控电脑。报道给出的技术数据是：总参数 7.9B、激活参数 1.3B，采用扩散与自回归双轨结构；AAIndex 全双工对话动态评测 94.3 分，Full-Duplex-Bench v3 任务委派 53.0%；接话、打断、插话三项平均延迟分别为 0.73 秒、0.60 秒、0.99 秒。该文未附蚂蚁官方公告、模型卡或技术报告链接，开源范围与性能数字暂无法独立核对。
 
 rss · 量子位 · 1月1日 05:01
 
-**「为什么重要」** 全双工语音交互的关键在于边说边听，并实时判断该停顿、接话还是改口。如果报道中的数字成立，LLaDA3.0-Live 可以作为观察开源语音模型与闭源语音助手差距的参照，但仍需官方数据验证。
+**「为什么重要」** 全双工语音的成本主要落在打断与抢话这两处，“边听边说边改口”的能力直接决定语音 agent 能否接入长链路任务。若报道中的三项延迟和评测成绩属实，开源一侧就多了一个可以承接这类交互的候选。
 
-**「可关注」** 可关注：报道称 LLaDA3.0-Live 采用扩散与自回归并行的双轨结构，以 7.9B 总参数、1.3B 激活参数运行全双工语音，并可以通过 Agent-Venus 执行语音操控电脑；但架构细节与一手评测结果仍需等待官方材料确认。
+**「可关注」** 可关注：论文与模型卡发布后，核对扩散与自回归双轨结构如何在同一因果时间线上对齐听、说、做三路输出，以及 1.3B 激活参数下延迟数据的测试条件。
 
-**标签**: `#model`, `#open-source`, `#product`
+**标签**: `#model`, `#lab`, `#open-source`, `#product`
 
 ---
 
@@ -122,17 +123,32 @@ rss · 量子位 · 1月1日 05:01
 <p class="ah-sec-meta"><a class="ah-anchor" href="#sec-ai-deals" aria-label="链接到本节">#</a><a class="ah-back" href="#ah-toc">↑ 回到目录</a></p>
 
 <a id="item-ai-deals-1"></a>
-### [Tiiii 钛字幕送 10 个兑换码](https://www.v2ex.com/t/1269358#reply33) ⭐️ 5.0/10
+### [t.File 2.0：Rust 重写的同步盘](https://www.v2ex.com/t/1269231#reply42) ⭐️ 5.0/10
 
-开发者 irrwood 在 V2EX 分享自制 App「Tiiii 钛字幕」，支持实时语音识别、按上下文给英文生词标注中文释义、双语字幕，识别与翻译全在手机本地跑，提前下载模型后断网可用。作者准备 10 个兑换码，留言说明最想在哪个场景使用即可参与，发帖 48 小时后随机抽取，帖中未写开奖方式与兑换码有效期。App 已在 App Store 上架。
+作者把此前集成在钛盘里的同步盘拆出，用 Rust 重写同步核心，发布独立产品 t.File 2.0。Windows、macOS、Linux、iOS、Android 均有原生客户端，NAS 可运行约 40M 的单容器 Docker；文件只保存在本机硬盘，不上传云端。个人日常使用免费，自带 1 个同步盘；终身 Pro 30 元买断，可建最多 100 个同步盘或共享盘，每月送 10G 高速中继流量。作者还在回复中抽 10 位用户送终身 Pro 兑换码。
 
-rss · V2EX Hot · 1月1日 23:16
+rss · V2EX Hot · 1月1日 04:32
 
-**「为什么重要」** 名额只有 10 个，参与方式是在帖子里留言，窗口是发帖后 48 小时。对经常看英文视频、听英文播客的人，这是少数把生词释义直接压在字幕行上的本地化工具。
+**「为什么重要」** 今天就能下载试用：个人档免费，客户端覆盖桌面、移动端和 NAS，文件留在本地硬盘。作者明确对比 Syncthing，主打登录即连、网页临时取文件。
 
-**「可关注」** 可关注：作者真机实测，Tiny ASR 与 Apple 端侧模型效果接近且支持流式，等 ANE 版本落地后可替换自带端侧模型；Tiny Translate 仍在测，尚无 ANE 版本。中文场景用 Qwen 3 ASR 效果最好但更慢，SenseVoice 做二次矫正，Parakeet 英文最平衡。
+**「可关注」** 可关注：共享协作按盘主付费，盘主是 Pro 时，免费账号也能通过邀请加入；跨网直连不通会走基础中继兜底，免费中继不够快时才需高速流量。
 
-**标签**: `#promo`, `#coupon`, `#limited-free`
+**标签**: `#free-tier`, `#promo`, `#self-hosted`, `#sync`
+
+---
+
+<a id="item-ai-deals-2"></a>
+### [Eulerpool 开放免费金融数据 API](https://eulerpool.com/financial-data-api) ⭐️ 5.0/10
+
+Show HN 帖子中，作者 statsstats 自荐 Eulerpool Financial Data API，宣称免费提供全球 10 万+ 股票与加密资产的实时数据，并称覆盖范围对标 Bloomberg 的全部能力。帖文没有给出免费额度、速率限制、是否需要 API key 或绑定付费方式，也未说明免费期多长。该帖当前 1 分、0 条评论。
+
+rss · HN Free API / Credits · 1月1日 06:25
+
+**「为什么重要」** 若免费档真能覆盖全球股票与加密资产行情，这类 API 可以低成本接入行情类 agent 或监控脚本。但帖中只给了宣称，没有给出额度与条款，现在判断是否值得上手还为时过早。
+
+**「可关注」** 可关注：免费额度和限流规则尚未公开，接入前需到产品页确认是否需要 API key、是否绑卡、免费期多长。对标 Bloomberg 全部能力的说法出自作者自述，未见第三方验证，建议先用小流量试跑。
+
+**标签**: `#free-tier`, `#api`, `#limited-free`
 
 ---
 {% endraw %}
